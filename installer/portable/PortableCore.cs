@@ -368,13 +368,20 @@ namespace SAPortable {
                     : "Revisa los archivos de San Andreas. Falta un original compatible de " + originals.Missing[0] +
                         (originals.Missing.Count == 1 ? "." : " y " + (originals.Missing.Count - 1) + " más.") +
                         " Usa una copia limpia o verifica sus archivos en la tienda.";
+                if (originals.Missing.Count == 1 && originals.Missing[0].Equals(LoadingScreens, StringComparison.OrdinalIgnoreCase)) {
+                    message = File.Exists(Paths.Inside(steam, LoadingScreens))
+                        ? "El archivo " + LoadingScreens + " existe, pero no se pudo validar su estructura de texturas."
+                        : "Falta el archivo de pantallas de carga " + LoadingScreens + ".";
+                    message += " Restaura este archivo desde tu copia de San Andreas para la instalación completa.";
+                    if (Manifest.unified && Solo.NativeCompatible(edition)) message += " También puedes elegir Solo Delirium.";
+                }
                 var error = new IOException(message);
                 error.Data["SetupOriginals"] = String.Join(", ", originals.Missing.Take(20));
                 throw error;
             }
             if (originals.Uncatalogued.Count != 0)
                 Progress(0,0,"Se conservarán " + originals.Uncatalogued.Count +
-                    " archivos de audio/configuración de esta edición sin exigir su hash catalogado.");
+                    " archivos de tu copia con sus huellas verificadas durante la preparación.");
             Directory.CreateDirectory(cache);
             var bootstrap=Path.Combine(tools,"sa-delirium-bootstrap.exe");
             Progress(0,0,"Comprobando la ISO de GTA IV…");
@@ -592,6 +599,46 @@ namespace SAPortable {
             return file.path.Equals("gta_sa.exe", StringComparison.OrdinalIgnoreCase);
         }
 
+        internal const string LoadingScreens = "models/txd/LOADSCS.txd";
+
+        // RenderWare chunks have a 12-byte header: type, payload length and library version.
+        // Skip texture data in place; a custom high-resolution pack need not fit in memory.
+        static bool ReadChunk(BinaryReader reader, long limit, out uint type, out long end) {
+            var stream = reader.BaseStream;
+            type = 0; end = 0;
+            if (limit - stream.Position < 12) return false;
+            type = reader.ReadUInt32();
+            long length = reader.ReadUInt32();
+            reader.ReadUInt32();
+            end = stream.Position + length;
+            return end <= limit;
+        }
+
+        static bool IsLoadingDictionary(string path) {
+            using (var reader = new BinaryReader(File.OpenRead(path))) {
+                var stream = reader.BaseStream;
+                uint type;
+                long dictionaryEnd, infoEnd;
+                if (!ReadChunk(reader, stream.Length, out type, out dictionaryEnd) || type != 0x16 ||
+                    !ReadChunk(reader, dictionaryEnd, out type, out infoEnd) || type != 1 ||
+                    infoEnd - stream.Position < 4) return false;
+                int remaining = reader.ReadUInt16();
+                if (remaining == 0) return false;
+                stream.Position = infoEnd;
+                while (stream.Position < dictionaryEnd) {
+                    long end;
+                    if (!ReadChunk(reader, dictionaryEnd, out type, out end)) return false;
+                    if (type == 0x15) {
+                        long nativeEnd;
+                        if (--remaining < 0 || !ReadChunk(reader, end, out type, out nativeEnd) ||
+                            type != 1 || nativeEnd - stream.Position < 88) return false;
+                    }
+                    stream.Position = end;
+                }
+                return remaining == 0;
+            }
+        }
+
         // Only allow varying hashes for non-executable originals copied verbatim
         // from the owner's game. Different retail editions/localizations may
         // include distinct audio, intro videos and .gxt language databases.
@@ -599,7 +646,9 @@ namespace SAPortable {
         internal static bool CanCopyUnrecognizedOriginal(Recipe file) {
             if (file.kind != "steam" || String.IsNullOrEmpty(file.source)) return false;
             var path = file.source.Replace('\\', '/');
-            return path.StartsWith("audio/sfx/", StringComparison.OrdinalIgnoreCase) ||
+            return (path.Equals(LoadingScreens, StringComparison.OrdinalIgnoreCase) &&
+                    String.Equals(file.path.Replace('\\', '/'), LoadingScreens, StringComparison.OrdinalIgnoreCase)) ||
+                   path.StartsWith("audio/sfx/", StringComparison.OrdinalIgnoreCase) ||
                    path.StartsWith("audio/streams/", StringComparison.OrdinalIgnoreCase) ||
                    path.Equals("stream.ini", StringComparison.OrdinalIgnoreCase) ||
                    (path.StartsWith("movies/", StringComparison.OrdinalIgnoreCase) &&
@@ -617,6 +666,8 @@ namespace SAPortable {
             // Reject missing, empty or implausibly large inputs while keeping
             // normal localized media and game text independent of exact hashes.
             if (length <= 0 || length > 2L * 1024 * 1024 * 1024) return null;
+            if (file.source.Replace('\\','/').Equals(LoadingScreens, StringComparison.OrdinalIgnoreCase) &&
+                !IsLoadingDictionary(path)) return null;
             var sha256 = Engine.Hash(path);
             return new RecipeSource { name="Copia original no catalogada", source=file.source,
                 source_sha256=sha256, source_bytes=length, sha256=sha256, bytes=length };

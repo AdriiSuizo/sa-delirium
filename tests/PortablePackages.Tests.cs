@@ -245,6 +245,17 @@ static class PortablePackageTests {
     }
     // A copied source is allowed to vary by edition; a patched or executable
     // input is not. These are synthetic files, not a compatibility certification.
+    static byte[] LoadingScreenFixture() {
+        using (var stream = new MemoryStream())
+        using (var writer = new BinaryWriter(stream)) {
+            Action<uint,int> header = (type,size) => { writer.Write(type); writer.Write(size); writer.Write(0x1803ffff); };
+            header(0x16, 128);
+            header(1, 4); writer.Write((ushort)1); writer.Write((ushort)2);
+            header(0x15, 100); header(1, 88); writer.Write(new byte[88]);
+            return stream.ToArray();
+        }
+    }
+
     static void UncataloguedCopiedOriginals(string root,List<string> results) {
         var game=Path.Combine(root,"uncatalogued-copies");
         Directory.CreateDirectory(Path.Combine(game,"audio","sfx"));
@@ -519,10 +530,16 @@ static class PortablePackageTests {
                 alternatives=new[]{new RecipeSource{source="gta_sa.exe",source_sha256=Engine.Hash(exeBytes),source_bytes=exeBytes.Length}}};
             var audio=new Recipe{path="audio/streams/CH",kind="steam",source="audio/streams/CH",sha256=Engine.Hash(steamAudio),bytes=steamAudio.Length,components=new string[0],
                 alternatives=new[]{new RecipeSource{name="PC 1.0 US",source_sha256=Engine.Hash(classicAudio),source_bytes=classicAudio.Length}}};
-            var manifest=new Manifest{schema=1,packages=new Package[0],files=new[]{exe,audio},prepare_legacy_directx=true,
+            var custom=LoadingScreenFixture();
+            var loading=new Recipe {path=Composer.LoadingScreens,source=Composer.LoadingScreens,kind="steam",
+                sha256=new string('a',64),bytes=custom.Length,components=new string[0]};
+            var manifest=new Manifest{schema=1,packages=new Package[0],files=new[]{exe,audio,loading},prepare_legacy_directx=true,
                 profile=new ProfileIndex{schema=1,profile="full preparation",stock_steam_executable_sha256=new string('a',64)}};
             var game=Path.Combine(folder,"game");Directory.CreateDirectory(Path.Combine(game,"audio","streams"));
             File.WriteAllBytes(Path.Combine(game,"gta_sa.exe"),exeBytes);File.WriteAllBytes(Path.Combine(game,"audio","streams","CH"),classicAudio);
+            Directory.CreateDirectory(Path.Combine(game,"models","txd"));
+            var txd=Path.Combine(game,Composer.LoadingScreens);
+            File.WriteAllBytes(txd,custom);
             var iso=Path.Combine(folder,invalid?"rejected.iso":"synthetic.iso");File.WriteAllText(iso,"unit fixture");
             var cache=Path.Combine(folder,"cache");Directory.CreateDirectory(cache);
             Environment.SetEnvironmentVariable("FAKE_DIRECTX_MISSING",missing?"1":null);
@@ -542,6 +559,18 @@ static class PortablePackageTests {
             else if(missing) Assert(failure is IOException && failure.Message.Contains("DirectX"),name+": unexpected "+failure);
             else {
                 Assert(failure==null,name+": "+failure);
+                var output=index.files.Single(f=>f.path==Composer.LoadingScreens);
+                Assert(output.sha256==Engine.Hash(custom) && output.bytes==custom.Length &&
+                    File.ReadAllBytes(Path.Combine(prepared,Composer.LoadingScreens)).SequenceEqual(custom),"custom TXD copied and indexed");
+                var edition=Editions.Identify(game,manifest,null);
+                foreach (var bad in new[]{new byte[0],custom.Take(custom.Length-1).ToArray(),Bytes("wrong file",custom.Length)}) {
+                    File.WriteAllBytes(txd,bad);
+                    Assert(Composer.ScanOriginals(manifest,edition,delegate{return false;},delegate{}).Missing.Contains(Composer.LoadingScreens),"malformed TXD rejected");
+                }
+                File.Delete(txd);
+                Assert(Composer.ScanOriginals(manifest,edition,delegate{return false;},delegate{}).Missing.Contains(Composer.LoadingScreens),"missing TXD rejected");
+                Assert(!Composer.CanCopyUnrecognizedOriginal(new Recipe{kind="steam_delta",source=Composer.LoadingScreens,path=Composer.LoadingScreens}) &&
+                    !Composer.CanCopyUnrecognizedOriginal(new Recipe{kind="steam",source="models/txd/other.txd",path="models/txd/other.txd"}),"TXD exception is copy-only and exact-path");
                 var ch=index.files.Single(f=>f.path=="audio/streams/CH");
                 Assert(ch.sha256==Engine.Hash(classicAudio) && ch.bytes==classicAudio.Length,name+": index records the PC 1.0 audio actually prepared");
                 Assert(index.files.Any(f=>f.path=="DeliriumSA-local-v3/generated.bin"),name+": ISO output indexed");

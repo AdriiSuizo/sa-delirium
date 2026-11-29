@@ -1,5 +1,9 @@
 # Historial / Changelog
 
+## 0.6.7-rc.7.1 · pantallas de carga personalizadas
+
+- La instalación completa conserva el archivo de pantallas de carga del jugador cuando varía su huella y su estructura TXD es válida. Si falta o está dañado, el asistente indica qué archivo restaurar.
+
 ## 0.6.6 · SPAS-12, contraataques y cobertura
 
 - Cadencia de la SPAS-12 sincronizada con su animación de disparo.
