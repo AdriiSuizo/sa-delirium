@@ -311,11 +311,23 @@ static class PortablePackageTests {
         File.Delete(Path.Combine(game,"stream.ini"));
         File.Delete(Path.Combine(game,"text","german.gxt"));
         scan=Composer.ScanOriginals(manifest,report,delegate{return false;},delegate{});
-        Assert(scan.Missing.Contains("stream.ini") && scan.Missing.Contains("text/german.gxt"),
-            "absent original text/config inputs still block installation");
+        Assert(scan.Missing.SequenceEqual(new[]{"stream.ini","main.scm"}),
+            "missing language no longer blocks installation; missing configuration and changed script still block");
+        Assert(scan.EnglishFallbacks.SequenceEqual(new[]{"text/german.gxt"}) &&
+            scan.Files["text/german.gxt"].source=="text/american.gxt" &&
+            scan.Files["text/german.gxt"].sha256==Engine.Hash(american),
+            "missing translation uses the owner's English file with its measured hash");
+        Assert(scan.Files["text/french.gxt"].sha256==Engine.Hash(french),
+            "present translation must win over the English fallback");
+
         File.WriteAllBytes(Path.Combine(game,"text","german.gxt"),new byte[0]);
         scan=Composer.ScanOriginals(manifest,report,delegate{return false;},delegate{});
-        Assert(scan.Missing.Contains("text/german.gxt"),"empty GXT file still rejected");
+        Assert(scan.EnglishFallbacks.Contains("text/german.gxt"),"empty translation is replaced in the prepared copy");
+
+        File.Delete(Path.Combine(game,"text","american.gxt"));
+        scan=Composer.ScanOriginals(manifest,report,delegate{return false;},delegate{});
+        Assert(scan.Missing.Contains("text/american.gxt") && scan.Missing.Contains("text/german.gxt") &&
+            scan.EnglishFallbacks.Count==0, "the English file remains required");
         results.Add("uncatalogued-copy-only-originals");
     }
     static void MakeDelta(string tool,string source,string target,string patch) {
@@ -519,9 +531,18 @@ static class PortablePackageTests {
                 alternatives=new[]{new RecipeSource{source="gta_sa.exe",source_sha256=Engine.Hash(exeBytes),source_bytes=exeBytes.Length}}};
             var audio=new Recipe{path="audio/streams/CH",kind="steam",source="audio/streams/CH",sha256=Engine.Hash(steamAudio),bytes=steamAudio.Length,components=new string[0],
                 alternatives=new[]{new RecipeSource{name="PC 1.0 US",source_sha256=Engine.Hash(classicAudio),source_bytes=classicAudio.Length}}};
-            var manifest=new Manifest{schema=1,packages=new Package[0],files=new[]{exe,audio},prepare_legacy_directx=true,
+            var englishBytes=Bytes("owner english",1024);
+            const string english="text/american.gxt";
+            var languages=new[]{"text/french.gxt","text/german.gxt","text/italian.gxt","text/spanish.gxt"};
+            var textRecipes=languages.Concat(new[]{english}).Select(path=>new Recipe {
+                path=path,kind="steam",source=path,sha256=Engine.Hash(Bytes(path,1100)),bytes=1100,components=new string[0]
+            });
+            var manifest=new Manifest{schema=1,packages=new Package[0],
+                files=new[]{exe,audio}.Concat(textRecipes).ToArray(),prepare_legacy_directx=true,
                 profile=new ProfileIndex{schema=1,profile="full preparation",stock_steam_executable_sha256=new string('a',64)}};
             var game=Path.Combine(folder,"game");Directory.CreateDirectory(Path.Combine(game,"audio","streams"));
+            Directory.CreateDirectory(Path.Combine(game,"text"));
+            File.WriteAllBytes(Path.Combine(game,english),englishBytes);
             File.WriteAllBytes(Path.Combine(game,"gta_sa.exe"),exeBytes);File.WriteAllBytes(Path.Combine(game,"audio","streams","CH"),classicAudio);
             var iso=Path.Combine(folder,invalid?"rejected.iso":"synthetic.iso");File.WriteAllText(iso,"unit fixture");
             var cache=Path.Combine(folder,"cache");Directory.CreateDirectory(cache);
@@ -547,6 +568,13 @@ static class PortablePackageTests {
                 Assert(index.files.Any(f=>f.path=="DeliriumSA-local-v3/generated.bin"),name+": ISO output indexed");
                 var summary=File.ReadAllText(Path.Combine(prepared,"portable-preparation.json"));
                 Assert(summary.Contains(Engine.Hash(classicAudio)),name+": preparation summary records the real output");
+                foreach(var language in languages) {
+                    var entry=index.files.Single(f=>f.path==language);
+                    Assert(entry.sha256==Engine.Hash(englishBytes) && entry.bytes==englishBytes.Length &&
+                        Engine.Hash(Path.Combine(prepared,language))==entry.sha256,
+                        language+": fallback is written and indexed as the owner's English text");
+                    Assert(!File.Exists(Path.Combine(game,language)),language+": source install is untouched");
+                }
             }
             results.Add(name);
         }

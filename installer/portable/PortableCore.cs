@@ -374,7 +374,9 @@ namespace SAPortable {
             }
             if (originals.Uncatalogued.Count != 0)
                 Progress(0,0,"Se conservarán " + originals.Uncatalogued.Count +
-                    " archivos de audio/configuración de esta edición sin exigir su hash catalogado.");
+                    " archivos de audio, vídeo, configuración o idioma de esta edición sin exigir su hash catalogado.");
+            if (originals.EnglishFallbacks.Count != 0)
+                Progress(0,0,"Se usará el inglés para " + originals.EnglishFallbacks.Count + " traducciones que faltan.");
             Directory.CreateDirectory(cache);
             var bootstrap=Path.Combine(tools,"sa-delirium-bootstrap.exe");
             Progress(0,0,"Comprobando la ISO de GTA IV…");
@@ -489,7 +491,7 @@ namespace SAPortable {
             var index=Json.Serializer().Deserialize<ProfileIndex>(Json.Serializer().Serialize(Manifest.profile));
             index.files=files.ToArray();index.total_bytes=files.Sum(f=>f.bytes);
             Json.Write(Paths.Inside(preparedRoot,"portable-preparation.json"),new{status="prepared",index,omissions=Manifest.omissions,
-                skipped_optional_components=Skipped.ToArray(),iso_copied=false});
+                skipped_optional_components=Skipped.ToArray(),english_fallbacks=originals.EnglishFallbacks.ToArray(),iso_copied=false});
             return index;
         }
 
@@ -586,7 +588,13 @@ namespace SAPortable {
             public readonly Dictionary<string, RecipeSource> Files = new Dictionary<string, RecipeSource>(StringComparer.OrdinalIgnoreCase);
             public readonly List<string> Missing = new List<string>();
             public readonly List<string> Uncatalogued = new List<string>();
+            public readonly List<string> EnglishFallbacks = new List<string>();
         }
+
+        const string EnglishText = "text/american.gxt";
+        static readonly HashSet<string> ExtraLanguages = new HashSet<string>(StringComparer.OrdinalIgnoreCase) {
+            "text/french.gxt", "text/german.gxt", "text/italian.gxt", "text/spanish.gxt"
+        };
 
         static bool IsExecutableRecipe(Recipe file) {
             return file.path.Equals("gta_sa.exe", StringComparison.OrdinalIgnoreCase);
@@ -627,20 +635,38 @@ namespace SAPortable {
             Paths.NoLinks(edition.folder);
             var result = new OriginalScan();
             var measured = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
-            var required = manifest.files.Where(f => f.kind == "steam" || f.kind == "steam_delta").ToArray();
-            for (int i = 0; i < required.Length; i++) {
+            var originals = manifest.files.Where(f => f.kind == "steam" || f.kind == "steam_delta").ToArray();
+            var missingTranslations = new List<Recipe>();
+            for (int i = 0; i < originals.Length; i++) {
                 if (cancelled()) throw new OperationCanceledException();
-                var file = required[i];
-                progress(i, required.Length, "Comprobando " + file.source);
+                var file = originals[i];
+                progress(i, originals.Length, "Comprobando " + file.source);
                 var source = IsExecutableRecipe(file) ? edition.Recipe : FindOriginal(file, edition.folder, measured);
                 if (source == null) source = UnrecognizedOriginal(file, edition.folder);
-                if (source == null) result.Missing.Add(file.source);
+                if (source == null) {
+                    if (file.kind == "steam" && ExtraLanguages.Contains(file.path) &&
+                        file.path.Equals(file.source, StringComparison.OrdinalIgnoreCase)) missingTranslations.Add(file);
+                    else result.Missing.Add(file.source);
+                }
                 else {
                     result.Files.Add(file.path, source);
                     if (source.name == "Copia original no catalogada") result.Uncatalogued.Add(file.source);
                 }
             }
-            progress(required.Length, required.Length, "Archivos de San Andreas comprobados");
+            // Keep the engine's language slots usable even when a retail copy only includes English.
+            // The source is the same owner file accepted for the default slot, with its measured hash.
+            RecipeSource english;
+            result.Files.TryGetValue(EnglishText, out english);
+            foreach (var translation in missingTranslations) {
+                if (english == null || english.patch != null ||
+                    !EnglishText.Equals(english.source, StringComparison.OrdinalIgnoreCase)) {
+                    result.Missing.Add(translation.source);
+                    continue;
+                }
+                result.Files.Add(translation.path, english);
+                result.EnglishFallbacks.Add(translation.path);
+            }
+            progress(originals.Length, originals.Length, "Archivos de San Andreas comprobados");
             return result;
         }
 

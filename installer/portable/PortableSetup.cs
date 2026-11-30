@@ -164,7 +164,8 @@ namespace SAPortable {
                             bool compatible = scan != null && scan.Missing.Count == 0;
                             Json.Write(report, new { compatible, edition, verified_files = scan == null ? 0 : scan.Files.Count,
                                 missing_or_changed = scan == null ? new string[0] : scan.Missing.ToArray(),
-                             copied_without_catalogued_hash = scan == null ? new string[0] : scan.Uncatalogued.ToArray() });
+                             copied_without_catalogued_hash = scan == null ? new string[0] : scan.Uncatalogued.ToArray(),
+                                english_fallbacks = scan == null ? new string[0] : scan.EnglishFallbacks.ToArray() });
                             return compatible ? 0 : 1;
                         }
                         case "--install":result=Install(manifest,Option(args,"--target"),Option(args,"--iso"),cache,delegate{},delegate{return false;},args.Contains("--unattended"),args.Contains("--lab"),

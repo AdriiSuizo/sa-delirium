@@ -1,5 +1,9 @@
 # Historial / Changelog
 
+## 0.6.6+installer.1 · copias con solo inglés
+
+- El instalador conserva las traducciones disponibles. Si falta el francés, alemán, italiano o español, usa el inglés de la propia instalación para ese idioma.
+
 ## 0.6.6 · SPAS-12, contraataques y cobertura
 
 - Cadencia de la SPAS-12 sincronizada con su animación de disparo.
