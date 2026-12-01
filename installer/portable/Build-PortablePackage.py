@@ -57,7 +57,7 @@ def classic_alternatives(recipes, classic, game, patches, label='PC 1.0 US'):
                 continue
             entry = dict(source_sha256=digest, source_bytes=path.stat().st_size)
             if digest != f['sha256'] and f['kind'] == 'steam_delta':
-                entry['patch'] = hashlib.sha256(('classic|'+f['path']+'|'+digest).encode()).hexdigest()[:24]+'.pa30'
+                entry['patch'] = hashlib.sha256(('classic|'+f['path']+'|'+digest).encode()).hexdigest()[:24]+'.sadelta'
                 patches.append((entry['patch'], path, game/f['path']))
             if not exe:
                 entry['name'] = label
@@ -99,7 +99,7 @@ def classic_executable_delta(recipes, source, target):
     alternatives = recipe.setdefault('alternatives', [])
     if digest == recipe['source_sha256'] or any(a['source_sha256'] == digest for a in alternatives):
         raise ValueError('Executable variant is already covered by the package')
-    patch = hashlib.sha256(('classic-executable|' + digest).encode()).hexdigest()[:24] + '.pa30'
+    patch = hashlib.sha256(('classic-executable|' + digest).encode()).hexdigest()[:24] + '.sadelta'
     alternatives.append(dict(name=VERIFIED_CLASSIC_EXECUTABLES[digest], source='gta_sa.exe',
                              source_sha256=digest, source_bytes=source.stat().st_size, patch=patch))
     return patch, source, target
@@ -151,7 +151,7 @@ def main():
         digest = sha(location)
         assert digest != sha(original/'gta-sa.exe') and digest not in {e['source_sha256'] for e in editions}, 'Edition repeated or identical to stock'
         editions.append(dict(name=label.strip(), source_sha256=digest, source_bytes=location.stat().st_size,
-                             patch=hashlib.sha256(('gta_sa.exe|'+digest).encode()).hexdigest()[:24]+'.pa30', path=location))
+                             patch=hashlib.sha256(('gta_sa.exe|'+digest).encode()).hexdigest()[:24]+'.sadelta', path=location))
     sdk = repo / 'build/bootstrap-portable/i686-pc-windows-msvc/release'
     # The same engine source built for AVX2/FMA/BMI CPUs; the ASI picks it at
     # run time (PhysicsEngineVariant.hpp) and keeps the baseline otherwise.
@@ -282,7 +282,7 @@ def main():
         recipe = dict(f, kind='package', package=pid, member=member)
         used_packages.add(pid)
         if source_hash != f['sha256']:
-            patch_name = hashlib.sha256(f['path'].encode()).hexdigest()[:24]+'.pa30'
+            patch_name = hashlib.sha256(f['path'].encode()).hexdigest()[:24]+'.sadelta'
             recipe.update(kind='package_delta', source_sha256=source_hash, source_bytes=len(data), patch=patch_name)
             patches.append((patch_name, data, project / 'game' / f['path']))
         recipes.append(recipe)
@@ -310,7 +310,7 @@ def main():
             assert sha(original / source) == expected
             if name in {'gta_sa.exe', 'anim/anim.img', 'data/script/main.scm', 'data/script/script.img'}:
                 assert sha(target) == f['sha256']
-                patch_name = hashlib.sha256(name.encode()).hexdigest()[:24]+'.pa30'
+                patch_name = hashlib.sha256(name.encode()).hexdigest()[:24]+'.sadelta'
                 recipes.append(dict(f, kind='steam_delta', source=source, source_sha256=expected, source_bytes=(original/source).stat().st_size, patch=patch_name))
                 patches.append((patch_name, original/source, target))
                 if name == 'gta_sa.exe' and editions:
@@ -341,7 +341,7 @@ def main():
             source = steam_maps.get(Path(name).name.casefold())
             if not source:
                 unresolved.append(dict(path=name, reason='No verified Steam map input'));continue
-            patch_name = hashlib.sha256(name.encode()).hexdigest()[:24]+'.pa30'
+            patch_name = hashlib.sha256(name.encode()).hexdigest()[:24]+'.sadelta'
             recipes.append(dict(f, kind='steam_delta', source=source, source_sha256=stock[source], source_bytes=(original/source).stat().st_size, patch=patch_name))
             patches.append((patch_name, original/source, target))
         elif name in patched:

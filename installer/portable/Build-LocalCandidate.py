@@ -54,7 +54,7 @@ def main():
             if name in ['anim/anim.img','data/script/main.scm','data/script/script.img','gta_sa.exe']:
                 assert sha(source)==expected
                 base=original/original_name;assert sha(base)==h,(original_name,h,sha(base))
-                patch_name=hashlib.sha256(name.encode()).hexdigest()[:20]+'.pa30'
+                patch_name=hashlib.sha256(name.encode()).hexdigest()[:20]+'.sadelta'
                 patch=payload/'patches'/patch_name
                 subprocess.run([str(payload/'DeltaTool.exe'),'make',str(base),str(source),str(patch)],check=True,stdout=subprocess.DEVNULL)
                 kind='steam_delta';extra=dict(source=original_name,source_sha256=h,patch=patch_name)

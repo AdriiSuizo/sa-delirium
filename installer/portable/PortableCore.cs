@@ -167,6 +167,24 @@ namespace SAPortable {
                 }
             }
         }
+        void ApplyPatch(string source, string patchName, string destination, string operation, string preparedRoot) {
+            var patch = Paths.Inside(tools, "patches/" + patchName);
+            var log = Paths.Inside(preparedRoot, "patch-" + Guid.NewGuid().ToString("N") + ".log");
+            if (DeltaPatch.IsPortablePatch(patch)) {
+                try {
+                    DeltaPatch.Apply(source, patch, destination);
+                    return;
+                } catch (Exception error) {
+                    if (!(error is IOException) && !(error is InvalidDataException)) throw;
+                    File.WriteAllText(log, error.ToString(), Encoding.UTF8);
+                    var wrapped = new IOException("Falló " + operation + ".\r\n" + error.Message + "\r\n\r\nRegistro: " + log, error);
+                    throw ToolFailure(wrapped, log, operation, null, error.Message);
+                }
+            }
+            Run(Path.Combine(tools, "DeltaTool.exe"),
+                "apply " + Quote(source) + " " + Quote(patch) + " " + Quote(destination),
+                log, operation);
+        }
         // Optional downloads are not allowed to abort the entire game install
         // when a local patch, archive extraction or a checksum check fails.
         // In particular Urbanize's Root.cs delta can fail after download.
@@ -445,7 +463,7 @@ namespace SAPortable {
                     var executable = IsExecutableRecipe(f);
                     source = executable ? Editions.ExecutableInput(edition, preparedRoot) : Paths.Inside(steam,choice.source);
                     try {
-                        if(choice.patch!=null)Run(Path.Combine(tools,"DeltaTool.exe"),"apply "+Quote(source)+" "+Quote(Paths.Inside(tools,"patches/"+choice.patch))+" "+Quote(destination),Paths.Inside(preparedRoot,"patch-"+Guid.NewGuid().ToString("N")+".log"),"la preparación de "+f.path);
+                        if(choice.patch!=null)ApplyPatch(source,choice.patch,destination,"la preparación de "+f.path,preparedRoot);
                         else File.Copy(source,destination);
                     } finally {
                         if (executable && edition.NormalizeLargeAddressAware) File.Delete(source);
@@ -461,7 +479,7 @@ namespace SAPortable {
                 }
                 if(f.kind.EndsWith("_delta",StringComparison.Ordinal)) {
                     Verify(source,f.source_sha256,f.source_bytes);
-                    Run(Path.Combine(tools,"DeltaTool.exe"),"apply "+Quote(source)+" "+Quote(Paths.Inside(tools,"patches/"+f.patch))+" "+Quote(destination),Paths.Inside(preparedRoot,"patch-"+Guid.NewGuid().ToString("N")+".log"),"la preparación de "+f.path);
+                    ApplyPatch(source,f.patch,destination,"la preparación de "+f.path,preparedRoot);
                 } else {Verify(source,f.sha256,f.bytes);File.Copy(source,destination);}
                 Verify(destination,f.sha256,f.bytes);completed+=f.bytes;completedPaths.Add(f.path);Progress(completed,total,f.path);
                 } catch(Exception error) {

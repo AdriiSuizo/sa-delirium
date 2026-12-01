@@ -1,5 +1,10 @@
 # Historial / Changelog
 
+## 0.6.6+installer.2 · parches binarios autónomos (sin msdelta.dll)
+
+- Sustituye los parches MSDelta (`msdelta.dll`) por un motor binario autónomo (`SADP` v1) integrado en el propio instalador, corrigiendo el error `Código -2147483392` (`0x80000100`) al preparar `gta_sa.exe` y el resto de deltas en Wine/Proton u otros entornos sin `msdelta.dll`.
+- Amplía el respaldo de accesos directos (`SA Delirium.cmd`) cuando `WScript.Shell` devuelve `REGDB_E_CLASSNOTREG` (`0x80040154`) o `E_NOINTERFACE` (`0x80004002`).
+
 ## 0.6.6+installer.1 · copias con solo inglés
 
 - El instalador conserva las traducciones disponibles. Si falta el francés, alemán, italiano o español, usa el inglés de la propia instalación para ese idioma.

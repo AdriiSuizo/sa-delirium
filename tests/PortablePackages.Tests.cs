@@ -515,7 +515,88 @@ static class PortablePackageTests {
             Standalone.ShortcutReader=priorReader;
             Standalone.ShortcutWriter=prior;
         }
+        // Wine/stripped COM environments may also throw COMException REGDB_E_CLASSNOTREG (0x80040154).
+        var destination3=Path.Combine(folder,"SA-Delirium-ClassNotReg");
+        var links3=Path.Combine(folder,"desktop3");Directory.CreateDirectory(links3);
+        Receipt receipt3=null;
+        try {
+            Standalone.ShortcutWriter=delegate(string link,string target,string working) {
+                throw new System.Runtime.InteropServices.COMException("Synthetic REGDB_E_CLASSNOTREG", unchecked((int)0x80040154));
+            };
+            receipt3=Standalone.Install(index,prepared,game,destination3,new[]{links3},delegate{},delegate{return false;});
+        } finally { Standalone.ShortcutWriter=prior; }
+        Assert(receipt3!=null && receipt3.State=="installed" && receipt3.FallbackLaunchers!=null && receipt3.FallbackLaunchers.Length==1,
+            "REGDB_E_CLASSNOTREG while creating shortcut falls back to command launcher without rollback");
         results.Add("standalone-shortcut-e-notimpl-fallback");
+    }
+    // Self-contained SADP v1 patches must apply in-process without calling DeltaTool.exe or msdelta.dll,
+    // fixing -2147483392 (0x80000100 EXCEPTION_WINE_STUB) on Wine/Proton for both steam_delta and package_delta.
+    static void PortableDeltaWithoutMsDelta(string root,List<string> results) {
+        var folder=Path.Combine(root,"sadp-no-msdelta");
+        var game=Path.Combine(folder,"game");
+        var tools=Path.Combine(folder,"tools");
+        var patches=Path.Combine(tools,"patches");
+        var cache=Path.Combine(folder,"cache");
+        var inputs=Path.Combine(folder,"inputs");
+        Directory.CreateDirectory(game);Directory.CreateDirectory(patches);Directory.CreateDirectory(cache);Directory.CreateDirectory(inputs);
+        foreach(var tool in new[]{"7z.exe","7z.dll"})
+            File.Copy(Path.Combine(@"C:\Program Files\7-Zip",tool),Path.Combine(tools,tool));
+        CopyBootstrapFixture(tools);
+        // Install a deliberately failing DeltaTool.exe returning -2147483392 (0x80000100) to prove SADP never calls it.
+        File.Copy(Assembly.GetExecutingAssembly().Location,Path.Combine(tools,"DeltaTool.exe"));
+
+        var hoodlum=Bytes("hoodlum-1.0-us-pe",65536);
+        var laa=(byte[])hoodlum.Clone();laa[0x156]^=0x20;
+        var srcExe=Path.Combine(inputs,"hoodlum.exe");var dstExe=Path.Combine(inputs,"laa.exe");
+        File.WriteAllBytes(srcExe,hoodlum);File.WriteAllBytes(dstExe,laa);
+        DeltaPatch.Create(srcExe,dstExe,Path.Combine(patches,"hoodlum.sadelta"));
+
+        // Shifted/inserted/deleted binary file for steam_delta + package_delta
+        var origDat=Bytes("original-script-img",8192);
+        var modDat=new byte[9000];
+        Array.Copy(origDat,0,modDat,0,3000);
+        var ins=Bytes("inserted-block",808);Array.Copy(ins,0,modDat,3000,ins.Length);
+        Array.Copy(origDat,3000,modDat,3000+ins.Length,origDat.Length-3000);
+        modDat[7500]^=0x55;
+        var srcDat=Path.Combine(inputs,"orig.dat");var dstDat=Path.Combine(inputs,"mod.dat");
+        File.WriteAllBytes(srcDat,origDat);File.WriteAllBytes(dstDat,modDat);
+        DeltaPatch.Create(srcDat,dstDat,Path.Combine(patches,"script.sadelta"));
+
+        // Corrupt/wrong-source rejection unit checks on DeltaPatch directly
+        var wrongSrc=Path.Combine(inputs,"wrong.exe");
+        var badBytes=(byte[])hoodlum.Clone();badBytes[10]^=1;File.WriteAllBytes(wrongSrc,badBytes);
+        bool rejectedWrong=false;
+        try{DeltaPatch.Apply(wrongSrc,Path.Combine(patches,"hoodlum.sadelta"),Path.Combine(inputs,"bad1.out"));}catch(IOException){rejectedWrong=true;}
+        Assert(rejectedWrong && !File.Exists(Path.Combine(inputs,"bad1.out")),"SADP rejects wrong source SHA-256");
+
+        var corruptPatch=Path.Combine(inputs,"corrupt.sadelta");
+        var pBytes=File.ReadAllBytes(Path.Combine(patches,"hoodlum.sadelta"));
+        pBytes[112]^=0xff;File.WriteAllBytes(corruptPatch,pBytes);
+        bool rejectedCorrupt=false;
+        try{DeltaPatch.Apply(srcExe,corruptPatch,Path.Combine(inputs,"bad2.out"));}catch(Exception){rejectedCorrupt=true;}
+        Assert(rejectedCorrupt && !File.Exists(Path.Combine(inputs,"bad2.out")),"SADP rejects corrupted patch stream");
+
+        // End-to-end Composer.Prepare with failing DeltaTool.exe (-2147483392) MUST succeed through SADP!
+        File.WriteAllBytes(Path.Combine(game,"gta_sa.exe"),hoodlum);
+        File.WriteAllBytes(Path.Combine(game,"script.img"),origDat);
+        var iso=Path.Combine(folder,"synthetic.iso");File.WriteAllText(iso,"unit fixture");
+        var manifest=new Manifest {
+            schema=1, packages=new Package[0],
+            profile=new ProfileIndex{schema=1,profile="sadp fixture",stock_steam_executable_sha256=Engine.Hash(hoodlum)},
+            files=new[]{
+                new Recipe{path="gta_sa.exe",kind="steam_delta",source="gta_sa.exe",source_sha256=Engine.Hash(hoodlum),source_bytes=hoodlum.Length,
+                    patch="hoodlum.sadelta",sha256=Engine.Hash(laa),bytes=laa.Length,components=new string[0]},
+                new Recipe{path="script.img",kind="steam_delta",source="script.img",source_sha256=Engine.Hash(origDat),source_bytes=origDat.Length,
+                    patch="script.sadelta",sha256=Engine.Hash(modDat),bytes=modDat.Length,components=new string[0]}
+            }
+        };
+        string prepared=null;Exception failure=null;
+        try{new Composer(manifest,tools,cache).Prepare(game,iso,out prepared);}catch(Exception e){failure=e;}
+        Assert(ImportBoundary(failure),"SADP steam_delta reached ISO boundary despite broken DeltaTool (-2147483392): "+failure);
+        Assert(Engine.Hash(Path.Combine(prepared,"gta_sa.exe"))==Engine.Hash(laa),"SADP prepared exact gta_sa.exe without msdelta");
+        Assert(Engine.Hash(Path.Combine(prepared,"script.img"))==Engine.Hash(modDat),"SADP prepared exact script.img without msdelta");
+        Assert(Engine.Hash(Path.Combine(game,"gta_sa.exe"))==Engine.Hash(hoodlum),"Owner gta_sa.exe untouched");
+        results.Add("sadp-portable-delta-without-msdelta");
     }
     // Full preparation with test doubles for the ISO importer and probe:
     // the profile index must record the edition actually used, and a
@@ -730,6 +811,7 @@ static class PortablePackageTests {
             Case(root,"wrong-public-password",false,false,false,false,false,false,true,true);results.Add("wrong-public-password");
             EditionCases(root,results);
             OptionalUrbanizeDeltaFailure(root,results);
+            PortableDeltaWithoutMsDelta(root,results);
             ExecutableCompatibility(root,results);
             UncataloguedCopiedOriginals(root,results);
             StandaloneCases(root,results);

@@ -33,6 +33,7 @@ jobs:
           )
           $src = @(
             'installer/SetupCore.cs',
+            'installer/portable/DeltaPatch.cs',
             'installer/portable/PortableCore.cs',
             'installer/portable/Editions.cs',
             'installer/portable/Standalone.cs',

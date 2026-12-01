@@ -47,8 +47,11 @@ namespace SAPortable {
         internal static Action<string,string,string> ShortcutWriter = CreateShortcut;
         internal static Func<string,string> ShortcutReader = ShortcutTarget;
         static bool IsShortcutNotImplemented(Exception error) {
-            for(var current=error;current!=null;current=current.InnerException)
-                if(current is NotImplementedException || unchecked((uint)current.HResult)==0x80004001u)return true;
+            for(var current=error;current!=null;current=current.InnerException) {
+                if(current is NotImplementedException || current is PlatformNotSupportedException)return true;
+                var hr=unchecked((uint)current.HResult);
+                if(hr==0x80004001u || hr==0x80040154u || hr==0x80004002u)return true;
+            }
             return false;
         }
         static string FallbackLauncherScript(string profile) {

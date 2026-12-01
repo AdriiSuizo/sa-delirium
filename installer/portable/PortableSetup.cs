@@ -682,6 +682,8 @@ namespace SAPortable {
                 return "No se pudo descargar un componente. Comprueba tu conexión e inténtalo de nuevo.";
             if (error is IOException && (error.HResult & 0xffff) == 112)
                 return "No hay espacio suficiente en disco. Libera espacio y vuelve a intentarlo.";
+            if (error.Data["SetupExitCode"] is int && (int)error.Data["SetupExitCode"] == -2147483392)
+                return "Un parche heredado requirió msdelta.dll, que no está disponible en este entorno (Wine/Proton). Usa el instalador actualizado o una copia compatible de Steam o PC 1.0 US.";
             return message.Length > 270 ? message.Substring(0, 267) + "…" : message;
         }
 
