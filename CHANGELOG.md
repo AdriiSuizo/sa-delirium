@@ -1,5 +1,10 @@
 # Historial / Changelog
 
+## 0.6.8
+
+[Notas de la versión](docs/RELEASE-DeliriumPlus-SA.md). Publicación por Mod Loader con dos rutas de instalación en un solo RAR; mejoras de deformación, cristales, caídas y arrestos.
+
+
 ## 0.6.6+installer.2 · parches binarios autónomos (sin msdelta.dll)
 
 - Sustituye los parches MSDelta (`msdelta.dll`) por un motor binario autónomo (`SADP` v1) integrado en el propio instalador, corrigiendo el error `Código -2147483392` (`0x80000100`) al preparar `gta_sa.exe` y el resto de deltas en Wine/Proton u otros entornos sin `msdelta.dll`.
