@@ -61,11 +61,26 @@ namespace SAPortable {
     }
     public enum SetupPhase { Validation, Packages, Files, Resources, Install, Restore }
 
+    internal static class PackExtras {
+        internal static readonly string[] Ids = { "cleo", "project2dfx", "skygfx", "ps2-time-cycle", "frameratevigilante", "widescreen", "window", "izzy-s-lively-vehicle-physics", "trainer" };
+        internal static readonly string[] Names = { "CLEO 4 y CLEO+", "Project2DFX (luces)", "SkyGfx", "Colores de PS2", "Framerate Vigilante", "Pantalla panorámica", "Modo ventana", "Conducción alternativa de Izzy", "Grinch Trainer (archivado, desactivado por estabilidad)" };
+        internal static void Apply(Manifest manifest, IEnumerable<string> disabled) {
+            var off = new HashSet<string>(disabled, StringComparer.OrdinalIgnoreCase);
+            if (off.Except(Ids.Concat(new[] { "fxsfuncs", "urbanize", "nextgen-effects" }), StringComparer.OrdinalIgnoreCase).Any()) throw new ArgumentException("Componente opcional desconocido.");
+            manifest.files = manifest.files.Where(file => file.components == null || file.components.Length == 0 ||
+                !file.components.All(id => off.Contains(id))).ToArray();
+        }
+        internal static bool PcSource(string path) {
+            return String.Equals(Path.GetFileName(path), "GTAIV.exe", StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
     public sealed class Manifest {
         public int schema;
         public string version;
         public bool lab_only;
         public bool unified;
+        public bool shared_asi;
         public bool choose_compatible_renderer;
         public bool prepare_legacy_directx;
         public string tools_sha256;
@@ -377,7 +392,7 @@ namespace SAPortable {
             if(!edition.accepted)throw new IOException(edition.message);
             var steam=edition.folder;
             iso=Path.GetFullPath(iso);Paths.NoLinks(steam);Paths.NoLinks(iso);
-            if(!File.Exists(iso) || !Path.GetExtension(iso).Equals(".iso",StringComparison.OrdinalIgnoreCase))throw new IOException("Selecciona la ISO de GTA IV para Xbox 360.");
+            if(!File.Exists(iso) || (!Path.GetExtension(iso).Equals(".iso",StringComparison.OrdinalIgnoreCase) && !(Manifest.shared_asi && PackExtras.PcSource(iso))))throw new IOException("Selecciona la ISO de GTA IV para Xbox 360.");
             var originals = ScanOriginals(Manifest, edition, Cancelled, Progress);
             if (originals.Missing.Count != 0) {
                 bool vorbisMissing = originals.Missing.Contains(Originals.VorbisFile, StringComparer.OrdinalIgnoreCase);
@@ -386,19 +401,26 @@ namespace SAPortable {
                     : "Revisa los archivos de San Andreas. Falta un original compatible de " + originals.Missing[0] +
                         (originals.Missing.Count == 1 ? "." : " y " + (originals.Missing.Count - 1) + " más.") +
                         " Usa una copia limpia o verifica sus archivos en la tienda.";
+                if (originals.Missing.Count == 1 && originals.Missing[0].Equals(LoadingScreens, StringComparison.OrdinalIgnoreCase)) {
+                    message = File.Exists(Paths.Inside(steam, LoadingScreens))
+                        ? "El archivo " + LoadingScreens + " existe, pero no se pudo validar su estructura de texturas."
+                        : "Falta el archivo de pantallas de carga " + LoadingScreens + ".";
+                    message += " Restaura este archivo desde tu copia de San Andreas para la instalación completa.";
+                    if (Manifest.unified && !Manifest.shared_asi && Solo.NativeCompatible(edition)) message += " También puedes elegir Solo Delirium.";
+                }
                 var error = new IOException(message);
                 error.Data["SetupOriginals"] = String.Join(", ", originals.Missing.Take(20));
                 throw error;
             }
             if (originals.Uncatalogued.Count != 0)
                 Progress(0,0,"Se conservarán " + originals.Uncatalogued.Count +
-                    " archivos de audio, vídeo, configuración o idioma de esta edición sin exigir su hash catalogado.");
+                    " archivos de tu copia con sus huellas verificadas durante la preparación.");
             if (originals.EnglishFallbacks.Count != 0)
                 Progress(0,0,"Se usará el inglés para " + originals.EnglishFallbacks.Count + " traducciones que faltan.");
             Directory.CreateDirectory(cache);
             var bootstrap=Path.Combine(tools,"sa-delirium-bootstrap.exe");
             Progress(0,0,"Comprobando la ISO de GTA IV…");
-            Run(bootstrap,"--check-iso "+Quote(iso),Paths.Inside(cache,"iso-check-"+Guid.NewGuid().ToString("N")+".log"),"la comprobación de la ISO de GTA IV",showToolError:true);
+            if (!(Manifest.shared_asi && PackExtras.PcSource(iso))) Run(bootstrap,"--check-iso "+Quote(iso),Paths.Inside(cache,"iso-check-"+Guid.NewGuid().ToString("N")+".log"),"la comprobación de la ISO de GTA IV",showToolError:true);
             preparedRoot=Paths.Inside(cache,"prepared-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(preparedRoot);
             Phase(SetupPhase.Packages);
             var sources=new Dictionary<string,string>();
@@ -494,7 +516,7 @@ namespace SAPortable {
             }
             Phase(SetupPhase.Resources);
             Progress(0,0,"Preparando Delirium desde tu ISO…");
-            Run(bootstrap,Quote(preparedRoot)+" --iso "+Quote(iso),Paths.Inside(preparedRoot,"iso-import.log"),"la importación desde la ISO de GTA IV",showToolError:true);
+            Run(bootstrap,Manifest.shared_asi ? "--prepare-addon "+Quote(preparedRoot)+" "+Quote(preparedRoot)+" "+Quote(iso) : Quote(preparedRoot)+" --iso "+Quote(iso),Paths.Inside(preparedRoot,"iso-import.log"),"la importación desde la ISO de GTA IV",showToolError:true);
             if (Manifest.unified) ImportMeleeAudio(bootstrap, preparedRoot, iso);
             var files=Manifest.files.Select(f=>{RecipeSource o;var used=outputs.TryGetValue(f.path,out o);
                 return new ProfileFile {path=f.path,sha256=used?o.sha256:f.sha256,bytes=used?o.bytes:f.bytes,components=f.components};}).ToList();
@@ -502,7 +524,7 @@ namespace SAPortable {
             if(Manifest.prepare_legacy_directx)EnsureLegacyRuntime(preparedRoot);
             if(Manifest.choose_compatible_renderer)SelectRenderer(preparedRoot,files);
             IndexResources(preparedRoot, files);
-            if(!HdModels) {
+            if(!HdModels && !Manifest.shared_asi) {
                 Progress(0,0,"Suavizando codos y rodillas de tus modelos…");
                 SoftModels.Write(preparedRoot,files,x=>{Skipped.Add(x);Progress(0,0,x);});
             }
@@ -581,7 +603,7 @@ namespace SAPortable {
             Directory.CreateDirectory(Path.GetDirectoryName(optional));
             File.Move(source,optional);
             trainer.path=optionalPath;
-            var explanation="Grinch Trainer se entrega DESACTIVADO por defecto en SA Delirium.\r\n" +
+            var explanation="Grinch Trainer se entrega DESACTIVADO por defecto en DeliriumPlus SA by AdriiSuizo.\r\n" +
                 "Se ha observado un cierre al iniciar partidas al combinarlo con el motor de físicas.\r\n" +
                 "El archivo verificado se conserva sin modificar aquí, fuera de las carpetas de plugins.\r\n" +
                 "Para reactivarlo voluntariamente, copia GrinchTrainerSA.asi.disabled a la raíz\r\n" +
@@ -618,6 +640,46 @@ namespace SAPortable {
             return file.path.Equals("gta_sa.exe", StringComparison.OrdinalIgnoreCase);
         }
 
+        internal const string LoadingScreens = "models/txd/LOADSCS.txd";
+
+        // RenderWare chunks have a 12-byte header: type, payload length and library version.
+        // Skip texture data in place; a custom high-resolution pack need not fit in memory.
+        static bool ReadChunk(BinaryReader reader, long limit, out uint type, out long end) {
+            var stream = reader.BaseStream;
+            type = 0; end = 0;
+            if (limit - stream.Position < 12) return false;
+            type = reader.ReadUInt32();
+            long length = reader.ReadUInt32();
+            reader.ReadUInt32();
+            end = stream.Position + length;
+            return end <= limit;
+        }
+
+        static bool IsLoadingDictionary(string path) {
+            using (var reader = new BinaryReader(File.OpenRead(path))) {
+                var stream = reader.BaseStream;
+                uint type;
+                long dictionaryEnd, infoEnd;
+                if (!ReadChunk(reader, stream.Length, out type, out dictionaryEnd) || type != 0x16 ||
+                    !ReadChunk(reader, dictionaryEnd, out type, out infoEnd) || type != 1 ||
+                    infoEnd - stream.Position < 4) return false;
+                int remaining = reader.ReadUInt16();
+                if (remaining == 0) return false;
+                stream.Position = infoEnd;
+                while (stream.Position < dictionaryEnd) {
+                    long end;
+                    if (!ReadChunk(reader, dictionaryEnd, out type, out end)) return false;
+                    if (type == 0x15) {
+                        long nativeEnd;
+                        if (--remaining < 0 || !ReadChunk(reader, end, out type, out nativeEnd) ||
+                            type != 1 || nativeEnd - stream.Position < 88) return false;
+                    }
+                    stream.Position = end;
+                }
+                return remaining == 0;
+            }
+        }
+
         // Only allow varying hashes for non-executable originals copied verbatim
         // from the owner's game. Different retail editions/localizations may
         // include distinct audio, intro videos and .gxt language databases.
@@ -625,7 +687,9 @@ namespace SAPortable {
         internal static bool CanCopyUnrecognizedOriginal(Recipe file) {
             if (file.kind != "steam" || String.IsNullOrEmpty(file.source)) return false;
             var path = file.source.Replace('\\', '/');
-            return path.StartsWith("audio/sfx/", StringComparison.OrdinalIgnoreCase) ||
+            return (path.Equals(LoadingScreens, StringComparison.OrdinalIgnoreCase) &&
+                    String.Equals(file.path.Replace('\\', '/'), LoadingScreens, StringComparison.OrdinalIgnoreCase)) ||
+                   path.StartsWith("audio/sfx/", StringComparison.OrdinalIgnoreCase) ||
                    path.StartsWith("audio/streams/", StringComparison.OrdinalIgnoreCase) ||
                    path.Equals("stream.ini", StringComparison.OrdinalIgnoreCase) ||
                    (path.StartsWith("movies/", StringComparison.OrdinalIgnoreCase) &&
@@ -643,6 +707,8 @@ namespace SAPortable {
             // Reject missing, empty or implausibly large inputs while keeping
             // normal localized media and game text independent of exact hashes.
             if (length <= 0 || length > 2L * 1024 * 1024 * 1024) return null;
+            if (file.source.Replace('\\','/').Equals(LoadingScreens, StringComparison.OrdinalIgnoreCase) &&
+                !IsLoadingDictionary(path)) return null;
             var sha256 = Engine.Hash(path);
             return new RecipeSource { name="Copia original no catalogada", source=file.source,
                 source_sha256=sha256, source_bytes=length, sha256=sha256, bytes=length };

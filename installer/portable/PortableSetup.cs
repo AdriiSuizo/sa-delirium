@@ -13,6 +13,10 @@ using System.Threading;
 using System.Windows.Forms;
 using SASetup;
 
+[assembly: AssemblyProduct("DeliriumPlus SA by AdriiSuizo")]
+[assembly: AssemblyCompany("AdriiSuizo")]
+[assembly: AssemblyTitle("DeliriumPlus SA by AdriiSuizo · Instalador")]
+
 namespace SAPortable {
     public static class Program {
         public static string ReleaseVersion(Manifest manifest) { return manifest.version ?? "Local"; }
@@ -119,7 +123,7 @@ namespace SAPortable {
                     Recipe[] soloRecipes=null;
                     if(solo) {
                         if(!manifest.unified || !Solo.NativeCompatible(edition))
-                            throw new IOException("Solo Delirium requiere el ejecutable nativo compatible de GTA SA 1.0 US. El perfil completo puede preparar otras copias verificadas aparte.");
+                            throw new IOException("Solo DeliriumPlus SA requiere el ejecutable nativo compatible de GTA SA 1.0 US. El perfil completo puede preparar otras copias verificadas aparte.");
                         soloRecipes=Solo.Recipes(manifest,Solo.NeedsLoader(steam, message => progress(0, 0, message)));
                         Solo.CheckLocations(steam,soloRecipes);
                     }
@@ -154,6 +158,8 @@ namespace SAPortable {
                 manifest=ReadManifest();
                 if(cli) {
                     object result;var report=Option(args,"--report");var cache=Option(args,"--cache",DefaultCache);
+                    if (manifest.shared_asi && args.Contains("--without"))
+                        PackExtras.Apply(manifest, Option(args,"--without").Split(new[]{','},StringSplitOptions.RemoveEmptyEntries));
                     switch(args[0]) {
                         case "--detect":result=new{version=ReleaseVersion(manifest),steam=Discovery.SteamGames(),editions=Discovery.SteamGames().Select(g=>Identify(manifest,g)).ToArray(),iso_required=true,development_source_required=false,omissions=manifest.omissions};break;
                         case "--soften":{var kept=new List<ProfileFile>();result=new{models=SoftModels.Write(Option(args,"--target"),kept,delegate{}),files=kept};break;}
@@ -201,6 +207,7 @@ namespace SAPortable {
         }
     }
     public sealed class SetupForm : Form {
+        readonly HashSet<string> disabledExtras = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         static readonly Color Background = Color.FromArgb(20, 19, 28);
         static readonly Color Surface = Color.FromArgb(33, 30, 46);
         static readonly Color Field = Color.FromArgb(26, 23, 37);
@@ -213,7 +220,7 @@ namespace SAPortable {
         static readonly Color Failed = Color.FromArgb(255, 136, 153);
         const string Channel = "https://www.youtube.com/@AdriiSuizo";
         static readonly string[] Steps = {
-            "Comprobar requisitos", "Preparar componentes", "Copiar archivos", "Importar recursos de GTA IV", "Instalar SA Delirium"
+            "Comprobar requisitos", "Preparar componentes", "Copiar archivos", "Importar recursos de GTA IV", "Instalar DeliriumPlus SA"
         };
         enum Outcome { Pending, Running, Failed, Cancelled, Complete }
 
@@ -240,7 +247,7 @@ namespace SAPortable {
 
         public SetupForm(Manifest manifest) {
             this.manifest = manifest;
-            Text = "SA Delirium · Asistente de instalación";
+            Text = "DeliriumPlus SA by AdriiSuizo · Asistente de instalación";
             Font = new Font("Segoe UI", 9.5f);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScaleDimensions = new SizeF(7, 17);
@@ -254,7 +261,7 @@ namespace SAPortable {
             var header = new Panel { BackColor = Surface, Bounds = new Rectangle(0, 0, 844, 100) };
             Controls.Add(header);
             header.Controls.Add(new Panel { BackColor = Accent, Bounds = new Rectangle(0, 0, 844, 4) });
-            LabelAt(header, new Label(), "SA DELIRIUM", 26, 16, 540, 22, 10, Muted, true);
+            LabelAt(header, new Label(), "DeliriumPlus SA by AdriiSuizo", 26, 16, 540, 22, 10, Muted, true);
             LabelAt(header, new Label(), "Asistente de instalación", 24, 38, 650, 45, 24, TextColor, true);
             var version = LabelAt(header, new Label(), Program.ReleaseVersion(manifest), 580, 19, 236, 26, 11, Muted, true);
             version.TextAlign = ContentAlignment.MiddleRight;
@@ -262,15 +269,15 @@ namespace SAPortable {
             var modes=new Panel {Bounds=new Rectangle(26,114,510,33)};
             Controls.Add(modes);
             full.Text="Instalación completa";full.Bounds=new Rectangle(0,0,224,30);full.Checked=true;
-            solo.Text="Solo Delirium";solo.Bounds=new Rectangle(234,0,240,30);solo.Visible=manifest.unified;
+            solo.Text="Solo DeliriumPlus SA";solo.Bounds=new Rectangle(234,0,240,30);solo.Visible=manifest.unified && !manifest.shared_asi;
             modes.Controls.Add(full);modes.Controls.Add(solo);inputControls.Add(full);inputControls.Add(solo);
             LabelAt(this, packageSummary, "", 26, 151, 513, 53, 9.5f, Muted);
-            ButtonAt(this, new Button(), "Ver componentes…", 562, 119, 256, false, ShowComponents);
+            ButtonAt(this, new Button(), manifest.shared_asi ? "Elegir mods…" : "Ver componentes…", 562, 119, 256, false, ShowComponents);
             AddPath("GTA San Andreas clásico", game, gameHint, 210, BrowseGame);
-            AddPath("ISO de GTA IV para Xbox 360", iso, isoHint, 312, BrowseIso);
-            destinationBrowse = AddPath("Carpeta de SA Delirium", destination, destinationHint, 414, BrowseDestination);
+            AddPath(manifest.shared_asi ? "Tu GTAIV.exe de Steam o ISO de Xbox 360" : "ISO de GTA IV para Xbox 360", iso, isoHint, 312, BrowseIso);
+            destinationBrowse = AddPath("Carpeta de DeliriumPlus SA by AdriiSuizo", destination, destinationHint, 414, BrowseDestination);
             LabelAt(this, new Label(), "Modelos de personajes · instalación completa", 26, 517, 510, 22, 10, TextColor, true);
-            ConfigureRadio(originals, "Originales con codos y rodillas suavizados", 542);
+            ConfigureRadio(originals, manifest.shared_asi ? "Usar los modelos y texturas del juego" : "Originales con codos y rodillas suavizados", 542);
             ConfigureRadio(hd, "Pack HD de V@DO$ · descarga de 278 MB", 568);
             originals.Checked = true;
 
@@ -396,6 +403,21 @@ namespace SAPortable {
         }
 
         void ShowComponents() {
+            if (manifest.shared_asi) {
+                using (var dialog = new Form { Text = "Mods del pack", Font = Font, ClientSize = new Size(530, 425), StartPosition = FormStartPosition.CenterParent, MaximizeBox=false, MinimizeBox=false }) {
+                    var list = new CheckedListBox { CheckOnClick=true, Bounds=new Rectangle(16,50,498,310) };
+                    dialog.Controls.Add(new Label { Text="Delirium, Mod Loader y los controles GTA IV vienen incluidos.", AutoSize=true, Location=new Point(16,16) });
+                    for (int i=0;i<PackExtras.Ids.Length;i++) list.Items.Add(PackExtras.Names[i],!disabledExtras.Contains(PackExtras.Ids[i]));
+                    var ok=new Button { Text="Aplicar", DialogResult=DialogResult.OK, Bounds=new Rectangle(408,375,106,30) };
+                    dialog.Controls.Add(list);dialog.Controls.Add(ok);dialog.AcceptButton=ok;
+                    if (dialog.ShowDialog(this)==DialogResult.OK) {
+                        disabledExtras.Clear();
+                        for (int i=0;i<PackExtras.Ids.Length;i++) if(!list.GetItemChecked(i)) disabledExtras.Add(PackExtras.Ids[i]);
+                        UpdateControls();
+                    }
+                }
+                return;
+            }
             string description;
             if (solo.Checked) {
                 description = "Delirium para GTA San Andreas\r\n"
@@ -408,7 +430,6 @@ namespace SAPortable {
                     .Where(c => ids.Contains(c.id) && (hd.Checked || c.id != "hd-skin-pack-299"))
                     .Select(c => "• " + c.name).OrderBy(name => name));
                 if (manifest.unified) description += "\r\n\r\nEl manejo GTA IV es el predeterminado. Clásico e Izzy están en Pausa → Opciones.";
-                description += "\r\n\r\nUrbanize se descarga del autor si está disponible.";
             }
             using (var dialog = new Form { Text = "Componentes de la instalación", Font = Font, ClientSize = new Size(570, 440),
                 StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog,
@@ -441,7 +462,7 @@ namespace SAPortable {
 
         string IsoPath() {
             var path = ReadPath(iso.Text);
-            return path != null && Path.GetExtension(path).Equals(".iso", StringComparison.OrdinalIgnoreCase) && File.Exists(path) ? path : null;
+            return path != null && (Path.GetExtension(path).Equals(".iso", StringComparison.OrdinalIgnoreCase) || (manifest.shared_asi && PackExtras.PcSource(path))) && File.Exists(path) ? path : null;
         }
 
         void BrowseGame() {
@@ -459,14 +480,14 @@ namespace SAPortable {
 
         void BrowseIso() {
             using (var dialog = new OpenFileDialog {
-                Filter = "Imagen de disco Xbox 360 (*.iso)|*.iso", CheckFileExists = true,
-                Title = "Selecciona tu ISO de GTA IV para Xbox 360", RestoreDirectory = true
+                Filter = manifest.shared_asi ? "GTA IV (GTAIV.exe o ISO)|GTAIV.exe;*.iso" : "Imagen de disco Xbox 360 (*.iso)|*.iso", CheckFileExists = true,
+                Title = manifest.shared_asi ? "Selecciona tu GTAIV.exe de Steam o tu ISO de Xbox 360" : "Selecciona tu ISO de GTA IV para Xbox 360", RestoreDirectory = true
             }) if (dialog.ShowDialog(this) == DialogResult.OK) iso.Text = dialog.FileName;
         }
 
         void BrowseDestination() {
             using (var dialog = new FolderBrowserDialog {
-                Description = "Elige dónde instalar SA Delirium.",
+                Description = "Elige dónde instalar DeliriumPlus SA by AdriiSuizo.",
                 SelectedPath = Directory.Exists(ReadPath(destination.Text)) ? ReadPath(destination.Text) : "",
                 ShowNewFolderButton = true
             }) if (dialog.ShowDialog(this) == DialogResult.OK) destination.Text = dialog.SelectedPath;
@@ -514,7 +535,7 @@ namespace SAPortable {
             var image = IsoPath();
             var own = ReadPath(destination.Text);
             var destinationIssue = edition == null || !edition.accepted ? null : pure ?
-                (Solo.NativeCompatible(edition) ? null : "Solo Delirium requiere un ejecutable 1.0 US compatible. Prueba la instalación completa para esta edición.") :
+                (Solo.NativeCompatible(edition) ? null : "Solo DeliriumPlus SA requiere un ejecutable 1.0 US compatible. Prueba la instalación completa para esta edición.") :
                 !steamMode ? DestinationIssue(own) : null;
             install.Enabled = !busy && !manifest.lab_only && edition != null && edition.accepted && image != null && destinationIssue == null;
             restore.Enabled = !busy && RestoreTarget() != null;
@@ -529,6 +550,7 @@ namespace SAPortable {
                 ? "Añade físicas, combate, movimiento y conducción de Delirium a tu juego. Añade un cargador ASI verificado si hace falta. Conserva tus mods."
                 : "Delirium, fixes, aspecto PS2, Trainer, Mod Loader, CLEO, Urbanize e Izzy." +
                   (manifest.unified ? " El manejo GTA IV viene seleccionado; puedes cambiarlo en el menú." : "");
+            if(manifest.shared_asi) packageSummary.Text = "DeliriumPlus SA con "+(PackExtras.Ids.Length-disabledExtras.Count)+" extras seleccionados. Puedes cambiarlos en Elegir mods.";
             gameHint.Text = edition != null ? (edition.accepted ? edition.edition + " · " + edition.executable : edition.message)
                 : Directory.Exists(GameFolder()) ? "Identificando el ejecutable…" :
                 String.IsNullOrWhiteSpace(game.Text) ? "Tu instalación actual sirve para verificar el juego y leer sus archivos." :
@@ -537,8 +559,9 @@ namespace SAPortable {
             gameHint.AutoEllipsis = true;
             isoHint.Text = image != null ? "Se extraerán las físicas, animaciones y sonidos desde esta ISO." :
                 String.IsNullOrWhiteSpace(iso.Text) ? "Elige tu ISO para importar las físicas, animaciones y sonidos de GTA IV." : "Elige un archivo .iso que exista y esté accesible.";
+            if(manifest.shared_asi) isoHint.Text = image!=null ? "Fuente de GTA IV seleccionada." : "Selecciona GTAIV.exe de Steam o tu ISO de Xbox 360.";
             isoHint.ForeColor = image == null && !String.IsNullOrWhiteSpace(iso.Text) ? Warning : Muted;
-            destinationHint.Text = pure ? "Solo Delirium se añade al GTA San Andreas que has elegido." :
+            destinationHint.Text = pure ? "Solo DeliriumPlus SA se añade al GTA San Andreas que has elegido." :
                 steamMode ? "El mod se abre desde el botón Jugar de Steam." :
                 destinationIssue ?? "El mod se instala aparte y se abre con un acceso directo.";
             destinationHint.ForeColor = destinationIssue == null ? Muted : Warning;
@@ -564,15 +587,16 @@ namespace SAPortable {
                 detail.Text = destinationIssue;
             } else {
                 status.Text = "Listo para instalar";
-                detail.Text = pure ? "Se añadirán los archivos de Delirium. Tus partidas y tu ejecutable se conservan." :
+                detail.Text = pure ? "Se añadirán Delirium (física y combate) y Plus by AdriiSuizo (módulos de juego). Tus partidas y tu ejecutable se conservan." :
                     steamMode ? "Se guardará una copia de respaldo del ejecutable para poder restaurar Steam." :
-                    "Tu juego original se conservará. Se creará un acceso directo a SA Delirium.";
+                    "Tu juego original se conservará. Se creará un acceso directo a DeliriumPlus SA by AdriiSuizo.";
             }
         }
 
         sealed class SetupJob {
             public string Target, Image, Destination, Edition;
             public bool Restore, Hd, Solo;
+            public string[] Disabled;
         }
 
         sealed class SetupUpdate {
@@ -587,7 +611,7 @@ namespace SAPortable {
                 case SetupPhase.Packages: return "Preparando componentes";
                 case SetupPhase.Files: return "Copiando archivos";
                 case SetupPhase.Resources: return "Importando recursos";
-                case SetupPhase.Install: return "Instalando SA Delirium";
+                case SetupPhase.Install: return "Instalando DeliriumPlus SA";
                 default: return "Restaurando";
             }
         }
@@ -615,7 +639,7 @@ namespace SAPortable {
             var target = undo ? RestoreTarget() : ReadPath(game.Text);
             if (target == null || (!undo && !install.Enabled)) return;
             job = new SetupJob { Target = target, Image = IsoPath(), Destination = ReadPath(destination.Text),
-                Edition = EditionDiagnostic(edition),
+                Edition = EditionDiagnostic(edition), Disabled = disabledExtras.ToArray(),
                 Restore = undo, Hd = hd.Checked && !solo.Checked, Solo = solo.Checked };
             verifyDelay.Stop();
             restoring = undo;
@@ -636,6 +660,7 @@ namespace SAPortable {
             var currentPhase = request.Restore ? SetupPhase.Restore : SetupPhase.Validation;
             try {
                 var fresh = Program.ReadManifest();
+                if (fresh.shared_asi && !request.Restore) PackExtras.Apply(fresh, request.Disabled);
                 if (request.Restore) {
                     e.Result = Program.Restore(fresh, request.Target);
                     return;
@@ -753,7 +778,7 @@ namespace SAPortable {
                 var own = receipt.Mode == "standalone";
                 status.Text = receipt.State == "installed" ? "Ya puedes jugar" : "Juego restaurado";
                 detail.Text = receipt.State == "installed"
-                    ? (receipt.Mode == "solo" ? "Abre tu juego como de costumbre." : own ? "Abre SA Delirium desde su acceso directo." : "Abre San Andreas con Jugar en Steam.") +
+                    ? (receipt.Mode == "solo" ? "Abre tu juego como de costumbre." : own ? "Abre el acceso directo «SA Delirium»." : "Abre San Andreas con Jugar en Steam.") +
                         (receipt.SavesFrom != null ? "\n\nSe han recuperado tus partidas anteriores." : "")
                     : "Restauración terminada en: " + receipt.Target + ". El perfil y sus partidas están en la copia de respaldo.";
                 checkedFolder = null;
@@ -792,7 +817,7 @@ namespace SAPortable {
 
         static void DiagnosticDialog(IWin32Window owner, Font font, string explanation, string text) {
             using (var dialog = new Form {
-                Text = "SA Delirium · Ayuda con la instalación", Font = font, ClientSize = new Size(658, 460),
+                Text = "DeliriumPlus SA by AdriiSuizo · Ayuda con la instalación", Font = font, ClientSize = new Size(658, 460),
                 StartPosition = owner == null ? FormStartPosition.CenterScreen : FormStartPosition.CenterParent,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 MaximizeBox = false, MinimizeBox = false, BackColor = Background, ForeColor = TextColor
@@ -851,7 +876,7 @@ namespace SAPortable {
 
         public static string Build(string version, string phase, string edition, bool hdModels, Exception error, params string[] paths) {
             var report = new StringBuilder();
-            report.AppendLine("Problema al instalar SA Delirium " + version);
+            report.AppendLine("Problema al instalar DeliriumPlus SA by AdriiSuizo " + version);
             report.AppendLine("Windows " + Environment.OSVersion.Version + (Environment.Is64BitOperatingSystem ? " · 64 bits" : " · 32 bits"));
             report.AppendLine("Paso: " + phase);
             if (!String.IsNullOrEmpty(edition)) report.AppendLine("GTA SA: " + edition);

@@ -1,82 +1,117 @@
-# Historial / Changelog
+# DeliriumPlus SA by AdriiSuizo Â· Historial
+
+## 0.6.9 — Estabilidad PC
+
+- Setup deja de incluir FxsFuncs y Urbanize. El informe #9 sitúa el cierre en FxsFuncs durante la partida.
+- Documentado cómo desactivar la cámara de combate IV para mods de primera persona.
+- Núcleo, animaciones, físicas y RAR público de arrastrar y soltar sin cambios.
+
 
 ## 0.6.8
 
-[Notas de la versión](docs/RELEASE-DeliriumPlus-SA.md). Publicación por Mod Loader con dos rutas de instalación en un solo RAR; mejoras de deformación, cristales, caídas y arrestos.
+Al apuntar a pie con la cámara de combate IV, pulsa **1** en la fila superior del teclado para alternar de hombro. Con mando, la cruceta izquierda y derecha elige el lado.
 
+Corrección privada de carga: lectura de partidas estándar de Steam/v2 mediante una copia temporal compatible con los scripts 1.0, conservando el original. Corregida una frenada de CJ que podía quedarse fija al reanudar la marcha. La apertura en movimiento admite a CJ y la extracción lenta de ocupantes pasa a física desde la pose del tirón cuando el cuerpo queda fuera del coche. El cierre comunicado con Y continúa bajo diagnóstico; no se considera resuelto por estos cambios.
 
-## 0.6.6+installer.2 · parches binarios autónomos (sin msdelta.dll)
+SA Delirium pasa a llamarse **DeliriumPlus SA by AdriiSuizo**. Las ediciones anteriores se identifican como *Legacy*. Las instalaciones existentes conservan el mismo archivo ASI, los ajustes, las partidas y la cachÃ© de recursos.
 
-- Sustituye los parches MSDelta (`msdelta.dll`) por un motor binario autónomo (`SADP` v1) integrado en el propio instalador, corrigiendo el error `Código -2147483392` (`0x80000100`) al preparar `gta_sa.exe` y el resto de deltas en Wine/Proton u otros entornos sin `msdelta.dll`.
-- Amplía el respaldo de accesos directos (`SA Delirium.cmd`) cuando `WScript.Shell` devuelve `REGDB_E_CLASSNOTREG` (`0x80040154`) o `E_NOINTERFACE` (`0x80004002`).
+El stick izquierdo permite pasar de andar despacio a correr. Mantener A en Xbox activa el esprint. Cuando CJ camina contra un peatÃ³n, el contacto activa el equilibrio fÃ­sico desde la postura y el movimiento de sus extremidades. El contacto continuado mantiene activa esa respuesta. CJ completa su frenada antes de iniciar los gestos en reposo. La reacciÃ³n a un impacto fuerte usa la postura de reposo del modelo para los brazos.
 
-## 0.6.6+installer.1 · copias con solo inglés
+Corrección privada de contactos: los NPCs también activan equilibrio al chocar entre sí. Un nuevo empujón durante la recuperación de pie retoma el mismo cuerpo, sin exigir otra embestida ni mandarlo a caída. Los contactos resueltos con coches intactos y deformados pueden activar atropellos; un NPC que ya reacciona a otro golpe puede pasar a la respuesta de vehículo. La región principal de física sigue a CJ, con regiones adicionales para los cuerpos cercanos. Los cadáveres próximos a vehículos conservan simulación para evitar quedar suspendidos cuando el soporte se mueve.
 
-- El instalador conserva las traducciones disponibles. Si falta el francés, alemán, italiano o español, usa el inglés de la propia instalación para ese idioma.
+Continuidad privada de empujones: el contacto nuevo mantiene el equilibrio al terminar la reacción y conserva la tarea durante la recuperación de pie. La transición parte de la pose visible. Los contactos entre NPCs usan el presupuesto común, sin el antiguo veto de ocho empujones ni la espera por pareja. Se registra la primera excepción también en partidas normales para investigar el cierre comunicado; su causa todavía no está confirmada.
 
-## 0.6.6 · SPAS-12, contraataques y cobertura
+Corrección privada del gesto a pie: soltar Círculo o detenerse ya no libera el gesto para arrancar otro ataque. Un contacto durante el gesto manual pertenece a ese mismo empujón. La recuperación de pie de CJ mezcla directamente hacia Niko; los NPC conservan su estado de marcha. El teletransporte comunicado sigue bajo investigación, sin afirmar que esté resuelto.
 
-- Cadencia de la SPAS-12 sincronizada con su animación de disparo.
+## 0.6.7-rc.8.2 Â· candidato privado para grabar
+
+- Las instalaciones nuevas usan `ProtectMissions=0`.
+- El RAR ofrece una sola copia de archivos para preparar un GTA limpio y conserva la entrada `modloader` para instalaciones existentes.
+- El EXE incorpora los parches SADP del instalador pÃºblico.
+
+## 0.6.7-rc.8.1 Â· candidato privado
+
+- El pack incorpora el respaldo en inglÃ©s para las traducciones ausentes y valida las pantallas de carga personalizadas.
+- Delirium sigue activo en las fases jugables de las misiones. La protecciÃ³n conserva los controles del juego en secuencias de guion y protege sus actores y vehÃ­culos.
+- El RAR manual incluye los arreglos Essentials del pack y el ajustador de lÃ­mites como opciÃ³n separada. El ASI conserva GInput con el perfil GTA IV.
+- El modo por lÃ­nea de comandos conserva los extras predeterminados cuando se omite `--without`.
+
+## 0.6.7-rc.7.1 Â· pantallas de carga personalizadas
+
+- La instalaciÃ³n completa conserva el archivo de pantallas de carga del jugador cuando varÃ­a su huella y su estructura TXD es vÃ¡lida. Si falta o estÃ¡ daÃ±ado, el asistente indica quÃ© archivo restaurar.
+
+## 0.6.6+installer.2 Â· parches binarios autÃ³nomos (sin msdelta.dll)
+
+- Sustituye los parches MSDelta (`msdelta.dll`) por un motor binario autÃ³nomo (`SADP` v1) integrado en el propio instalador, corrigiendo el error `CÃ³digo -2147483392` (`0x80000100`) al preparar `gta_sa.exe` y el resto de deltas en Wine/Proton u otros entornos sin `msdelta.dll`.
+- AmplÃ­a el respaldo de accesos directos (`SA Delirium.cmd`) cuando `WScript.Shell` devuelve `REGDB_E_CLASSNOTREG` (`0x80040154`) o `E_NOINTERFACE` (`0x80004002`).
+
+## 0.6.6+installer.1 Â· copias con solo inglÃ©s
+
+- El instalador conserva las traducciones disponibles. Si falta el francÃ©s, alemÃ¡n, italiano o espaÃ±ol, usa el inglÃ©s de la propia instalaciÃ³n para ese idioma.
+
+## 0.6.6 Â· SPAS-12, contraataques y cobertura
+
+- Cadencia de la SPAS-12 sincronizada con su animaciÃ³n de disparo.
 - Efectos de contraataque sincronizados con las marcas de impacto.
-- Prioridad de ataque frente a cobertura lejana y ajuste de agarre al volante. [Notas de la versión](docs/RELEASE-0.6.6.md).
+- Prioridad de ataque frente a cobertura lejana y ajuste de agarre al volante. [Notas de la versiÃ³n](docs/RELEASE-0.6.6.md).
 
-## 0.6.5 · cámara, combate y conducción
+## 0.6.5 Â· cÃ¡mara, combate y conducciÃ³n
 
-- Apuntado a pie y disparo dual de SA, corrección de la proyección de cámara y de los efectos de contraataque.
-- Amortiguamiento en taludes y comprobaciones de los blancos durante el disparo. [Notas de la versión](docs/RELEASE-0.6.5.md).
+- Apuntado a pie y disparo dual de SA, correcciÃ³n de la proyecciÃ³n de cÃ¡mara y de los efectos de contraataque.
+- Amortiguamiento en taludes y comprobaciones de los blancos durante el disparo. [Notas de la versiÃ³n](docs/RELEASE-0.6.5.md).
 
-## 0.6.4 · corrección del modo de vídeo
+## 0.6.4 Â· correcciÃ³n del modo de vÃ­deo
 
-- El arranque usa un modo disponible cuando no existe la resolución exacta solicitada. [Pruebas con DXVK y Direct3D 9](docs/AUDIT-0.6.4-video.md).
+- El arranque usa un modo disponible cuando no existe la resoluciÃ³n exacta solicitada. [Pruebas con DXVK y Direct3D 9](docs/AUDIT-0.6.4-video.md).
 
-## 0.6.3 · tráfico, apuntado y combate
+## 0.6.3 Â· trÃ¡fico, apuntado y combate
 
-- Los conductores del tráfico simplificado y con física frenan ante el cuerpo de CJ, incluso mientras se levanta. Se conserva el daño físico por contacto.
+- Los conductores del trÃ¡fico simplificado y con fÃ­sica frenan ante el cuerpo de CJ, incluso mientras se levanta. Se conserva el daÃ±o fÃ­sico por contacto.
 - Recupera el movimiento direccional del spray y ajusta el paso al apuntar.
-- Corrige el reposo, reduce la oscilación de la cabeza con armas a dos manos y recupera efectos de golpes de contraataque.
-- La asistencia antivuelco usa la inclinación actual en cada paso de integración.
-- [Pruebas con tráfico real y alcance](docs/AUDIT-0.6.3-traffic.md).
+- Corrige el reposo, reduce la oscilaciÃ³n de la cabeza con armas a dos manos y recupera efectos de golpes de contraataque.
+- La asistencia antivuelco usa la inclinaciÃ³n actual en cada paso de integraciÃ³n.
+- [Pruebas con trÃ¡fico real y alcance](docs/AUDIT-0.6.3-traffic.md).
 
-## 0.6.3 · tráfico, apuntado y combate
+## 0.6.3 Â· trÃ¡fico, apuntado y combate
 
-- Los conductores del tráfico simplificado y con física frenan ante el cuerpo de CJ, incluso mientras se levanta. Se conserva el daño físico por contacto.
+- Los conductores del trÃ¡fico simplificado y con fÃ­sica frenan ante el cuerpo de CJ, incluso mientras se levanta. Se conserva el daÃ±o fÃ­sico por contacto.
 - Recupera el movimiento direccional del spray y ajusta el paso al apuntar.
-- Corrige el reposo, reduce la oscilación de la cabeza con armas a dos manos y recupera efectos de golpes de contraataque.
-- La asistencia antivuelco usa la inclinación actual en cada paso de integración.
-- [Pruebas con tráfico real y alcance](docs/AUDIT-0.6.3-traffic.md).
+- Corrige el reposo, reduce la oscilaciÃ³n de la cabeza con armas a dos manos y recupera efectos de golpes de contraataque.
+- La asistencia antivuelco usa la inclinaciÃ³n actual en cada paso de integraciÃ³n.
+- [Pruebas con trÃ¡fico real y alcance](docs/AUDIT-0.6.3-traffic.md).
 
-## 0.6.2 · interiores, recuperación junto al tráfico y marcha de NPCs
+## 0.6.2 Â· interiores, recuperaciÃ³n junto al trÃ¡fico y marcha de NPCs
 
-- Integra las correcciones pendientes de pertenencia de peatones a interiores y de recuperación de CJ junto al tráfico: la interrupción requiere contacto corporal confirmado, no mera proximidad.
+- Integra las correcciones pendientes de pertenencia de peatones a interiores y de recuperaciÃ³n de CJ junto al trÃ¡fico: la interrupciÃ³n requiere contacto corporal confirmado, no mera proximidad.
 - Corrige el avance de curvas cortas de marcha de NPC cuando un cuadro atraviesa varios ciclos.
 - Conserva las funciones y componentes de 0.6.0. El paquete estable merge-Adrii del 24 de noviembre ya estaba integrado; no se restaura sobre correcciones posteriores.
-- Instalación completa/Solo, restauración, arranque sin puente y casos dirigidos en partida comprobados. Alcance, pruebas ignoradas y limitaciones: [auditoría 0.6.2](docs/AUDIT-0.6.2-2026-11-26.md).
+- InstalaciÃ³n completa/Solo, restauraciÃ³n, arranque sin puente y casos dirigidos en partida comprobados. Alcance, pruebas ignoradas y limitaciones: [auditorÃ­a 0.6.2](docs/AUDIT-0.6.2-2026-11-26.md).
 
-## 0.6.0 · locomoción de NPCs con 15 perfiles, poses y disparos GTA IV desde vehículos, cobertura mejorada, sigilo nativo, rifles a distancia, recuperación y audio de caídas / 15-profile NPC locomotion, GTA IV vehicle drive-by poses, improved cover, native stealth, long-range rifles, recovery & CJ fall audio
+## 0.6.0 Â· locomociÃ³n de NPCs con 15 perfiles, poses y disparos GTA IV desde vehÃ­culos, cobertura mejorada, sigilo nativo, rifles a distancia, recuperaciÃ³n y audio de caÃ­das / 15-profile NPC locomotion, GTA IV vehicle drive-by poses, improved cover, native stealth, long-range rifles, recovery & CJ fall audio
 
-### Español
+### EspaÃ±ol
 
-- **Locomoción de peatones GTA IV con 15 perfiles y paso armado (`NpcGait*`, `NpcStride`, `NpcFootwearHost`, `ArmedStep*`, `VisibleLegPose`)**:
-  - 115 clips de GTA IV retargeteados sobre 21 articulaciones en 15 perfiles (civiles, mayores, corpulentos, bandas, policías, SWAT, negocios, etc.) con zancada, giros, frenadas y altura de suela adaptadas a cada modelo (incluidos skins originales y reemplazos).
+- **LocomociÃ³n de peatones GTA IV con 15 perfiles y paso armado (`NpcGait*`, `NpcStride`, `NpcFootwearHost`, `ArmedStep*`, `VisibleLegPose`)**:
+  - 115 clips de GTA IV retargeteados sobre 21 articulaciones en 15 perfiles (civiles, mayores, corpulentos, bandas, policÃ­as, SWAT, negocios, etc.) con zancada, giros, frenadas y altura de suela adaptadas a cada modelo (incluidos skins originales y reemplazos).
   - Caminar/correr apuntando en 8 direcciones con CJ y NPCs, re-aplicando las piernas antes del render para evitar piernas congeladas mientras se preservan torso, manos y apuntado.
 - **Disparos y lanzamientos estilo GTA IV desde coches y motos (`IVDriverPose.asi`, `DriveByAim`, `DriveByControls`, `MountedDraw`, `MountedWeaponModel`, `MountedWeaponPass`, `VehicleWeaponSelection`, `PlayerPoseDraw`)**:
-  - Nuevo complemento x86 `IVDriverPose.asi` (enlazado con CRT estático `/MT`) con 24 perfiles de asiento y 96 clips originales de apuntado, entrada, salida y lanzamiento en coches y motos.
+  - Nuevo complemento x86 `IVDriverPose.asi` (enlazado con CRT estÃ¡tico `/MT`) con 24 perfiles de asiento y 96 clips originales de apuntado, entrada, salida y lanzamiento en coches y motos.
   - Corrige el brazo atravesando el torso, sincroniza el modelo del arma visible en la mano (compatible con SilentPatch), permite seleccionar pistolas/subfusiles/granada/molotov del inventario y evita disparos dobles de la rutina nativa.
 - **Movimiento de CJ y asesinato sigiloso nativo (`sa-combat/locomotion*`, `NikoMovement`, `NativeStealth`)**:
-  - Corrige el cierre/pánico al pulsar sprint desde cuclillas (`supported_ratio` limitado al rango agachado y `gait_step` seguro) manteniendo el fade-out rápido de `wstart` (~0,25 s) y `wstop` inmediato.
-  - Mejora la transición al soltar apuntado o salir de cobertura (`nikoHandoffPose` + mezcla en espacio local articular) respetando caminata con teclado o inclinación suave del mando.
-  - Reconoce el asesinato sigiloso nativo con cuchillo (agachado y de pie) cediendo limpiamente pose, empujes y físicas durante la secuencia emparejada.
+  - Corrige el cierre/pÃ¡nico al pulsar sprint desde cuclillas (`supported_ratio` limitado al rango agachado y `gait_step` seguro) manteniendo el fade-out rÃ¡pido de `wstart` (~0,25 s) y `wstop` inmediato.
+  - Mejora la transiciÃ³n al soltar apuntado o salir de cobertura (`nikoHandoffPose` + mezcla en espacio local articular) respetando caminata con teclado o inclinaciÃ³n suave del mando.
+  - Reconoce el asesinato sigiloso nativo con cuchillo (agachado y de pie) cediendo limpiamente pose, empujes y fÃ­sicas durante la secuencia emparejada.
 - **Cobertura de CJ y NPCs armados (`PlayerCover`, `CoverPosture`, `CoverSkin`, `PoliceCover`)**:
-  - Corrige la postura agachada en cobertura baja, la comprobación de espacio/apertura en esquinas y la entrega de pose al render.
+  - Corrige la postura agachada en cobertura baja, la comprobaciÃ³n de espacio/apertura en esquinas y la entrega de pose al render.
   - Extiende la cobertura policial a otros NPCs ambientales armados con pasos visibles al acercarse y comprobaciones al perder el blanco.
-- **Daño, rifles a distancia, recuperación y audio de caídas de CJ (`Adapter`, `CombatHealth`, `CombatRuntime`, `RifleCollisionRegions`, `Recovery`, `NpcRecoverySpace`, `CjRecovery*`, `PlayerHighFall`, `CjHighFall`, `BodyAudio`, `IvSampleAudio`, `CjGroundAudioGate`, `InjuredMove`)**:
-  - Los rifles `33`/`34` activan ragdoll a distancia con regiones de colisión locales alrededor de la víctima confirmada.
-  - Corrige el daño de bastón/porra a la cabeza de CJ (elimina el multiplicador crítico ×4 de NPCs).
-  - La levantada de CJ ya no se reinicia por disparos no letales durante el ragdoll, acorta esperas/mezclas de recuperación y comprueba espacio alrededor de paredes o vehículos para NPCs.
-  - Umbral de caída de CJ en `4,5 m` (`[Player] HighFallMinDropMeters`), ajuste de la variante de cojera del 50 % al 60 % y 12 muestras de impacto corporal de GTA IV (`cj-ground-audio/body01..13.wav`).
-- **Generación 100 % automática desde la ISO de Xbox 360 (`sa-delirium-bootstrap`, `Solo`, `PortableCore`)**:
-  - `sa-delirium-bootstrap` ahora genera automáticamente en el equipo del usuario `DriverPoses.bin`, `NPCGait.bin`, `NPCMovers.dat` y los 12 WAV de `cj-ground-audio` directamente desde su ISO de GTA IV para Xbox 360 (USA y Europa/Asia) y su copia de GTA SA, tanto en instalación completa como en *Solo Delirium*, e incluye `IVDriverPose.asi` en ambos modos.
-  - Mantiene todos los arreglos de estabilidad e instalador de `0.5.1` (guarda `CBuilding` en `frictionStructureOther`, validación tras `VehicleDamage`, sangre solo con daño positivo, diagnóstico de integridad con SHA-256 y protección `E_NOTIMPL` en accesos directos).
+- **DaÃ±o, rifles a distancia, recuperaciÃ³n y audio de caÃ­das de CJ (`Adapter`, `CombatHealth`, `CombatRuntime`, `RifleCollisionRegions`, `Recovery`, `NpcRecoverySpace`, `CjRecovery*`, `PlayerHighFall`, `CjHighFall`, `BodyAudio`, `IvSampleAudio`, `CjGroundAudioGate`, `InjuredMove`)**:
+  - Los rifles `33`/`34` activan ragdoll a distancia con regiones de colisiÃ³n locales alrededor de la vÃ­ctima confirmada.
+  - Corrige el daÃ±o de bastÃ³n/porra a la cabeza de CJ (elimina el multiplicador crÃ­tico Ã—4 de NPCs).
+  - La levantada de CJ ya no se reinicia por disparos no letales durante el ragdoll, acorta esperas/mezclas de recuperaciÃ³n y comprueba espacio alrededor de paredes o vehÃ­culos para NPCs.
+  - Umbral de caÃ­da de CJ en `4,5 m` (`[Player] HighFallMinDropMeters`), ajuste de la variante de cojera del 50 % al 60 % y 12 muestras de impacto corporal de GTA IV (`cj-ground-audio/body01..13.wav`).
+- **GeneraciÃ³n 100 % automÃ¡tica desde la ISO de Xbox 360 (`sa-delirium-bootstrap`, `Solo`, `PortableCore`)**:
+  - `sa-delirium-bootstrap` ahora genera automÃ¡ticamente en el equipo del usuario `DriverPoses.bin`, `NPCGait.bin`, `NPCMovers.dat` y los 12 WAV de `cj-ground-audio` directamente desde su ISO de GTA IV para Xbox 360 (USA y Europa/Asia) y su copia de GTA SA, tanto en instalaciÃ³n completa como en *Solo Delirium*, e incluye `IVDriverPose.asi` en ambos modos.
+  - Mantiene todos los arreglos de estabilidad e instalador de `0.5.1` (guarda `CBuilding` en `frictionStructureOther`, validaciÃ³n tras `VehicleDamage`, sangre solo con daÃ±o positivo, diagnÃ³stico de integridad con SHA-256 y protecciÃ³n `E_NOTIMPL` en accesos directos).
 
 ### English
 
@@ -93,26 +128,26 @@
 - **Improved Cover for CJ & Armed NPCs (`PlayerCover`, `CoverPosture`, `CoverSkin`, `PoliceCover`)**:
   - Fixes crouched low-cover posture, corner clearance checks, and render handoff for CJ, and extends police cover to other armed ambient NPCs with visible approach steps.
 - **Long-Range Rifles, Recovery, Baton Fix & CJ Ground Audio (`Adapter`, `CombatHealth`, `CombatRuntime`, `RifleCollisionRegions`, `Recovery`, `NpcRecoverySpace`, `CjRecovery*`, `PlayerHighFall`, `CjHighFall`, `BodyAudio`, `IvSampleAudio`, `CjGroundAudioGate`, `InjuredMove`)**:
-  - Rifles `33`/`34` trigger distant ragdolls with local collision regions around confirmed hits; removes the NPC 4× head critical multiplier on CJ from nightsticks/batons; prevents non-lethal shots from resetting CJ's getup; improves NPC obstacle-aware getup around walls/cars; sets CJ's default high-fall threshold to `4.5 m` (`[Player] HighFallMinDropMeters`), raises limp variant selection to 60%, and adds 12 GTA IV `BODYFALL_BODY` ground-impact samples.
+  - Rifles `33`/`34` trigger distant ragdolls with local collision regions around confirmed hits; removes the NPC 4Ã— head critical multiplier on CJ from nightsticks/batons; prevents non-lethal shots from resetting CJ's getup; improves NPC obstacle-aware getup around walls/cars; sets CJ's default high-fall threshold to `4.5 m` (`[Player] HighFallMinDropMeters`), raises limp variant selection to 60%, and adds 12 GTA IV `BODYFALL_BODY` ground-impact samples.
 - **Automatic Xbox 360 ISO Generation & Full/Solo Installer Support (`sa-delirium-bootstrap`, `Solo`, `PortableCore`)**:
   - `sa-delirium-bootstrap` generates `DriverPoses.bin`, `NPCGait.bin`, `NPCMovers.dat`, and all 12 `cj-ground-audio` WAVs locally from the user's GTA IV Xbox 360 ISO (USA & Europe/Asia) and SA files, bundling `IVDriverPose.asi` in both Full and *Solo Delirium* modes while retaining all `0.5.1` safety and installer diagnostic fixes.
 
-## 0.5.1 · pulido de inicio/parada con Alt, mando al soltar apuntado, seguridad de memoria/punteros y diagnóstico del instalador / Alt walk start/stop polish, gamepad aim-release walk, pointer/memory safety & installer diagnostics
+## 0.5.1 Â· pulido de inicio/parada con Alt, mando al soltar apuntado, seguridad de memoria/punteros y diagnÃ³stico del instalador / Alt walk start/stop polish, gamepad aim-release walk, pointer/memory safety & installer diagnostics
 
-### Español
+### EspaÃ±ol
 
-- **Transición `wstart` → caminar y frenado inmediato `wstop` (`sa-combat/locomotion_original` / `locomotion`)**: al terminar `wstart`/`runstart`, el desvanecimiento pasa de `-movestop::BLEND_OUT` (`1,0 s`) a `-movestart::BLEND_IN` (`~0,25 s`) y excluye el `wstart` ya acabado en fade-out de `playing`, evitando mantener la pose final congelada un segundo completo sobre `move_player/walk` y permitiendo que soltar caminar dispare `wstop` de inmediato en lugar de cortar en seco.
-- **Lectura única de teclado/mando por fotograma y caminata con mando tras soltar apuntado (`NikoMovement`)**: `nikoKeyboardWalk` (`Caps Lock` / `Alt`) y `nikoPadActive` (`XInputGetState`) se consultan como máximo una vez por fotograma (`wasAimSuspended` o `nikoFrame != frame`), y al soltar el apuntado empujando suavemente el stick analógico (`<= 0.65`) se reanuda en caminata en vez de forzar trote (`>= 1.85`).
-- **Guarda de tipo en `frictionStructureOther` (`Adapter`)**: se comprueba primero el tipo de entidad (`kind = other+0x36 & 7`) antes de leer campos de `CPhysical` (`>= 0x38`), evitando lecturas fuera de límites sobre `CBuilding` (`0x38` bytes), impidiendo clasificar un `CPed` como estructura y comprobando las banderas reales (`bIsStatic` en `0x1C & 4` y `bDisableMoveForce | bInfiniteMass | bDisableCollisionForce` en `0x40 & 0x64`).
-- **Guarda de validez tras `CVehicle::VehicleDamage` y sangre solo con daño positivo (`CombatRuntime`)**: se comprueba `vehicleFromRef(vehRef) == entity` justo después de invocar `vt[0xE0/4]` para no desreferenciar vehículos destruidos/invalidados, y `combatFinish` exige `before > 0.f && harm > 0.f` para no generar sangre en objetivos inmunes al cuerpo a cuerpo con daño `0`.
-- **Consistencia de protección de misiones en gravedad (`GravityControl`)**: unificada la comprobación de misión en interiores con `authoredMissionProtected()`.
-- **Diagnóstico de integridad y tolerancia `E_NOTIMPL` en accesos directos del instalador (`PortableSetup` / `Standalone`)**:
-  - `PortableSetup.Helpers` reinicia `archive.Position = 0` antes de calcular el SHA-256, sustituye `"El contenido del instalador ha cambiado."` por un mensaje claro de archivo incompleto/dañado (recomendando redescarga directa desde GitHub y verificación con `SHA256SUMS.txt`) e incluye el tamaño y los hashes real/esperado de `portable-tools.zip` en el diagnóstico técnico.
-  - `Standalone.Install` y `Standalone.Restore` protegen la lectura de un `SA Delirium.lnk` preexistente frente a `E_NOTIMPL` (`0x80004001`) en sistemas donde `WScript.Shell` no está disponible, evitando revertir una instalación válida o bloquear la restauración.
+- **TransiciÃ³n `wstart` â†’ caminar y frenado inmediato `wstop` (`sa-combat/locomotion_original` / `locomotion`)**: al terminar `wstart`/`runstart`, el desvanecimiento pasa de `-movestop::BLEND_OUT` (`1,0 s`) a `-movestart::BLEND_IN` (`~0,25 s`) y excluye el `wstart` ya acabado en fade-out de `playing`, evitando mantener la pose final congelada un segundo completo sobre `move_player/walk` y permitiendo que soltar caminar dispare `wstop` de inmediato en lugar de cortar en seco.
+- **Lectura Ãºnica de teclado/mando por fotograma y caminata con mando tras soltar apuntado (`NikoMovement`)**: `nikoKeyboardWalk` (`Caps Lock` / `Alt`) y `nikoPadActive` (`XInputGetState`) se consultan como mÃ¡ximo una vez por fotograma (`wasAimSuspended` o `nikoFrame != frame`), y al soltar el apuntado empujando suavemente el stick analÃ³gico (`<= 0.65`) se reanuda en caminata en vez de forzar trote (`>= 1.85`).
+- **Guarda de tipo en `frictionStructureOther` (`Adapter`)**: se comprueba primero el tipo de entidad (`kind = other+0x36 & 7`) antes de leer campos de `CPhysical` (`>= 0x38`), evitando lecturas fuera de lÃ­mites sobre `CBuilding` (`0x38` bytes), impidiendo clasificar un `CPed` como estructura y comprobando las banderas reales (`bIsStatic` en `0x1C & 4` y `bDisableMoveForce | bInfiniteMass | bDisableCollisionForce` en `0x40 & 0x64`).
+- **Guarda de validez tras `CVehicle::VehicleDamage` y sangre solo con daÃ±o positivo (`CombatRuntime`)**: se comprueba `vehicleFromRef(vehRef) == entity` justo despuÃ©s de invocar `vt[0xE0/4]` para no desreferenciar vehÃ­culos destruidos/invalidados, y `combatFinish` exige `before > 0.f && harm > 0.f` para no generar sangre en objetivos inmunes al cuerpo a cuerpo con daÃ±o `0`.
+- **Consistencia de protecciÃ³n de misiones en gravedad (`GravityControl`)**: unificada la comprobaciÃ³n de misiÃ³n en interiores con `authoredMissionProtected()`.
+- **DiagnÃ³stico de integridad y tolerancia `E_NOTIMPL` en accesos directos del instalador (`PortableSetup` / `Standalone`)**:
+  - `PortableSetup.Helpers` reinicia `archive.Position = 0` antes de calcular el SHA-256, sustituye `"El contenido del instalador ha cambiado."` por un mensaje claro de archivo incompleto/daÃ±ado (recomendando redescarga directa desde GitHub y verificaciÃ³n con `SHA256SUMS.txt`) e incluye el tamaÃ±o y los hashes real/esperado de `portable-tools.zip` en el diagnÃ³stico tÃ©cnico.
+  - `Standalone.Install` y `Standalone.Restore` protegen la lectura de un `SA Delirium.lnk` preexistente frente a `E_NOTIMPL` (`0x80004001`) en sistemas donde `WScript.Shell` no estÃ¡ disponible, evitando revertir una instalaciÃ³n vÃ¡lida o bloquear la restauraciÃ³n.
 
 ### English
 
-- **Crisper `wstart` → walk fade-out and immediate `wstop` (`sa-combat/locomotion_original` / `locomotion`)**: switches completed `wstart`/`runstart` fade-out from `-movestop::BLEND_OUT` (`1.0 s`) to `-movestart::BLEND_IN` (`~0.25 s`) and excludes completed fading-out start clips from `playing`, eliminating the 1-second frozen-pose blend over `move_player/walk` and allowing immediate `wstop` transitions instead of abrupt halts when releasing walk.
+- **Crisper `wstart` â†’ walk fade-out and immediate `wstop` (`sa-combat/locomotion_original` / `locomotion`)**: switches completed `wstart`/`runstart` fade-out from `-movestop::BLEND_OUT` (`1.0 s`) to `-movestart::BLEND_IN` (`~0.25 s`) and excludes completed fading-out start clips from `playing`, eliminating the 1-second frozen-pose blend over `move_player/walk` and allowing immediate `wstop` transitions instead of abrupt halts when releasing walk.
 - **Single per-frame input poll & analog gamepad walk on aim release (`NikoMovement`)**: reads `nikoPadActive` and stateful `nikoKeyboardWalk` (`Caps Lock` / `Alt`) at most once per frame (`wasAimSuspended` or `nikoFrame != frame`), and respects gentle analog stick tilt (`<= 0.65`) when releasing aim instead of forcing a jog (`>= 1.85`).
 - **Safe entity-type check in `frictionStructureOther` (`Adapter`)**: checks entity type (`other+0x36 & 7`) before reading `CPhysical` fields (`>= 0x38`), preventing out-of-bounds reads on `0x38`-byte `CBuilding` instances, never misclassifying `CPed` as a structure, and checking `bIsStatic` (`0x1C & 4`) plus `bDisableMoveForce | bInfiniteMass | bDisableCollisionForce` (`0x40 & 0x64`).
 - **Post-`VehicleDamage` pointer guard & positive-damage blood check (`CombatRuntime`)**: validates `vehicleFromRef(vehRef) == entity` right after invoking `vt[0xE0/4]` (`CVehicle::VehicleDamage`) and requires `before > 0.f && harm > 0.f` before spawning melee blood particles so immune/zero-damage hits do not bleed.
@@ -121,21 +156,21 @@
   - `PortableSetup.Helpers` resets `archive.Position = 0` before hashing, replaces `"El contenido del instalador ha cambiado."` with a clear damaged/incomplete download message pointing to GitHub + `SHA256SUMS.txt`, and records the byte length plus actual vs expected `portable-tools.zip` SHA-256 in the diagnostic details.
   - `Standalone.Install` and `Standalone.Restore` guard pre-existing `SA Delirium.lnk` target reads against `WScript.Shell` `E_NOTIMPL` (`0x80004001`) so completed installs are not rolled back and restores still succeed.
 
-## 0.5.0 · solución a fondo de crashes al golpear autos, GYM/interiores, techo de vehículos, inicio con Alt, fricción en paredes, contraataques, apuntado a 1 mano y coches bajos / deep fix for vehicle-strike crashes, gyms/interiors, car climbing, Alt walk start, wall friction, counterattacks, 1-handed aim jog & low cars
+## 0.5.0 Â· soluciÃ³n a fondo de crashes al golpear autos, GYM/interiores, techo de vehÃ­culos, inicio con Alt, fricciÃ³n en paredes, contraataques, apuntado a 1 mano y coches bajos / deep fix for vehicle-strike crashes, gyms/interiors, car climbing, Alt walk start, wall friction, counterattacks, 1-handed aim jog & low cars
 
-### Español
+### EspaÃ±ol
 
-- **Golpes a vehículos sin crashes (`R6025`/`CReference`) y con daño, audio y abolladura reales (`CombatRuntime` / `VehicleDeformation`)**:
+- **Golpes a vehÃ­culos sin crashes (`R6025`/`CReference`) y con daÃ±o, audio y abolladura reales (`CombatRuntime` / `VehicleDeformation`)**:
   - Se libera de forma segura la referencia previa en `lastDamager` (`0x50C`) mediante `CleanUpOldReference` (`0x571A00`) antes de registrar el nuevo atacante (`0x571B70`) y se validan `occRef` y las matrices de conductor (`0x460`) y los 8 pasajeros (`0x464`) antes de emitir eventos.
-  - Se añaden trazos de respaldo desde hombro y pecho a corta distancia y se amplía el alcance desarmado; se escala `damageIntensity` según la masa del vehículo (`>= 160.0` y proporción por encima del umbral nativo `0.35 * mass`) para aplicar daño y deformación de paneles (`1..10, 19`) más abolladura de malla en tiempo real (`dentMap`), y se corrige la llamada a `0x4E2BB0` (`0x42`/`0x43`) para reproducir el sonido metálico/superficie del coche.
-- **Movimiento GTA IV, combate y físicas dentro de gimnasios e interiores (`ABI` / `Adapter` / `CombatRuntime` / `Prepare-VehicleLabRuntime` y módulos asociados)**: se sustituye el bloqueo directo de `scriptMissionActive()` por `authoredMissionProtected()` (`scriptMissionActive() && (area() == 0 || onMission())`) en todas las puertas de juego, eliminando el parche parcial `keepNiko` para que `GYMLS`/interiores mantengan las animaciones y el desplazamiento IV sin congelarse.
-- **Subir y permanecer sobre coches (`ragdoll_external_ground`)**: en `pair`, se omiten colisiones externas no peatonales sobre superficies transitables (`n.z > 0.35`, incluidos parabrisas inclinados, capó y techo) para evitar que CJ sea empujado al suelo al saltar encima de un auto.
-- **Rozamiento lateral con paredes o estructuras (`ragdoll_animated`)**: en `sweep_shapes_translation`, durante movimiento horizontal (`wish.z == 0.`) las normales de muros inclinados o con costura entre triángulos (`n.z.abs() < 0.7`) se proyectan al plano horizontal para no chocar con los planos verticales y conservar la velocidad tangencial.
-- **Inicio al caminar con `Alt` desde parado sin tirón (`sa-combat/locomotion` / `locomotion_original`)**: al terminar `wstart`/`runstart`, la transición pasa a desvanecimiento suave (`-movestop::BLEND_OUT`) manteniendo el suavizado `max_dv` y evitando la caída de velocidad en el último paso del clip tanto a 60 Hz como a altas tasas de fotogramas (144 Hz).
-- **Contraataques con audio y sangre a la altura correcta (`CombatRuntime`)**: los contraataques tras esquivar (`counter`), patadas y armas cuerpo a cuerpo entran en el filtro de impacto, reproducen `bat.wav` en armas contundentes y generan partículas de sangre desde el punto de contacto real `hit[4..6]` (altura del pecho).
-- **Continuidad de trote al soltar apuntado con armas de una mano (`NikoMovement`)**: se registra `nikoPreAimRatio` y se conserva `nikoAimSuspended` a través de estados transitorios a pie, leyendo el pad antes de reanudar IV para seguir trotando suavemente con pistolas/subfusiles/recortada (`22, 23, 24, 26, 28, 29, 32`) sin repetir clips de inicio.
-- **Coches bajos sin salto al entrar ni pérdida de giro en curva (`vehicle_lab`)**: captura de `rest_bias` al estacionar nivelado, tope progresivo de suspensión (`bump_stop_compression`), escalado `low_scale`, mayor transferencia antivuelco en ejes y recuperación de balanceo para deportivos bajos y *lowriders*.
-- **Unificación de firma para compilación shipping (`Adapter` / `CombatRuntime`)**: corregida la sobrecarga ambigua de `combatClear(bool clearNiko=true)` entre la declaración adelantada y su definición al compilar `DeliriumSA.asi`.
+  - Se aÃ±aden trazos de respaldo desde hombro y pecho a corta distancia y se amplÃ­a el alcance desarmado; se escala `damageIntensity` segÃºn la masa del vehÃ­culo (`>= 160.0` y proporciÃ³n por encima del umbral nativo `0.35 * mass`) para aplicar daÃ±o y deformaciÃ³n de paneles (`1..10, 19`) mÃ¡s abolladura de malla en tiempo real (`dentMap`), y se corrige la llamada a `0x4E2BB0` (`0x42`/`0x43`) para reproducir el sonido metÃ¡lico/superficie del coche.
+- **Movimiento GTA IV, combate y fÃ­sicas dentro de gimnasios e interiores (`ABI` / `Adapter` / `CombatRuntime` / `Prepare-VehicleLabRuntime` y mÃ³dulos asociados)**: se sustituye el bloqueo directo de `scriptMissionActive()` por `authoredMissionProtected()` (`scriptMissionActive() && (area() == 0 || onMission())`) en todas las puertas de juego, eliminando el parche parcial `keepNiko` para que `GYMLS`/interiores mantengan las animaciones y el desplazamiento IV sin congelarse.
+- **Subir y permanecer sobre coches (`ragdoll_external_ground`)**: en `pair`, se omiten colisiones externas no peatonales sobre superficies transitables (`n.z > 0.35`, incluidos parabrisas inclinados, capÃ³ y techo) para evitar que CJ sea empujado al suelo al saltar encima de un auto.
+- **Rozamiento lateral con paredes o estructuras (`ragdoll_animated`)**: en `sweep_shapes_translation`, durante movimiento horizontal (`wish.z == 0.`) las normales de muros inclinados o con costura entre triÃ¡ngulos (`n.z.abs() < 0.7`) se proyectan al plano horizontal para no chocar con los planos verticales y conservar la velocidad tangencial.
+- **Inicio al caminar con `Alt` desde parado sin tirÃ³n (`sa-combat/locomotion` / `locomotion_original`)**: al terminar `wstart`/`runstart`, la transiciÃ³n pasa a desvanecimiento suave (`-movestop::BLEND_OUT`) manteniendo el suavizado `max_dv` y evitando la caÃ­da de velocidad en el Ãºltimo paso del clip tanto a 60 Hz como a altas tasas de fotogramas (144 Hz).
+- **Contraataques con audio y sangre a la altura correcta (`CombatRuntime`)**: los contraataques tras esquivar (`counter`), patadas y armas cuerpo a cuerpo entran en el filtro de impacto, reproducen `bat.wav` en armas contundentes y generan partÃ­culas de sangre desde el punto de contacto real `hit[4..6]` (altura del pecho).
+- **Continuidad de trote al soltar apuntado con armas de una mano (`NikoMovement`)**: se registra `nikoPreAimRatio` y se conserva `nikoAimSuspended` a travÃ©s de estados transitorios a pie, leyendo el pad antes de reanudar IV para seguir trotando suavemente con pistolas/subfusiles/recortada (`22, 23, 24, 26, 28, 29, 32`) sin repetir clips de inicio.
+- **Coches bajos sin salto al entrar ni pÃ©rdida de giro en curva (`vehicle_lab`)**: captura de `rest_bias` al estacionar nivelado, tope progresivo de suspensiÃ³n (`bump_stop_compression`), escalado `low_scale`, mayor transferencia antivuelco en ejes y recuperaciÃ³n de balanceo para deportivos bajos y *lowriders*.
+- **UnificaciÃ³n de firma para compilaciÃ³n shipping (`Adapter` / `CombatRuntime`)**: corregida la sobrecarga ambigua de `combatClear(bool clearNiko=true)` entre la declaraciÃ³n adelantada y su definiciÃ³n al compilar `DeliriumSA.asi`.
 
 ### English
 
@@ -151,20 +186,20 @@
 - **Low-car ride height, hop-free entry & cornering (`vehicle_lab`)**: captures stationary `rest_bias` on level spawns, tightens progressive bump-stop compression, adds `low_scale` stiffness, strengthens axle anti-roll transfer, and boosts roll recovery beyond `0.020` for low sports cars and lowriders (*Remington 534*).
 - **Shipping compile signature fix (`Adapter` / `CombatRuntime`)**: resolves the ambiguous `combatClear(bool clearNiko=true)` forward-declaration overload when compiling `DeliriumSA.asi` with `--shipping`.
 
-## 0.4.9 · continuidad al soltar apuntado, daño/audio al golpear autos, altura/giro de suspensión y movimiento IV en interiores / aim-release continuity, vehicle punch damage & audio, SA ride-height/cornering & interior IV locomotion
+## 0.4.9 Â· continuidad al soltar apuntado, daÃ±o/audio al golpear autos, altura/giro de suspensiÃ³n y movimiento IV en interiores / aim-release continuity, vehicle punch damage & audio, SA ride-height/cornering & interior IV locomotion
 
-### Español
+### EspaÃ±ol
 
-- **Continuidad de trote al dejar de apuntar (`NikoMovement` / `sa-combat/locomotion` / `delirium-sdk/locomotion`)**: al apuntar en movimiento con armas de una mano (`9mm`, `Tec-9`, `Uzi`, escopeta recortada, etc.) o soltar la mira mientras CJ sigue trotando, `NikoMovement` conserva la velocidad nativa (`suspend_moving` por `dt <= -2.5`) y mezcla la pose final del apuntado durante 120 ms sin repetir la animación de arrancar desde parado (`wstart`/`runstart`).
-- **Golpear vehículos con daño real, audio nativo y sin crash `R6025` (`CombatRuntime`)**: al golpear un coche sin armas cuerpo a cuerpo o con un arma cuerpo a cuerpo, se reemplaza el audio humano de impacto por `CAEPedAudioEntity::AddAudioEvent` (`0x4E2BB0`) con la superficie del vehículo (`SURFACE_CAR` / superficie de `ColPoint`), se aplica daño real mediante `CVehicle::VehicleDamage` (`vtable[0xE0/4]`), chispas/partículas (`0x49F670`), registro de crimen (`0x532010`) y notificación concreta `CEventVehicleDamageWeapon` (`0x61C2E0` / `0x4AB420` / `0x61C310`) al conductor y pasajeros en lugar de la clase abstracta `CEventVehicleDamage`, evitando el error `R6025 - pure virtual function call`.
-- **Altura real de suspensión, entrada sin saltos y estabilidad de chasis al girar (`vehicle_lab` / `VehicleLab`)**:
-  - Actualizado `sa_vehicle_lab_abi` a `11` para recibir `m_fSuspensionForceLevel` (`handling+0xAC`) y `m_fSuspensionBiasBetweenFrontAndRear` (`handling+0xC0`), sustituyendo el reposo fijo `0.36 * travel` por el equilibrio estático SA por rueda (`sa_rest_fraction`) y eliminando tanto la caída de vehículos bajos como el pequeño salto al subirse.
-  - Se evita ablandar los muelles en recorridos largos de SA (`stiffness_scale` con mínimo `1.0`), se añade tope progresivo de compresión (`bump_stop_compression`), se refuerza el acoplamiento antivuelco por eje (`0.25`) y se adelanta `excess_lean` (`0.035 rad`) para que deportivos y *lowriders* no rocen el suelo ni pierdan giro al doblar.
-- **Movimiento GTA IV en gimnasios e interiores sin bloqueos (`Prepare-VehicleLabRuntime` / `NikoMovement` / `OriginalPedMotorBranch` / `Adapter`)**: `nikoMovementAllowed()` mantiene activa la locomoción IV en interiores (`area() != 0`) aunque el juego ejecute un script de interior marcado como misión (`GYMLS`, `GYMSF`, `GYMLV`, `SHRANGE`, casinos), `combatClear(!keepNiko)` conserva el estado de Niko dentro del mismo interior y `original_ped_motor_branch::allow` evita bloquear `0x5E1E4C` cuando `OriginalPedMotorImpulse` no está activo para que CJ no quede trotando en el sitio con animaciones de SA.
-- **Subir y saltar encima de vehículos sin empuje lateral (`ragdoll_external_ground` / `ragdoll_external_world`)**: se aplican las reglas de GTA IV a las sondas inferior y de piernas (`child == 1` y `child == 3`) también cuando el ped animado aún no tiene `ground_claimed`, permitiendo que CJ salte encima de un coche sin ser expulsado hasta tocar el suelo sólido.
-- **Inicio suave al caminar con `Alt` sostenido desde parado (`sa-combat/locomotion_original` / `locomotion`)**: al completar `wstart`/`runstart` se descuenta el avance ya consumido (`(s.phase - advance).max(0.0)`) y se limita la aceleración por fotograma al pasar a caminata/trote continuo para evitar el tirón de un fotograma en la animación inicial.
-- **Sin frenado por fricción al rozar paredes o estructuras (`Adapter`)**: los hooks en `CPhysical::ApplyFriction` (`0x5454C0`) y `FrictionPair` (`0x545980`) suprimen la fricción tangencial contra paredes y estructuras estáticas (`|normal.z| < 0.7`) mientras el motor a pie IV está activo, conservando la tracción sobre el suelo y techos de coches.
-- **Audio de impacto y partículas de sangre en contraataques (`CombatRuntime`)**: los contraataques tras esquivar (`hit[15] != 0`) también reproducen `playIvMeleeImpact` y generan salpicaduras de sangre nativas mediante `Fx_c::AddBlood` (`0x49EB00`).
+- **Continuidad de trote al dejar de apuntar (`NikoMovement` / `sa-combat/locomotion` / `delirium-sdk/locomotion`)**: al apuntar en movimiento con armas de una mano (`9mm`, `Tec-9`, `Uzi`, escopeta recortada, etc.) o soltar la mira mientras CJ sigue trotando, `NikoMovement` conserva la velocidad nativa (`suspend_moving` por `dt <= -2.5`) y mezcla la pose final del apuntado durante 120 ms sin repetir la animaciÃ³n de arrancar desde parado (`wstart`/`runstart`).
+- **Golpear vehÃ­culos con daÃ±o real, audio nativo y sin crash `R6025` (`CombatRuntime`)**: al golpear un coche sin armas cuerpo a cuerpo o con un arma cuerpo a cuerpo, se reemplaza el audio humano de impacto por `CAEPedAudioEntity::AddAudioEvent` (`0x4E2BB0`) con la superficie del vehÃ­culo (`SURFACE_CAR` / superficie de `ColPoint`), se aplica daÃ±o real mediante `CVehicle::VehicleDamage` (`vtable[0xE0/4]`), chispas/partÃ­culas (`0x49F670`), registro de crimen (`0x532010`) y notificaciÃ³n concreta `CEventVehicleDamageWeapon` (`0x61C2E0` / `0x4AB420` / `0x61C310`) al conductor y pasajeros en lugar de la clase abstracta `CEventVehicleDamage`, evitando el error `R6025 - pure virtual function call`.
+- **Altura real de suspensiÃ³n, entrada sin saltos y estabilidad de chasis al girar (`vehicle_lab` / `VehicleLab`)**:
+  - Actualizado `sa_vehicle_lab_abi` a `11` para recibir `m_fSuspensionForceLevel` (`handling+0xAC`) y `m_fSuspensionBiasBetweenFrontAndRear` (`handling+0xC0`), sustituyendo el reposo fijo `0.36 * travel` por el equilibrio estÃ¡tico SA por rueda (`sa_rest_fraction`) y eliminando tanto la caÃ­da de vehÃ­culos bajos como el pequeÃ±o salto al subirse.
+  - Se evita ablandar los muelles en recorridos largos de SA (`stiffness_scale` con mÃ­nimo `1.0`), se aÃ±ade tope progresivo de compresiÃ³n (`bump_stop_compression`), se refuerza el acoplamiento antivuelco por eje (`0.25`) y se adelanta `excess_lean` (`0.035 rad`) para que deportivos y *lowriders* no rocen el suelo ni pierdan giro al doblar.
+- **Movimiento GTA IV en gimnasios e interiores sin bloqueos (`Prepare-VehicleLabRuntime` / `NikoMovement` / `OriginalPedMotorBranch` / `Adapter`)**: `nikoMovementAllowed()` mantiene activa la locomociÃ³n IV en interiores (`area() != 0`) aunque el juego ejecute un script de interior marcado como misiÃ³n (`GYMLS`, `GYMSF`, `GYMLV`, `SHRANGE`, casinos), `combatClear(!keepNiko)` conserva el estado de Niko dentro del mismo interior y `original_ped_motor_branch::allow` evita bloquear `0x5E1E4C` cuando `OriginalPedMotorImpulse` no estÃ¡ activo para que CJ no quede trotando en el sitio con animaciones de SA.
+- **Subir y saltar encima de vehÃ­culos sin empuje lateral (`ragdoll_external_ground` / `ragdoll_external_world`)**: se aplican las reglas de GTA IV a las sondas inferior y de piernas (`child == 1` y `child == 3`) tambiÃ©n cuando el ped animado aÃºn no tiene `ground_claimed`, permitiendo que CJ salte encima de un coche sin ser expulsado hasta tocar el suelo sÃ³lido.
+- **Inicio suave al caminar con `Alt` sostenido desde parado (`sa-combat/locomotion_original` / `locomotion`)**: al completar `wstart`/`runstart` se descuenta el avance ya consumido (`(s.phase - advance).max(0.0)`) y se limita la aceleraciÃ³n por fotograma al pasar a caminata/trote continuo para evitar el tirÃ³n de un fotograma en la animaciÃ³n inicial.
+- **Sin frenado por fricciÃ³n al rozar paredes o estructuras (`Adapter`)**: los hooks en `CPhysical::ApplyFriction` (`0x5454C0`) y `FrictionPair` (`0x545980`) suprimen la fricciÃ³n tangencial contra paredes y estructuras estÃ¡ticas (`|normal.z| < 0.7`) mientras el motor a pie IV estÃ¡ activo, conservando la tracciÃ³n sobre el suelo y techos de coches.
+- **Audio de impacto y partÃ­culas de sangre en contraataques (`CombatRuntime`)**: los contraataques tras esquivar (`hit[15] != 0`) tambiÃ©n reproducen `playIvMeleeImpact` y generan salpicaduras de sangre nativas mediante `Fx_c::AddBlood` (`0x49EB00`).
 
 ### English
 
@@ -179,15 +214,15 @@
 - **No wall-grazing slowdown (`Adapter`)**: hooks `CPhysical::ApplyFriction` (`0x5454C0`) and `FrictionPair` (`0x545980`) to suppress lateral wall/structure Coulomb friction (`|normal.z| < 0.7`) during active IV on-foot movement while keeping ground and car-roof traction intact.
 - **Counterattack hit audio & blood particles (`CombatRuntime`)**: includes dodge-counter hits (`hit[15] != 0`) in `playIvMeleeImpact` and invokes `Fx_c::AddBlood` (`0x49EB00`) when damage lands (`before > 0`).
 
-## 0.4.8 · puñetazos sin objetivo/a vehículos, salto continuo y levantamiento Dive/Brace / unarmed & vehicle punches, jump continuity & Dive/Brace getup
+## 0.4.8 Â· puÃ±etazos sin objetivo/a vehÃ­culos, salto continuo y levantamiento Dive/Brace / unarmed & vehicle punches, jump continuity & Dive/Brace getup
 
-### Español
+### EspaÃ±ol
 
-- **Puñetazos desarmados al aire y contra vehículos (`CombatRuntime` / `sa-combat/runtime`)**: al pulsar golpe sin armas cerca de ningún NPC o al golpear un coche, CJ vuelve a ejecutar el movimiento y la animación de golpear desarmado en lugar de solo cerrar los puños.
-- **Continuidad de trote/carrera tras saltar (`NikoMovement` / `sa-combat/locomotion` / `delirium-sdk/locomotion`)**: durante un salto puro sin ragdoll ni caída física, la locomoción IV suspende el ritmo sin reiniciarse a parado (`suspend_jump`) y al aterrizar reanuda el trote o carrera suavemente sin repetir la animación de arranque desde cero.
+- **PuÃ±etazos desarmados al aire y contra vehÃ­culos (`CombatRuntime` / `sa-combat/runtime`)**: al pulsar golpe sin armas cerca de ningÃºn NPC o al golpear un coche, CJ vuelve a ejecutar el movimiento y la animaciÃ³n de golpear desarmado en lugar de solo cerrar los puÃ±os.
+- **Continuidad de trote/carrera tras saltar (`NikoMovement` / `sa-combat/locomotion` / `delirium-sdk/locomotion`)**: durante un salto puro sin ragdoll ni caÃ­da fÃ­sica, la locomociÃ³n IV suspende el ritmo sin reiniciarse a parado (`suspend_jump`) y al aterrizar reanuda el trote o carrera suavemente sin repetir la animaciÃ³n de arranque desde cero.
 - **Aterrizaje y levantamiento limpio tras Dive/Brace (`Recovery` / `NativeIdlePose` / `Adapter` / `RecoveryMath`)**:
   - Al iniciar el Dive/Brace desde un salto, `retireNativePrimaryTasks` aborta la tarea nativa de salto con prioridad inmediata (`ABORT_PRIORITY_IMMEDIATE = 2`), limpia `bIsInTheAir`/`bIsLanding` (`0x46D`) y retira clips residuales de salto o carrera (`RUN_CIVI`) dejando la base en reposo (`IDLE_STANCE`).
-  - Se mide y aplica la holgura real al suelo de pie (`1.00 m` frente al offset más alto del rig) en recuperaciones aéreas para evitar la pequeña caída residual y el destello de animación de salto al levantarse tras `GETUP_0`/`GETUP_FRONT`.
+  - Se mide y aplica la holgura real al suelo de pie (`1.00 m` frente al offset mÃ¡s alto del rig) en recuperaciones aÃ©reas para evitar la pequeÃ±a caÃ­da residual y el destello de animaciÃ³n de salto al levantarse tras `GETUP_0`/`GETUP_FRONT`.
 
 ### English
 
@@ -197,18 +232,18 @@
   - Aborts native jump/in-air tasks with immediate priority (`ABORT_PRIORITY_IMMEDIATE = 2`), clears `bIsInTheAir`/`bIsLanding` (`0x46D`) and stale jump/run clips (`RUN_CIVI`), and normalizes the base clump layer to idle stance when entering Dive/HighFall and completing get-up.
   - Captures/applies SA's true standing ground clearance (`1.00 m` vs the taller rig sole offset) on mid-air recoveries so CJ no longer drops slightly or flashes a jump-like pose right as `GETUP_0`/`GETUP_FRONT` finishes.
 
-## 0.4.7 · apuntado GTA IV, cobertura, caminar, físicas y correcciones / GTA IV aiming, cover, walk, physics & fixes
+## 0.4.7 Â· apuntado GTA IV, cobertura, caminar, fÃ­sicas y correcciones / GTA IV aiming, cover, walk, physics & fixes
 
-### Español
+### EspaÃ±ol
 
-- **Apuntado completo de GTA IV integrado y retirada de *Advanced Aiming Mod* (`IvAim` / `Aiming` / `DriveByAim`)**: se retira *Advanced Aiming Mod* del instalador completo en favor del apuntado integrado de GTA IV a pie y desde vehículos (`IvAim=1` en `DeliriumSA.ini`), con cámara sobre el hombro, recorte suave contra paredes, retícula sincronizada y zoom mediante `R3` o botón central del ratón (`MMB`), además de la rueda (`AimWheelZoom=1`).
-- **Mirar atrás con `R3` en vehículos y modo Lowrider (`DriveByControls` / `DeliriumSA.ini`)**: pulsar `R3` en mando (o `MMB` en ratón) mira atrás al conducir en lugar de `L1 + R1`. En vehículos con hidráulica (*lowriders*), pulsar **`G`** en teclado o **`D-Pad Arriba`** en mando XInput (`LowriderCameraToggleKey=71`, `LowriderCameraTogglePadButton=1`) alterna entre la hidráulica activa y el modo de cámara normal para usar `R3` al mirar atrás.
-- **Cobertura de CJ y policías (`PlayerCover` / `CombatRuntime` / `PoliceCover`)**: se rehacen el acceso/aproximación a cobertura y la sincronización entre cámara, orientación y pose de disparo en esquinas bajas y altas (aplicando el rumbo de la cámara al ped y actualizando el esqueleto antes y después de `CCam::Process_AimWeapon`), se bloquea el disparo mientras está cubierto sin asomarse y se mejora la orientación de policías al asomarse desde bordes.
-- **Caminar con CJ y postura con armas (`NikoMovement` / `DeliriumSA.ini`)**: se añade tecla dedicada para caminar en `DeliriumSA.ini` (`Alt` mantenido mediante `WalkKey=18` o alternar con `Bloq Mayús` mediante `WalkToggleKey=20` y `DefaultWalk=0`) conservando trote y sprint, junto con caché de postura calma para evitar que se rompa la parte superior de CJ al portar armas de dos manos.
-- **Disparo en ragdoll y armas soltadas (`RagdollFire` / `FirearmBridge` / `DroppedWeapons` / `MeleeDisarm`)**: permite disparar manualmente durante el ragdoll en la dirección física del arma con retroceso aplicado sobre brazo, antebrazo y torso; restringe el disparo accidental al caer al suelo solo a armas arrancadas de la mano con impacto suficiente; y registra a los agentes desarmados para su respuesta posterior.
-- **Policías desarmados (`PoliceResponse`)**: los agentes sin arma de fuego o desarmados en combate evitan responder a tiros frente a amenazas armadas y recurren a la huida nativa.
-- **Daño en ragdoll, eyección por parabrisas, suelos y sangre (`PlayerHighFall` / `WindscreenEjection` / `Adapter` / `BloodDecals`)**: se reduce a un cuarto (`0.25x`) el daño de caída/ragdoll para CJ, sube un 20 % el umbral de velocidad para salir despedido por el parabrisas (`windscreenPlayerDv` de `18.0` a `21.6`), se refuerza `rejectGroundTunnel` frente a suelos y techos bajos para evitar atraviesos o muertes sin motivo, y `BloodDecals` fija al suelo las manchas estáticas y permanentes de sangre para que no acompañen al cuerpo al moverse.
-- **Estabilidad de conducción IV (`vehicle_lab`)**: la simulación por rueda respeta los bits de `handling` de GTA IV (`CAP_SLIDE`, `NO_LOCK`, `CAP_SPIN`, `CLAMP_SLIP` y `BURNOUT`) y el guiado direccional a alta velocidad, estabilizando deportivos rápidos como el *Hotring* al acelerar en recta.
+- **Apuntado completo de GTA IV integrado y retirada de *Advanced Aiming Mod* (`IvAim` / `Aiming` / `DriveByAim`)**: se retira *Advanced Aiming Mod* del instalador completo en favor del apuntado integrado de GTA IV a pie y desde vehÃ­culos (`IvAim=1` en `DeliriumSA.ini`), con cÃ¡mara sobre el hombro, recorte suave contra paredes, retÃ­cula sincronizada y zoom mediante `R3` o botÃ³n central del ratÃ³n (`MMB`), ademÃ¡s de la rueda (`AimWheelZoom=1`).
+- **Mirar atrÃ¡s con `R3` en vehÃ­culos y modo Lowrider (`DriveByControls` / `DeliriumSA.ini`)**: pulsar `R3` en mando (o `MMB` en ratÃ³n) mira atrÃ¡s al conducir en lugar de `L1 + R1`. En vehÃ­culos con hidrÃ¡ulica (*lowriders*), pulsar **`G`** en teclado o **`D-Pad Arriba`** en mando XInput (`LowriderCameraToggleKey=71`, `LowriderCameraTogglePadButton=1`) alterna entre la hidrÃ¡ulica activa y el modo de cÃ¡mara normal para usar `R3` al mirar atrÃ¡s.
+- **Cobertura de CJ y policÃ­as (`PlayerCover` / `CombatRuntime` / `PoliceCover`)**: se rehacen el acceso/aproximaciÃ³n a cobertura y la sincronizaciÃ³n entre cÃ¡mara, orientaciÃ³n y pose de disparo en esquinas bajas y altas (aplicando el rumbo de la cÃ¡mara al ped y actualizando el esqueleto antes y despuÃ©s de `CCam::Process_AimWeapon`), se bloquea el disparo mientras estÃ¡ cubierto sin asomarse y se mejora la orientaciÃ³n de policÃ­as al asomarse desde bordes.
+- **Caminar con CJ y postura con armas (`NikoMovement` / `DeliriumSA.ini`)**: se aÃ±ade tecla dedicada para caminar en `DeliriumSA.ini` (`Alt` mantenido mediante `WalkKey=18` o alternar con `Bloq MayÃºs` mediante `WalkToggleKey=20` y `DefaultWalk=0`) conservando trote y sprint, junto con cachÃ© de postura calma para evitar que se rompa la parte superior de CJ al portar armas de dos manos.
+- **Disparo en ragdoll y armas soltadas (`RagdollFire` / `FirearmBridge` / `DroppedWeapons` / `MeleeDisarm`)**: permite disparar manualmente durante el ragdoll en la direcciÃ³n fÃ­sica del arma con retroceso aplicado sobre brazo, antebrazo y torso; restringe el disparo accidental al caer al suelo solo a armas arrancadas de la mano con impacto suficiente; y registra a los agentes desarmados para su respuesta posterior.
+- **PolicÃ­as desarmados (`PoliceResponse`)**: los agentes sin arma de fuego o desarmados en combate evitan responder a tiros frente a amenazas armadas y recurren a la huida nativa.
+- **DaÃ±o en ragdoll, eyecciÃ³n por parabrisas, suelos y sangre (`PlayerHighFall` / `WindscreenEjection` / `Adapter` / `BloodDecals`)**: se reduce a un cuarto (`0.25x`) el daÃ±o de caÃ­da/ragdoll para CJ, sube un 20 % el umbral de velocidad para salir despedido por el parabrisas (`windscreenPlayerDv` de `18.0` a `21.6`), se refuerza `rejectGroundTunnel` frente a suelos y techos bajos para evitar atraviesos o muertes sin motivo, y `BloodDecals` fija al suelo las manchas estÃ¡ticas y permanentes de sangre para que no acompaÃ±en al cuerpo al moverse.
+- **Estabilidad de conducciÃ³n IV (`vehicle_lab`)**: la simulaciÃ³n por rueda respeta los bits de `handling` de GTA IV (`CAP_SLIDE`, `NO_LOCK`, `CAP_SPIN`, `CLAMP_SLIP` y `BURNOUT`) y el guiado direccional a alta velocidad, estabilizando deportivos rÃ¡pidos como el *Hotring* al acelerar en recta.
 
 ### English
 
@@ -221,27 +256,27 @@
 - **Ragdoll fall damage, windscreen ejection, ground anti-tunneling & fixed blood decals (`PlayerHighFall` / `WindscreenEjection` / `Adapter` / `BloodDecals`)**: cuts CJ's ragdoll fall damage to one quarter (`0.25x`), increases CJ's windscreen ejection delta-v threshold by 20% (`18.0` to `21.6`), strengthens `rejectGroundTunnel` against floor penetration and low ceilings, and anchors static/permanent blood splatters to the ground so they no longer slide with moving peds.
 - **GTA IV vehicle stability (`vehicle_lab`)**: applies GTA IV tyre and handling flags (`CAP_SLIDE`, `NO_LOCK`, `CAP_SPIN`, `CLAMP_SLIP`, `BURNOUT`) plus high-speed steering behavior so sports cars such as the *Hotring* accelerate straight cleanly.
 
-## 0.4.6 · cobertura, cámara, anatomía de CJ, motor e instalador / cover, camera, CJ anatomy, engine & installer
+## 0.4.6 Â· cobertura, cÃ¡mara, anatomÃ­a de CJ, motor e instalador / cover, camera, CJ anatomy, engine & installer
 
-### Español
+### EspaÃ±ol
 
-- **Anatomía de hombros y brazos de CJ (`torso.dff` / `sa-combat` / `Rig`)**: en las mallas de ropa y torso de CJ (`player.img`), los huesos `301` y `302` pesan la mitad superior del bíceps y deltoides y comparten el *socket* de `UpperArm` (`22`/`32`), mientras que en `ped.ifp` contienen una rotación estática pectoral de NPC girada 96° hacia delante que partía el brazo de CJ en zig-zag. Ahora `301`/`302` se enlazan directamente al brazo superior (`22`/`32`) tal como se exportaron en `torso.dff`, se incluyen en las máscaras de mezcla de tren superior, dejan de sobrescribirse con la pista pectoral de `ped.ifp` y omiten la sobre-elevación de reposo en las clavículas (`21`/`31`).
+- **AnatomÃ­a de hombros y brazos de CJ (`torso.dff` / `sa-combat` / `Rig`)**: en las mallas de ropa y torso de CJ (`player.img`), los huesos `301` y `302` pesan la mitad superior del bÃ­ceps y deltoides y comparten el *socket* de `UpperArm` (`22`/`32`), mientras que en `ped.ifp` contienen una rotaciÃ³n estÃ¡tica pectoral de NPC girada 96Â° hacia delante que partÃ­a el brazo de CJ en zig-zag. Ahora `301`/`302` se enlazan directamente al brazo superior (`22`/`32`) tal como se exportaron en `torso.dff`, se incluyen en las mÃ¡scaras de mezcla de tren superior, dejan de sobrescribirse con la pista pectoral de `ped.ifp` y omiten la sobre-elevaciÃ³n de reposo en las clavÃ­culas (`21`/`31`).
 - **Controles de teclado para cobertura, movimiento IV, combate y gravedad (`PlayerCover` / `NikoMovement` / `CombatRuntime` / `GravityControl`)**:
-  - **Cubrirse en la tecla `B`** (`CoverKey=B` configurable en `DeliriumSA.ini`, manteniendo `R1`/`RB` en mando XInput): se elimina el respaldo sobre `CPad::RightShoulder1` (`pad + 0xC`), que en teclado/ratón de PC coincidía con el Click Derecho (Apuntar) y provocaba que CJ entrase o saliese de cobertura al intentar apuntar.
-  - **Movimiento a pie de GTA IV con teclado**: `W, A, S, D` trota/corre normal, `Alt + W, A, S, D` camina despacio y mantener `Espacio` esprinta directamente sin necesidad de aporrearlo (conservando el comportamiento analógico original cuando se usa mando XInput).
-  - **Combate cuerpo a cuerpo y gravedad en teclado**: al fijar objetivo con Click Derecho se admiten también los atajos de GTA IV PC (`R` para ataque secundario/contraataque, `Q` para patada y `Alt` para esquivar/bloquear, además de `F`/`Enter`, `Espacio` y `Shift`), y mantener **`K`** durante 0,6 s alterna la gravedad reducida en teclado (además de `L3 + R3` en mando).
-- **Cámara en cobertura independiente del apuntado en vehículo**: desactivar el apuntado desde vehículos (`DriveByShoulderAim=0`) ya no apaga la corrección de cámara al cubrirse a pie.
-- **Encuadre al cambiar de hombro en cobertura**: al apuntar por el hombro contrario (esquina alta izquierda), se recupera el punto nativo de cámara previo al recorte de colisión de San Andreas y se aplica el barrido del lado activo. CJ ya no queda fuera del encuadre.
-- **Continuidad en paredes bajas y cajas**: CJ puede desplazarse y cambiar de dirección a lo largo de coberturas bajas con esferas de colisión redondeadas (`woodenbox1224`) sin atascarse a mitad del recorrido, manteniendo las comprobaciones de bordes, huecos y objetos móviles.
-- **Seguridad al parchear memoria (`FrozenThreads`)**: ningún parche de código nativo se escribe si falla la enumeración o suspensión de algún hilo; los hilos ya detenidos se reanudan de forma segura ante cualquier fallo.
-- **Centro de colisión de vehículos en el SDK (`delirium-sdk`)**: transformar la caja de un vehículo actualiza también el offset local de su centro de colisión en `room_clear`.
-- **Recuperación automática de caché en el instalador**: si un paquete descargado o en caché está incompleto o dañado, el asistente lo aparta como `.invalid-<id>` y vuelve a obtener y verificar el componente original en lugar de bloquear todos los reintentos posteriores.
-- **Comprobación anticipada de permisos en Solo Delirium**: el asistente verifica que Windows permite escribir en la carpeta del juego antes de extraer la ISO, mostrando un aviso claro si faltan permisos de administrador.
-- **Unificación con las mejoras del instalador 0.4.1–0.4.5**: incluye respaldo `.cmd` cuando Windows devuelve `E_NOTIMPL` al crear accesos directos `.lnk` (0.4.5), continuación sin *Urbanize* si falla su parche opcional (0.4.4), compatibilidad con variantes copiadas de idioma `.gxt`, vídeos `.mpg` y audio (0.4.3), *Grinch Trainer* desactivado por defecto en el pack completo y restauración segura de *Solo Delirium* (0.4.2), y preservación de cargadores ASI existentes junto con detección del ejecutable original de disco retail (0.4.1).
+  - **Cubrirse en la tecla `B`** (`CoverKey=B` configurable en `DeliriumSA.ini`, manteniendo `R1`/`RB` en mando XInput): se elimina el respaldo sobre `CPad::RightShoulder1` (`pad + 0xC`), que en teclado/ratÃ³n de PC coincidÃ­a con el Click Derecho (Apuntar) y provocaba que CJ entrase o saliese de cobertura al intentar apuntar.
+  - **Movimiento a pie de GTA IV con teclado**: `W, A, S, D` trota/corre normal, `Alt + W, A, S, D` camina despacio y mantener `Espacio` esprinta directamente sin necesidad de aporrearlo (conservando el comportamiento analÃ³gico original cuando se usa mando XInput).
+  - **Combate cuerpo a cuerpo y gravedad en teclado**: al fijar objetivo con Click Derecho se admiten tambiÃ©n los atajos de GTA IV PC (`R` para ataque secundario/contraataque, `Q` para patada y `Alt` para esquivar/bloquear, ademÃ¡s de `F`/`Enter`, `Espacio` y `Shift`), y mantener **`K`** durante 0,6 s alterna la gravedad reducida en teclado (ademÃ¡s de `L3 + R3` en mando).
+- **CÃ¡mara en cobertura independiente del apuntado en vehÃ­culo**: desactivar el apuntado desde vehÃ­culos (`DriveByShoulderAim=0`) ya no apaga la correcciÃ³n de cÃ¡mara al cubrirse a pie.
+- **Encuadre al cambiar de hombro en cobertura**: al apuntar por el hombro contrario (esquina alta izquierda), se recupera el punto nativo de cÃ¡mara previo al recorte de colisiÃ³n de San Andreas y se aplica el barrido del lado activo. CJ ya no queda fuera del encuadre.
+- **Continuidad en paredes bajas y cajas**: CJ puede desplazarse y cambiar de direcciÃ³n a lo largo de coberturas bajas con esferas de colisiÃ³n redondeadas (`woodenbox1224`) sin atascarse a mitad del recorrido, manteniendo las comprobaciones de bordes, huecos y objetos mÃ³viles.
+- **Seguridad al parchear memoria (`FrozenThreads`)**: ningÃºn parche de cÃ³digo nativo se escribe si falla la enumeraciÃ³n o suspensiÃ³n de algÃºn hilo; los hilos ya detenidos se reanudan de forma segura ante cualquier fallo.
+- **Centro de colisiÃ³n de vehÃ­culos en el SDK (`delirium-sdk`)**: transformar la caja de un vehÃ­culo actualiza tambiÃ©n el offset local de su centro de colisiÃ³n en `room_clear`.
+- **RecuperaciÃ³n automÃ¡tica de cachÃ© en el instalador**: si un paquete descargado o en cachÃ© estÃ¡ incompleto o daÃ±ado, el asistente lo aparta como `.invalid-<id>` y vuelve a obtener y verificar el componente original en lugar de bloquear todos los reintentos posteriores.
+- **ComprobaciÃ³n anticipada de permisos en Solo Delirium**: el asistente verifica que Windows permite escribir en la carpeta del juego antes de extraer la ISO, mostrando un aviso claro si faltan permisos de administrador.
+- **UnificaciÃ³n con las mejoras del instalador 0.4.1â€“0.4.5**: incluye respaldo `.cmd` cuando Windows devuelve `E_NOTIMPL` al crear accesos directos `.lnk` (0.4.5), continuaciÃ³n sin *Urbanize* si falla su parche opcional (0.4.4), compatibilidad con variantes copiadas de idioma `.gxt`, vÃ­deos `.mpg` y audio (0.4.3), *Grinch Trainer* desactivado por defecto en el pack completo y restauraciÃ³n segura de *Solo Delirium* (0.4.2), y preservaciÃ³n de cargadores ASI existentes junto con detecciÃ³n del ejecutable original de disco retail (0.4.1).
 
 ### English
 
-- **CJ shoulder & upper-arm anatomy (`torso.dff` / `sa-combat` / `Rig`)**: on CJ's clothing and body meshes (`player.img`), bones `301` and `302` weight the upper half of the bicep/deltoid and share the exact bind socket of `UpperArm` (`22`/`32`), whereas `ped.ifp` drives them with a static NPC breast track rotated 96° forward that bent CJ's upper arms into a Z-zig-zag crease. `301`/`302` now attach to `UpperArm` (`22`/`32`) as authored in `torso.dff`'s `FrameList`, participate in upper-body blend masks, are no longer overwritten by `ped.ifp`'s chest track, and skip rest-pose elevation correction on the neck-rooted clavicles (`21`/`31`).
+- **CJ shoulder & upper-arm anatomy (`torso.dff` / `sa-combat` / `Rig`)**: on CJ's clothing and body meshes (`player.img`), bones `301` and `302` weight the upper half of the bicep/deltoid and share the exact bind socket of `UpperArm` (`22`/`32`), whereas `ped.ifp` drives them with a static NPC breast track rotated 96Â° forward that bent CJ's upper arms into a Z-zig-zag crease. `301`/`302` now attach to `UpperArm` (`22`/`32`) as authored in `torso.dff`'s `FrameList`, participate in upper-body blend masks, are no longer overwritten by `ped.ifp`'s chest track, and skip rest-pose elevation correction on the neck-rooted clavicles (`21`/`31`).
 - **Keyboard controls for cover, IV locomotion, melee & gravity (`PlayerCover` / `NikoMovement` / `CombatRuntime` / `GravityControl`)**:
   - **Cover bound to `B` on keyboard** (`CoverKey=B` configurable in `DeliriumSA.ini`, while keeping `R1`/`RB` on XInput controllers): removes the fallback on `CPad::RightShoulder1` (`pad + 0xC`), which on PC keyboard/mouse maps to Right Mouse Button (Aim) and caused CJ to enter or leave cover whenever aiming.
   - **GTA IV on-foot movement on PC keyboard**: `W, A, S, D` jogs normally, `Alt + W, A, S, D` walks, and holding `Space` sprints directly without button mashing (preserving original Xbox 360 stick/button behavior when an XInput pad is active).
@@ -253,212 +288,212 @@
 - **Vehicle collision center transform in `delirium-sdk`**: transforming a vehicle box now updates its local collision-center offset alongside the center of mass in `room_clear`.
 - **Corrupted installer cache recovery**: damaged or incomplete cached archives are quarantined as `.invalid-<id>` and re-acquired/verified instead of permanently blocking subsequent install attempts.
 - **Early write-access preflight in Solo Delirium**: checks folder write permissions before extracting the GTA IV ISO and explains if Administrator privileges are required.
-- **Unified with 0.4.1–0.4.5 installer fixes**: includes the `.cmd` launcher fallback when Windows COM shortcuts return `E_NOTIMPL` (0.4.5), optional *Urbanize* skip on delta failure (0.4.4), copy-only localized `.gxt`/`.mpg`/audio tolerance (0.4.3), *Grinch Trainer* disabled by default in the full pack and accurate *Solo Delirium* restore target selection (0.4.2), and existing ASI loader preservation plus retail-disc executable identification (0.4.1).
+- **Unified with 0.4.1â€“0.4.5 installer fixes**: includes the `.cmd` launcher fallback when Windows COM shortcuts return `E_NOTIMPL` (0.4.5), optional *Urbanize* skip on delta failure (0.4.4), copy-only localized `.gxt`/`.mpg`/audio tolerance (0.4.3), *Grinch Trainer* disabled by default in the full pack and accurate *Solo Delirium* restore target selection (0.4.2), and existing ASI loader preservation plus retail-disc executable identification (0.4.1).
 
-## 0.4.5 · compatibilidad de accesos directos en instalaciones standalone
+## 0.4.5 Â· compatibilidad de accesos directos en instalaciones standalone
 
-- Evita deshacer la instalación completa cuando el componente COM de accesos directos de Windows devuelve `NotImplementedException` / `E_NOTIMPL` (`0x80004001`), creando un lanzador `SA Delirium.cmd` de respaldo que se verifica y limpia al restaurar.
-- Los informes de error incluyen la pila de llamadas gestionada y las excepciones internas para facilitar el diagnóstico.
+- Evita deshacer la instalaciÃ³n completa cuando el componente COM de accesos directos de Windows devuelve `NotImplementedException` / `E_NOTIMPL` (`0x80004001`), creando un lanzador `SA Delirium.cmd` de respaldo que se verifica y limpia al restaurar.
+- Los informes de error incluyen la pila de llamadas gestionada y las excepciones internas para facilitar el diagnÃ³stico.
 
-## 0.4.4 · respaldo opcional de Urbanize
+## 0.4.4 Â· respaldo opcional de Urbanize
 
-- Si falla el parche local sobre `Root.cs` de *Urbanize*, el instalador limpia sus archivos parciales y completa la instalación de SA Delirium sin ese extra opcional.
+- Si falla el parche local sobre `Root.cs` de *Urbanize*, el instalador limpia sus archivos parciales y completa la instalaciÃ³n de SA Delirium sin ese extra opcional.
 
-## 0.4.3 · variantes de idioma e introducción
+## 0.4.3 Â· variantes de idioma e introducciÃ³n
 
-- El instalador acepta bases de datos de texto `text/*.gxt` y vídeos `movies/*.mpg` de distintas ediciones o traducciones cuando la receta solo los copia desde el GTA San Andreas del usuario.
+- El instalador acepta bases de datos de texto `text/*.gxt` y vÃ­deos `movies/*.mpg` de distintas ediciones o traducciones cuando la receta solo los copia desde el GTA San Andreas del usuario.
 
-## 0.4.2 · Grinch Trainer desactivado por defecto y restauración Solo Delirium
+## 0.4.2 Â· Grinch Trainer desactivado por defecto y restauraciÃ³n Solo Delirium
 
-- *Grinch Trainer* se entrega desactivado por defecto en `SA/Documentation/Optional/GrinchTrainerSA.asi.disabled` para evitar cierres al cargar partida combinándolo con el motor de físicas.
-- Corregida la selección de carpeta al restaurar una instalación de *Solo Delirium*.
+- *Grinch Trainer* se entrega desactivado por defecto en `SA/Documentation/Optional/GrinchTrainerSA.asi.disabled` para evitar cierres al cargar partida combinÃ¡ndolo con el motor de fÃ­sicas.
+- Corregida la selecciÃ³n de carpeta al restaurar una instalaciÃ³n de *Solo Delirium*.
 
-## 0.4.1 · cargadores ASI existentes y detección de ejecutable de disco
+## 0.4.1 Â· cargadores ASI existentes y detecciÃ³n de ejecutable de disco
 
 - *Solo Delirium* conserva cargadores ASI ya existentes en `vorbisFile.dll`, `winmm.dll` o `dinput8.dll` y tolera archivos de audio y `stream.ini` copiados sin parche binario.
-- Identificación explícita del ejecutable original de disco retail 1.0 US (`8c609f10...`), indicando que requiere el parche 1.0 verificado.
+- IdentificaciÃ³n explÃ­cita del ejecutable original de disco retail 1.0 US (`8c609f10...`), indicando que requiere el parche 1.0 verificado.
 
 ## 0.4.0
 
-- Delirium GTA IV simula ruedas, transmisión y suspensión al 130 %. Recupera
-  los perfiles por modelo y suaviza las correcciones pequeñas de dirección.
-- Clásico retocado conserva el manejo de SA y añade balanceo visual. Los
-  faros, sus haces y las piezas transparentes acompañan a la carrocería.
-- Cambiar entre Clásico y Delirium IV en partida conserva el tráfico.
-  L1 apunta y R1 dispara desde el vehículo en los tres modos.
-- El movimiento de CJ cambia desde el menú durante la partida.
-- La geometría temporal de vehículos se recicla para evitar que se pare
-  el motor de físicas en sesiones largas. Se reduce el trabajo al activar
-  un cuerpo físico.
-- En gravedad reducida, CJ y el vehículo que conduce quedan al 50 %.
-  Los peatones y el resto de vehículos quedan al 1 %.
+- Delirium GTA IV simula ruedas, transmisiÃ³n y suspensiÃ³n al 130 %. Recupera
+  los perfiles por modelo y suaviza las correcciones pequeÃ±as de direcciÃ³n.
+- ClÃ¡sico retocado conserva el manejo de SA y aÃ±ade balanceo visual. Los
+  faros, sus haces y las piezas transparentes acompaÃ±an a la carrocerÃ­a.
+- Cambiar entre ClÃ¡sico y Delirium IV en partida conserva el trÃ¡fico.
+  L1 apunta y R1 dispara desde el vehÃ­culo en los tres modos.
+- El movimiento de CJ cambia desde el menÃº durante la partida.
+- La geometrÃ­a temporal de vehÃ­culos se recicla para evitar que se pare
+  el motor de fÃ­sicas en sesiones largas. Se reduce el trabajo al activar
+  un cuerpo fÃ­sico.
+- En gravedad reducida, CJ y el vehÃ­culo que conduce quedan al 50 %.
+  Los peatones y el resto de vehÃ­culos quedan al 1 %.
 
-- Instalación completa o Solo Delirium desde un único asistente. Incluye
+- InstalaciÃ³n completa o Solo Delirium desde un Ãºnico asistente. Incluye
   progreso por etapas e informes de error que se pueden copiar.
-- Cobertura de CJ y policías, cambio de hombro y mejoras de combate y daño.
-- La suspensión responde al peso en el punto de contacto. La deformación
+- Cobertura de CJ y policÃ­as, cambio de hombro y mejoras de combate y daÃ±o.
+- La suspensiÃ³n responde al peso en el punto de contacto. La deformaciÃ³n
   localizada se puede activar por separado.
 
-## 0.4.0 · previa privada 10
+## 0.4.0 Â· previa privada 10
 
-- Mantén pulsados L3 y R3 para poner al 10 % la gravedad de los NPC y los
-  vehículos ajenos. CJ y el vehículo que conduce conservan la gravedad normal.
+- MantÃ©n pulsados L3 y R3 para poner al 10 % la gravedad de los NPC y los
+  vehÃ­culos ajenos. CJ y el vehÃ­culo que conduce conservan la gravedad normal.
 
-## 0.4.0 · previa privada 9
+## 0.4.0 Â· previa privada 9
 
-- Conducción Delirium. Cada modelo conserva su transmisión de referencia y el
-  reparto de tracción del chasis de San Andreas. Se corrige el par cuando ambos
-  usan un número distinto de ruedas motrices y se refuerza el arranque.
+- ConducciÃ³n Delirium. Cada modelo conserva su transmisiÃ³n de referencia y el
+  reparto de tracciÃ³n del chasis de San Andreas. Se corrige el par cuando ambos
+  usan un nÃºmero distinto de ruedas motrices y se refuerza el arranque.
 - El stick responde antes al girar a velocidad de carretera. El efecto de un
-  toque de freno de mano decae también durante los pasos de suspensión nativa.
-- La suspensión de Delirium sigue activa durante los fotogramas lentos dentro
-  del paso máximo del temporizador de San Andreas.
+  toque de freno de mano decae tambiÃ©n durante los pasos de suspensiÃ³n nativa.
+- La suspensiÃ³n de Delirium sigue activa durante los fotogramas lentos dentro
+  del paso mÃ¡ximo del temporizador de San Andreas.
 - Una esquina exterior del mapa puede hundir localmente el panel que recibe
-  el golpe. La deformación conserva su ajuste independiente en el menú.
+  el golpe. La deformaciÃ³n conserva su ajuste independiente en el menÃº.
 
-## 0.3.14 · GTA IV USA para Xbox 360
+## 0.3.14 Â· GTA IV USA para Xbox 360
 
-- El instalador admite la compilación USA de GTA IV para Xbox 360 con Media ID `6AC07221`, además de la compilación Europa/Asia ya compatible.
-- El asistente comprueba la ISO antes de copiar San Andreas. Si falla la instalación, muestra el paso y la ruta del registro en un aviso.
+- El instalador admite la compilaciÃ³n USA de GTA IV para Xbox 360 con Media ID `6AC07221`, ademÃ¡s de la compilaciÃ³n Europa/Asia ya compatible.
+- El asistente comprueba la ISO antes de copiar San Andreas. Si falla la instalaciÃ³n, muestra el paso y la ruta del registro en un aviso.
 
-## 0.3.13 · barra de progreso del instalador
+## 0.3.13 Â· barra de progreso del instalador
 
-- Corregidos los avisos de error al mostrar el progreso durante la instalación.
+- Corregidos los avisos de error al mostrar el progreso durante la instalaciÃ³n.
 - El asistente muestra el progreso completo al terminar.
 
-## 0.3.12 · instalación en copias clásicas sin archivos de Steam
+## 0.3.12 Â· instalaciÃ³n en copias clÃ¡sicas sin archivos de Steam
 
 - El instalador admite copias compatibles de PC 1.0 US sin `installscript.vdf`.
 
-## 0.3.11 · CJ borracho como Niko y sin atravesar el suelo
+## 0.3.11 Â· CJ borracho como Niko y sin atravesar el suelo
 
 - Borracho: cuando el juego pone a CJ borracho (por ejemplo, con el "Efecto borracho" de Grinch Trainer), CJ se comporta como Niko totalmente borracho en GTA IV durante 180 s:
-  - va con su cuerpo físico, tambaleándose con el equilibrio de GTA IV, y el stick lo inclina hacia donde quieras ir;
-  - si se cae, espera quieto en el suelo, se levanta y sigue tambaleándose hasta que se acaba el tiempo;
-  - la cámara de borracho dura los mismos 180 s y luego se desvanece en 10 s;
+  - va con su cuerpo fÃ­sico, tambaleÃ¡ndose con el equilibrio de GTA IV, y el stick lo inclina hacia donde quieras ir;
+  - si se cae, espera quieto en el suelo, se levanta y sigue tambaleÃ¡ndose hasta que se acaba el tiempo;
+  - la cÃ¡mara de borracho dura los mismos 180 s y luego se desvanece en 10 s;
   - en las misiones se mantiene el efecto de San Andreas.
-- Atropellos: CJ ya no atraviesa el suelo. Si un golpe empuja el cuerpo a través del suelo, se deshace ese paso. Si aun así queda bajo el mapa, vuelve encima del suelo.
+- Atropellos: CJ ya no atraviesa el suelo. Si un golpe empuja el cuerpo a travÃ©s del suelo, se deshace ese paso. Si aun asÃ­ queda bajo el mapa, vuelve encima del suelo.
 
-## 0.3.10 · daño a CJ, atropellos rápidos y sin cierre sobre el agua
+## 0.3.10 Â· daÃ±o a CJ, atropellos rÃ¡pidos y sin cierre sobre el agua
 
-- CJ recibe daño de GTA IV con su cuerpo físico: al caer, al saltar de un coche en marcha, al salir despedido por una explosión y al ser atropellado. El daño sale del cálculo original de IV para cada golpe; San Andreas aplica el chaleco como siempre.
-- Los atropellos a mucha velocidad ya no pierden la física: el cuerpo atropellado se quedaba fuera de la zona de física por el retraso del coche y volvía a la animación de San Andreas.
+- CJ recibe daÃ±o de GTA IV con su cuerpo fÃ­sico: al caer, al saltar de un coche en marcha, al salir despedido por una explosiÃ³n y al ser atropellado. El daÃ±o sale del cÃ¡lculo original de IV para cada golpe; San Andreas aplica el chaleco como siempre.
+- Los atropellos a mucha velocidad ya no pierden la fÃ­sica: el cuerpo atropellado se quedaba fuera de la zona de fÃ­sica por el retraso del coche y volvÃ­a a la animaciÃ³n de San Andreas.
 - Arreglado un cierre al volar bajo sobre el agua: el instalador llevaba unos ajustes de FxsFuncs pensados para NextGen Effects, que ya no se instala. Ahora va el archivo original del autor.
-- Límite de 90 fps (FramerateVigilante). Se aplica con el limitador de fotogramas del juego activado.
+- LÃ­mite de 90 fps (FramerateVigilante). Se aplica con el limitador de fotogramas del juego activado.
 
-## 0.3.9 · reacciones correctas con los modelos originales
+## 0.3.9 Â· reacciones correctas con los modelos originales
 
-- Los personajes ya no se doblan por la cintura al recibir disparos. Muchos modelos originales guardan el esqueleto inclinado 14-20° y las físicas lo tomaban como postura recta; ahora usan sus mismos huesos en postura recta.
-- Un cadáver ya no se queda congelado doblado y sin colisiones: solo se congela cuando está tumbado y quieto.
-- La opción de modelos originales suaviza codos y rodillas en tu PC, a partir de los modelos de tu propio juego. No se reparte ningún modelo.
+- Los personajes ya no se doblan por la cintura al recibir disparos. Muchos modelos originales guardan el esqueleto inclinado 14-20Â° y las fÃ­sicas lo tomaban como postura recta; ahora usan sus mismos huesos en postura recta.
+- Un cadÃ¡ver ya no se queda congelado doblado y sin colisiones: solo se congela cuando estÃ¡ tumbado y quieto.
+- La opciÃ³n de modelos originales suaviza codos y rodillas en tu PC, a partir de los modelos de tu propio juego. No se reparte ningÃºn modelo.
 
-## 0.3.8 · elige los modelos de personajes
+## 0.3.8 Â· elige los modelos de personajes
 
-- El asistente pregunta qué modelos quieres: los originales del juego o HD Skin Pack 299 de V@DO$, que se descarga sin cambios de su enlace original en GTAInside (278 MB). Si la descarga falla, se instala con los originales.
+- El asistente pregunta quÃ© modelos quieres: los originales del juego o HD Skin Pack 299 de V@DO$, que se descarga sin cambios de su enlace original en GTAInside (278 MB). Si la descarga falla, se instala con los originales.
 
-## 0.3.7 · instalador solo con lo que se puede redistribuir
+## 0.3.7 Â· instalador solo con lo que se puede redistribuir
 
-- Salen del instalador los mods visuales sin permiso de redistribución registrado: HD Skin Pack, Jefferson Retextured, SA Brightened, Parallax Interiors, BSOR y LOD Vegetation, NextGen Grass, NextGen Remaster Effects, Enhance ParticleTXD, Improved Lamps, LV Gas Station Neon y Rubbish GTA 4. También sus parches de mapa y texturas.
-- La jugabilidad no cambia. Se puede añadir cada mod desde su autor con Mod Loader.
+- Salen del instalador los mods visuales sin permiso de redistribuciÃ³n registrado: HD Skin Pack, Jefferson Retextured, SA Brightened, Parallax Interiors, BSOR y LOD Vegetation, NextGen Grass, NextGen Remaster Effects, Enhance ParticleTXD, Improved Lamps, LV Gas Station Neon y Rubbish GTA 4. TambiÃ©n sus parches de mapa y texturas.
+- La jugabilidad no cambia. Se puede aÃ±adir cada mod desde su autor con Mod Loader.
 
-## 0.3.6 · más fps, correr como en GTA IV y reacciones más sólidas
+## 0.3.6 Â· mÃ¡s fps, correr como en GTA IV y reacciones mÃ¡s sÃ³lidas
 
-- Correr: pulsar X ya no mueve los brazos como en un sprint. Con los puños, los brazos siguen la carrera de GTA IV; los clips armados de IV no están, así que las armas a dos manos conservan los brazos de San Andreas.
-- Rendimiento: los cuerpos con física ya no preparan todos los coches de la escena, solo los que pueden tocar. Menos tirones y sin el salto de fps al pasar de uno a dos pasos de física.
-- Disparos: una ráfaga de Uzi o MP5 empuja el cuerpo en vez de reiniciar la reacción con cada bala. Las escopetas reparten los perdigones por las partes del cuerpo. La fuerza de cada arma sale de los datos de GTA IV de tu ISO.
+- Correr: pulsar X ya no mueve los brazos como en un sprint. Con los puÃ±os, los brazos siguen la carrera de GTA IV; los clips armados de IV no estÃ¡n, asÃ­ que las armas a dos manos conservan los brazos de San Andreas.
+- Rendimiento: los cuerpos con fÃ­sica ya no preparan todos los coches de la escena, solo los que pueden tocar. Menos tirones y sin el salto de fps al pasar de uno a dos pasos de fÃ­sica.
+- Disparos: una rÃ¡faga de Uzi o MP5 empuja el cuerpo en vez de reiniciar la reacciÃ³n con cada bala. Las escopetas reparten los perdigones por las partes del cuerpo. La fuerza de cada arma sale de los datos de GTA IV de tu ISO.
 - Balas cercanas: los NPC se encogen si una bala les pasa a menos de 1,5 m.
 - Heridos: un NPC malherido puede quedarse tumbado y luego marcharse cojeando con las animaciones de GTA IV.
-- Física y control: las animaciones de San Andreas solo vuelven cuando la física devuelve el control. Un empujón a un NPC que corre ya no acaba al instante, y un coche que golpea a alguien mientras se levanta lo vuelve a tirar.
+- FÃ­sica y control: las animaciones de San Andreas solo vuelven cuando la fÃ­sica devuelve el control. Un empujÃ³n a un NPC que corre ya no acaba al instante, y un coche que golpea a alguien mientras se levanta lo vuelve a tirar.
 - Choques: sin lanzamientos imposibles por cuerpos encajados bajo un coche. El parabrisas se rompe al salir despedido y las piernas no se enganchan al pasar.
 - Bloqueos: guardia de cierres del juego con registro.
 - Limit Adjuster 2.0.6.
 
-## 0.3.5 · combate, policía y choques como en GTA IV
+## 0.3.5 Â· combate, policÃ­a y choques como en GTA IV
 
 - Arreglados tres cierres del juego: en la tienda (GInput y Grinch Trainer cambiaban a la vez la misma lectura del mando), al salir del juego y al reiniciar una partida. El trainer va sin modificar.
-- Pelea como en GTA IV: CJ puede quitar el arma cuerpo a cuerpo a los NPC y a los policías si esquiva su golpe y contraataca con el objetivo fijado. Vale para bate, porra, palo de golf, pala, taco, cuchillo y katana; los NPC con cuchillo o katana pelean con los movimientos de cuchillo de GTA IV.
-- Policía como en GTA IV: un policía al que ataca un NPC, aunque vaya armado, saca la pistola y va a por él en vez de huir. Se apaga con `IVPoliceResponse=0` en `[Combat]`.
+- Pelea como en GTA IV: CJ puede quitar el arma cuerpo a cuerpo a los NPC y a los policÃ­as si esquiva su golpe y contraataca con el objetivo fijado. Vale para bate, porra, palo de golf, pala, taco, cuchillo y katana; los NPC con cuchillo o katana pelean con los movimientos de cuchillo de GTA IV.
+- PolicÃ­a como en GTA IV: un policÃ­a al que ataca un NPC, aunque vaya armado, saca la pistola y va a por Ã©l en vez de huir. Se apaga con `IVPoliceResponse=0` en `[Combat]`.
 - Choques como en GTA IV: en un choque de frente fuerte, CJ y los NPC de los asientos delanteros salen disparados por el parabrisas. Se apaga con `WindscreenEjection=0` en `[Vehicle]`.
-- Atropellos: los peatones ruedan por el capó y el parabrisas en vez de pasar por debajo del coche.
-- CJ: se tira de cabeza solo con Círculo en el aire (no con dos Cuadrados), con su peso real; los empujones a peatones empiezan antes; apunta bien mientras anda; sale rápido del coche; ya no atraviesa el suelo a mucha velocidad.
-- NPC: empujones en cadena entre peatones; muñecas sin dobleces imposibles; Ryder sin el cuello torcido.
-- El menú de Grinch Trainer solo se abre con X + Cuadrado + Círculo.
+- Atropellos: los peatones ruedan por el capÃ³ y el parabrisas en vez de pasar por debajo del coche.
+- CJ: se tira de cabeza solo con CÃ­rculo en el aire (no con dos Cuadrados), con su peso real; los empujones a peatones empiezan antes; apunta bien mientras anda; sale rÃ¡pido del coche; ya no atraviesa el suelo a mucha velocidad.
+- NPC: empujones en cadena entre peatones; muÃ±ecas sin dobleces imposibles; Ryder sin el cuello torcido.
+- El menÃº de Grinch Trainer solo se abre con X + Cuadrado + CÃ­rculo.
 
-## 0.3.4 · sin cierres en la misión de Ryder
+## 0.3.4 Â· sin cierres en la misiÃ³n de Ryder
 
-- Arreglado un cierre del juego con la copia de Steam: al empezar una pista de radio o de audio a mitad, si su duración salía 0 el juego dividía entre cero (visto en la misión de Ryder al salir de Grove Street). Esa pista empieza ahora desde el principio.
-- Arreglado un cierre al comprar comida en la misión de Ryder: Grinch Trainer 1.0 engancha la lectura del mando que usan las tiendas y, al pasarla al juego, llamaba a una dirección vacía. Delirium deja pasar esa lectura directamente al juego mientras el trainer no tenga esa dirección. El trainer va sin modificar.
+- Arreglado un cierre del juego con la copia de Steam: al empezar una pista de radio o de audio a mitad, si su duraciÃ³n salÃ­a 0 el juego dividÃ­a entre cero (visto en la misiÃ³n de Ryder al salir de Grove Street). Esa pista empieza ahora desde el principio.
+- Arreglado un cierre al comprar comida en la misiÃ³n de Ryder: Grinch Trainer 1.0 engancha la lectura del mando que usan las tiendas y, al pasarla al juego, llamaba a una direcciÃ³n vacÃ­a. Delirium deja pasar esa lectura directamente al juego mientras el trainer no tenga esa direcciÃ³n. El trainer va sin modificar.
 
-## 0.3.3 · físicas de GTA IV en motos, combate y atropellos
+## 0.3.3 Â· fÃ­sicas de GTA IV en motos, combate y atropellos
 
-- Motos y bicis como en GTA IV: al robar una moto, el conductor sale despedido con el ragdoll y empuja la moto al suelo; disparar o golpear a un motorista lo tira con física completa, parado o en marcha. Los atropellos de motoristas por delante, por detrás y de lado reaccionan según la velocidad.
+- Motos y bicis como en GTA IV: al robar una moto, el conductor sale despedido con el ragdoll y empuja la moto al suelo; disparar o golpear a un motorista lo tira con fÃ­sica completa, parado o en marcha. Los atropellos de motoristas por delante, por detrÃ¡s y de lado reaccionan segÃºn la velocidad.
 - Los peatones se apoyan con la mano ante coches y motos lentas que se les acercan.
-- Combate: los golpes largos de los NPC llegan a la cara, las animaciones de pelea van fluidas a 120 FPS y solo uno o dos atacantes pegan a la vez. CJ en el suelo recibe daño pero termina de levantarse aunque le sigan pegando.
-- Caer en física no borra lo que hacía el personaje: un criminal que tropieza sigue huyendo y el policía sigue persiguiéndolo.
-- El motor de físicas tiene una segunda versión para procesadores con AVX2, 1,8 veces más rápida con varios cuerpos; se elige sola al arrancar y, si el equipo no la admite, se usa la normal.
+- Combate: los golpes largos de los NPC llegan a la cara, las animaciones de pelea van fluidas a 120 FPS y solo uno o dos atacantes pegan a la vez. CJ en el suelo recibe daÃ±o pero termina de levantarse aunque le sigan pegando.
+- Caer en fÃ­sica no borra lo que hacÃ­a el personaje: un criminal que tropieza sigue huyendo y el policÃ­a sigue persiguiÃ©ndolo.
+- El motor de fÃ­sicas tiene una segunda versiÃ³n para procesadores con AVX2, 1,8 veces mÃ¡s rÃ¡pida con varios cuerpos; se elige sola al arrancar y, si el equipo no la admite, se usa la normal.
 - Texturas: donde dos mods traen su propio archivo de texturas para la misma zona, se juntan las que faltaban. Arregla el suelo liso beige de Jefferson junto a Idlewood/Ganton y otras 10 zonas.
 
-## 0.3.2 · el juego, no la tienda
+## 0.3.2 Â· el juego, no la tienda
 
-- El instalador acepta cualquier copia verificable de San Andreas clásico: Steam o PC 1.0 US, incluida una copia de Steam ya degradada. Cada archivo se comprueba por su huella frente a su versión de Steam o de PC 1.0.
+- El instalador acepta cualquier copia verificable de San Andreas clÃ¡sico: Steam o PC 1.0 US, incluida una copia de Steam ya degradada. Cada archivo se comprueba por su huella frente a su versiÃ³n de Steam o de PC 1.0.
 - Una copia que no es de Steam se instala en su propia carpeta, elegible en la ventana, con accesos directos en el escritorio y en Inicio. La carpeta del juego solo se lee.
-- Desde una copia 1.0 se conserva su radio completa y sus archivos de modelos originales. Con Steam el resultado es idéntico a 0.3.1.
-- El asistente dice qué edición ha encontrado y por qué sirve o no, y muestra el código de un ejecutable desconocido para poder añadirlo.
-- Al reinstalar se copian las partidas de la instalación anterior; su respaldo queda intacto.
-- Restaurar funciona también con rutas largas.
+- Desde una copia 1.0 se conserva su radio completa y sus archivos de modelos originales. Con Steam el resultado es idÃ©ntico a 0.3.1.
+- El asistente dice quÃ© ediciÃ³n ha encontrado y por quÃ© sirve o no, y muestra el cÃ³digo de un ejecutable desconocido para poder aÃ±adirlo.
+- Al reinstalar se copian las partidas de la instalaciÃ³n anterior; su respaldo queda intacto.
+- Restaurar funciona tambiÃ©n con rutas largas.
 
-## 0.3.1 · todo menos las armas
+## 0.3.1 Â· todo menos las armas
 
-- Vuelven todos los extras HD, el trainer y Urbanize. Se retiran los dos packs de armas añadidos. Siguen fuera RoSA, Proper Player Retex, las texturas de GTA IV y el HUD de GTA V.
-- Urbanize se descarga automáticamente de su autor; el resto de mods va incluido.
+- Vuelven todos los extras HD, el trainer y Urbanize. Se retiran los dos packs de armas aÃ±adidos. Siguen fuera RoSA, Proper Player Retex, las texturas de GTA IV y el HUD de GTA V.
+- Urbanize se descarga automÃ¡ticamente de su autor; el resto de mods va incluido.
 
-## 0.3.0 · instalador desde Steam y la ISO
+## 0.3.0 Â· instalador desde Steam y la ISO
 
 - Instalador que parte del San Andreas de Steam y de la ISO propia de GTA IV para Xbox 360, sin carpeta de desarrollo.
 - Izzy's Lively Vehicle Physics 1.6 incluido con permiso de su autora.
 
-## En desarrollo · port nativo de Steam
+## En desarrollo Â· port nativo de Steam
 
-- Conexión visual propia mediante la API de rutas físicas de UAL: composición streaming de los IMG del propietario, integridad, caché y registro transaccional. 733 reemplazos locales probados con un actor físico nativo; son contenido personal, no el modpack final.
-- Constructor de RAR con manifiesto cerrado de datos y lista UTF-16, evitando el límite de longitud de comandos de Windows.
-- El capturador de pruebas arranca sin ventana de consola; se conserva el caso anterior que pausó el juego antes del último disparo.
+- ConexiÃ³n visual propia mediante la API de rutas fÃ­sicas de UAL: composiciÃ³n streaming de los IMG del propietario, integridad, cachÃ© y registro transaccional. 733 reemplazos locales probados con un actor fÃ­sico nativo; son contenido personal, no el modpack final.
+- Constructor de RAR con manifiesto cerrado de datos y lista UTF-16, evitando el lÃ­mite de longitud de comandos de Windows.
+- El capturador de pruebas arranca sin ventana de consola; se conserva el caso anterior que pausÃ³ el juego antes del Ãºltimo disparo.
 
-- Adaptador de juego enlazado con 148 referencias verificadas, dirección relativa al módulo y huellas compatibles con ASLR, sin modificar el EXE. Se conserva el código de juego existente y se separan las herramientas de captura experimentales.
-- Caché v3 completa: 17 diccionarios originales de IV, tablas/decisiones, esqueleto y doce técnicas generadas desde el SA del propietario; 418 clips en total. Validación de integridad antes de publicar la disponibilidad del motor.
+- Adaptador de juego enlazado con 148 referencias verificadas, direcciÃ³n relativa al mÃ³dulo y huellas compatibles con ASLR, sin modificar el EXE. Se conserva el cÃ³digo de juego existente y se separan las herramientas de captura experimentales.
+- CachÃ© v3 completa: 17 diccionarios originales de IV, tablas/decisiones, esqueleto y doce tÃ©cnicas generadas desde el SA del propietario; 418 clips en total. ValidaciÃ³n de integridad antes de publicar la disponibilidad del motor.
 - Primer importado y reapertura comprobados sin red ni clave en APPDATA, con soporte de formato XEX de Xenia acreditado bajo BSD.
-- Prueba real de Steam con un NPC nativo: daño no letal, recuperación completa, muerte y reacción física del mismo cadáver al recibir otro disparo. Conserva su alcance: todavía no certifica combate, vehículos o modpack completo.
-- Conservado el código del motor y del combate existentes en una copia fuente independiente, compilable para x86 sin el antiguo payload de constantes.
-- Incorporada la corrección de pivotes adaptados de Delirium 0.6.0, con prueba que falla antes del cambio y 93 pruebas del núcleo y 68 del SDK correctas después.
-- Comprobadas en Steam original la lectura del esqueleto de CJ, la importación de la colisión real del interior y una simulación de 240 pasos. Son pruebas delimitadas del laboratorio, no jugabilidad completa ni contenido del RAR alpha.4.
+- Prueba real de Steam con un NPC nativo: daÃ±o no letal, recuperaciÃ³n completa, muerte y reacciÃ³n fÃ­sica del mismo cadÃ¡ver al recibir otro disparo. Conserva su alcance: todavÃ­a no certifica combate, vehÃ­culos o modpack completo.
+- Conservado el cÃ³digo del motor y del combate existentes en una copia fuente independiente, compilable para x86 sin el antiguo payload de constantes.
+- Incorporada la correcciÃ³n de pivotes adaptados de Delirium 0.6.0, con prueba que falla antes del cambio y 93 pruebas del nÃºcleo y 68 del SDK correctas despuÃ©s.
+- Comprobadas en Steam original la lectura del esqueleto de CJ, la importaciÃ³n de la colisiÃ³n real del interior y una simulaciÃ³n de 240 pasos. Son pruebas delimitadas del laboratorio, no jugabilidad completa ni contenido del RAR alpha.4.
 - Ranura de pruebas convertida de forma reversible a Steam; no requiere sustituir `main.scm` ni tocar la partida original.
 
-## 0.1.0-alpha.4 · laboratorio
+## 0.1.0-alpha.4 Â· laboratorio
 
 - Modo sin bordes que crea el dispositivo Direct3D en ventana y mantiene el modo del escritorio.
-- La cámara nativa recibe el stick derecho XInput durante la entrada analógica aunque esté seleccionado el modo de ratón. Se conservan las preferencias originales fuera del procesamiento de cámara.
-- Se mantiene el límite nativo de fotogramas. Los fixes de temporización de la copia de desarrollo necesitan adaptación a Steam antes de cambiar ese límite.
+- La cÃ¡mara nativa recibe el stick derecho XInput durante la entrada analÃ³gica aunque estÃ© seleccionado el modo de ratÃ³n. Se conservan las preferencias originales fuera del procesamiento de cÃ¡mara.
+- Se mantiene el lÃ­mite nativo de fotogramas. Los fixes de temporizaciÃ³n de la copia de desarrollo necesitan adaptaciÃ³n a Steam antes de cambiar ese lÃ­mite.
 
-## 0.1.0-alpha.3 · laboratorio
+## 0.1.0-alpha.3 Â· laboratorio
 
-- El RAR incorpora el preparador x86 de Delirium y su licencia. La ventana del primer arranque permite reintentar después de colocar la ISO.
-- El ajuste de iluminación usa `data/timecycp.dat` de la instalación local mediante una superposición en memoria. Un filtro propio aplica la modulación de color PS2 sin desenfoque. Ambos pueden desactivarse independientemente de la suspensión.
-- Sigue pendiente conectar Delirium a los peatones de Steam. Esta previa no se considera una versión jugable del port completo.
+- El RAR incorpora el preparador x86 de Delirium y su licencia. La ventana del primer arranque permite reintentar despuÃ©s de colocar la ISO.
+- El ajuste de iluminaciÃ³n usa `data/timecycp.dat` de la instalaciÃ³n local mediante una superposiciÃ³n en memoria. Un filtro propio aplica la modulaciÃ³n de color PS2 sin desenfoque. Ambos pueden desactivarse independientemente de la suspensiÃ³n.
+- Sigue pendiente conectar Delirium a los peatones de Steam. Esta previa no se considera una versiÃ³n jugable del port completo.
 
-## Desarrollo · importación de la ISO
+## Desarrollo Â· importaciÃ³n de la ISO
 
 - Preparador del SDK Delirium 0.6.0 desde una imagen de GTA IV de Xbox 360 aportada por el usuario.
-- Caché local por instalación. El segundo arranque puede inicializar el SDK sin la ISO ni los archivos de la instalación de GTA IV.
-- Validación de la edición mediante la huella comprobada por el propio SDK.
-- Mapa de lecturas para la edición comercial Europa/Asia y prueba de primer arranque con esa ISO. La sonda de Steam ya lee las jerarquías animadas de un civil y de CJ.
+- CachÃ© local por instalaciÃ³n. El segundo arranque puede inicializar el SDK sin la ISO ni los archivos de la instalaciÃ³n de GTA IV.
+- ValidaciÃ³n de la ediciÃ³n mediante la huella comprobada por el propio SDK.
+- Mapa de lecturas para la ediciÃ³n comercial Europa/Asia y prueba de primer arranque con esa ISO. La sonda de Steam ya lee las jerarquÃ­as animadas de un civil y de CJ.
 
-## 0.1.0-alpha.2 · laboratorio
+## 0.1.0-alpha.2 Â· laboratorio
 
-- Identificada la actualización nativa de coches en Steam build 459558.
-- Implementado un prototipo propio de cabeceo aéreo con el acelerador y el freno. Se mantiene desactivado por defecto.
-- Añadidas pruebas de ejes de rotación, contacto de las ruedas y paso temporal.
+- Identificada la actualizaciÃ³n nativa de coches en Steam build 459558.
+- Implementado un prototipo propio de cabeceo aÃ©reo con el acelerador y el freno. Se mantiene desactivado por defecto.
+- AÃ±adidas pruebas de ejes de rotaciÃ³n, contacto de las ruedas y paso temporal.
 
 ## 0.1.0-alpha.1
 
-- Primera previa técnica para el binario original de Steam clásico.
-- Adaptación propia de amortiguación de coches mediante datos nativos cargados en memoria.
-- Construcción x86 y creación del RAR con lista cerrada de archivos.
+- Primera previa tÃ©cnica para el binario original de Steam clÃ¡sico.
+- AdaptaciÃ³n propia de amortiguaciÃ³n de coches mediante datos nativos cargados en memoria.
+- ConstrucciÃ³n x86 y creaciÃ³n del RAR con lista cerrada de archivos.

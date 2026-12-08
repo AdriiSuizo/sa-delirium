@@ -6,7 +6,9 @@
 
 Físicas, combate y conducción inspirados en GTA IV para **GTA San Andreas clásico de PC**. La 0.6.8 trae deformación localizada de la carrocería, rotura de cristales y un sistema en el que la policía puede intentar detener a los peatones.
 
-**[Descargar DeliriumPlus SA 0.6.8 para PC](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.6.8)**
+**[Descargar DeliriumPlus SA 0.6.9 para PC](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.6.9)**
+
+La 0.6.9 retira FxsFuncs y Urbanize del instalador por estabilidad; las físicas y el RAR recomendado no cambian. [Notas del hotfix y ajuste para mods de primera persona](docs/RELEASE-0.6.9.md).
 
 ## Instalación recomendada: arrastrar y soltar
 
