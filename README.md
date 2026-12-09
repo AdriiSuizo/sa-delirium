@@ -1,5 +1,7 @@
 # DeliriumPlus SA by AdriiSuizo
 
+**0.6.9.1:** [notas de estabilidad / stability notes / notas de estabilidade](docs/RELEASE-0.6.9.1.md). The attached release Source.zip is the exact shipping source; GitHub’s automatic source archive is not the runtime build input.
+
 <p align="center">
   <img src="docs/media/deliriumplus-highlights.gif" alt="DeliriumPlus SA en acción" width="640">
 </p>

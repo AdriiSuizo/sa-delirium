@@ -16,6 +16,9 @@ for source,original in receipt['original_source_sha256'].items():
     assert target.is_file(),f'Missing source: {source}'
     assert sha(target)==changes.get(source,original),f'Undocumented source change: {source}'
     count+=1
+for source,expected in receipt.get('additional_source_sha256',{}).items():
+    assert sha(vendor/source)==expected,f'Undocumented source change: {source}'
+    count+=1
 denied={'.iso','.exe','.dll','.asi','.xrt','.xad','.ifp','.img','.scm','.b','.env'}
 for file in vendor.rglob('*'):
     if not file.is_file()or'target'in file.relative_to(vendor).parts:continue

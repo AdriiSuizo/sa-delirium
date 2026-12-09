@@ -1,5 +1,9 @@
 # DeliriumPlus SA by AdriiSuizo Â· Historial
 
+## 0.6.9.1 - Compatibilidad PC
+
+- Proteccion focalizada para versiones afectadas de los cinco complementos del caso #9. No cambia el contenido publico de 0.6.9 ni Android.
+
 ## 0.6.9 — Estabilidad PC
 
 - Setup deja de incluir FxsFuncs y Urbanize. El informe #9 sitúa el cierre en FxsFuncs durante la partida.

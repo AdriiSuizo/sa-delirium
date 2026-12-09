@@ -875,6 +875,7 @@ static bool player_pose_draw::lowCover(void* p){
 #include "ProcessExitGuard.hpp"
 #include "FileManagerGuard.hpp"
 #include "CrashGuard.hpp"
+#include "InjectorStubGuard.hpp"
 #include "StartupVideoMode.hpp"
 static const char* audioStreamDirectoryStatus="not_installed";static const char* audioStreamLengthGuardStatus="not_installed";
 static bool startupVideoFallbackInstalled=false;
@@ -1690,6 +1691,20 @@ static void faceCameraOnAim(){
 }
 static void __cdecl process(){
     crash_guard::tick(int(agents.size()),int(pending.size()));
+    {
+        static bool firstProcessStubGuard=false;
+        if(!firstProcessStubGuard){
+            firstProcessStubGuard=true;
+            if(const auto patched=injector_stub_guard::maintain("first_process");!patched.empty())
+                event("injector_stub_guard",-1,-1,patched);
+        }
+        static bool firstPlayingStubGuard=false;
+        if(ready&&playing()&&!firstPlayingStubGuard){
+            firstPlayingStubGuard=true;
+            if(const auto patched=injector_stub_guard::maintain("first_playing");!patched.empty())
+                event("injector_stub_guard",-1,-1,patched);
+        }
+    }
     if(ready)faceCameraOnAim();
     {static int chord=0;const int now=trainer_chord_guard::maintain();
      if(now!=chord){chord=now;event("trainer_chord_guard",-1,-1,"xinput_hooks="+std::to_string(now)+" chord=cross_square_circle");}}
@@ -2090,6 +2105,8 @@ static DWORD WINAPI setup(void*){
     event("file_manager_guard",-1,-1,"hooks="+std::to_string(file_manager_guard::install())+"/7");
     event(process_exit_guard::install()?"process_exit_guard_installed":"process_exit_guard_failed");
     event("crash_guard",-1,-1,crash_guard::install());
+    if(const auto patched=injector_stub_guard::maintain("setup");!patched.empty())
+        event("injector_stub_guard",-1,-1,patched);
     event(firearm::install()?"native_firearm_hooks_installed":"native_firearm_hooks_unavailable");
     event(dropped_weapons::install()?"native_dropped_weapon_effect_installed":"native_dropped_weapon_effect_unavailable");
     event(blood_decals::install()?"blood_decals_installed":"blood_decals_unavailable");
