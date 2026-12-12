@@ -16,6 +16,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -136,6 +137,35 @@ class GitHub:
         self.token = token.strip()
         self.opener = urllib.request.build_opener(SafeRedirects())
 
+    def error_detail(self, error: urllib.error.HTTPError) -> str:
+        """Return only bounded, sanitized public JSON diagnostics, never headers."""
+        try:
+            payload = json.loads(error.read(65536).decode("utf-8"))
+        except (OSError, ValueError, UnicodeError):
+            return ""
+        if not isinstance(payload, dict):
+            return ""
+        fields = []
+        message = payload.get("message")
+        if isinstance(message, str):
+            fields.append("message=" + message)
+        documentation = payload.get("documentation_url")
+        if isinstance(documentation, str):
+            try:
+                url = urllib.parse.urlsplit(documentation)
+                if url.scheme == "https" and url.hostname == "docs.github.com" and not url.username and not url.password:
+                    # Queries/fragments are unnecessary for the diagnostic and
+                    # might contain request data. Keep only the official path.
+                    fields.append("documentation_url=" + urllib.parse.urlunsplit(
+                        (url.scheme, url.netloc, url.path, "", "")))
+            except ValueError:
+                pass
+        detail = " | ".join(fields).replace(self.token, "[REDACTED]")
+        detail = re.sub(r"(?i)Bearer\s+[^\s\"'<>]+", "Bearer [REDACTED]", detail)
+        detail = re.sub(r"\b(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)", "[REDACTED]", detail)
+        detail = " ".join("".join(char if char.isprintable() else " " for char in detail).split())
+        return detail[:400]
+
     def request(self, method: str, url: str, data: bytes | None = None,
                 content_type: str | None = None, accept: str = "application/vnd.github+json",
                 extra_headers: dict[str, str] | None = None):
@@ -158,9 +188,11 @@ class GitHub:
         try:
             return self.opener.open(request, timeout=180)
         except urllib.error.HTTPError as error:
-            # Avoid dumping server responses or request headers, which can carry
-            # credentials. A rerun safely verifies any completed partial upload.
-            raise PublishError(f"GitHub {method} {parsed.path} failed: HTTP {error.code}; "
+            detail = self.error_detail(error)
+            diagnostic = f"; {detail}" if detail else ""
+            # A rerun safely verifies any completed partial upload. Only the
+            # sanitized message/docs fields are reported, never raw responses.
+            raise PublishError(f"GitHub {method} {parsed.path} failed: HTTP {error.code}{diagnostic}; "
                                "no asset will be deleted or replaced") from None
         except urllib.error.URLError as error:
             raise PublishError(f"GitHub {method} {parsed.path} could not complete: "
@@ -191,15 +223,16 @@ class GitHub:
         with self.request("POST", url, data, content_type) as response:
             return json.load(response)
 
-    def patch_body(self, body: str, etag: str | None) -> dict:
+    def patch_body(self, body: str, _etag: str | None) -> dict:
         require(sha256(body.encode("utf-8")) == PREPARED_BODY_SHA256,
                 "Only the reviewed release body may be published")
-        require(bool(etag), "A fresh release ETag is required before updating its body")
         data = json.dumps({"body": body}, ensure_ascii=False).encode("utf-8")
-        # This is the sole release metadata mutation. Rechecking immediately
-        # before it and passing the fresh ETag guards against concurrent edits.
-        with self.request("PATCH", API_ROOT + RELEASE_PATH, data, "application/json",
-                          extra_headers={"If-Match": etag}) as response:
+        # GitHub does not support conditional PATCH for this endpoint, so no
+        # If-Match header is sent. The immediately preceding preflight and the
+        # workflow's serialization reduce conflicts; they are not an atomic
+        # compare-and-swap against edits made outside this workflow.
+        # https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api
+        with self.request("PATCH", API_ROOT + RELEASE_PATH, data, "application/json") as response:
             return json.load(response)
 
 
