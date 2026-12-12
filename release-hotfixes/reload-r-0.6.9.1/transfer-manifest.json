@@ -1,0 +1,42 @@
+{
+  "setup": {
+    "name": "DeliriumPlus-SA-by-AdriiSuizo-0.6.9.1-Setup.exe",
+    "sha256": "52096d8ce64f944364a02c78579a26bcc8e1f5cf965c6abe0a8d667092490025",
+    "size": 61606400
+  },
+  "source": {
+    "name": "DeliriumPlus-SA-by-AdriiSuizo-0.6.9.1-Source.zip",
+    "sha256": "b32ae085b6ef5fe51ea2a176bc9d3c6b1321401a3257ae29de13112106ccbfe4",
+    "size": 22339591
+  },
+  "embedded_zip_offset": 708828,
+  "embedded_zip_size": 60793251,
+  "embedded_member": "payload/modloader/SA Delirium/SA-Delirium.asi",
+  "compressed_original_sha256": "7620d1499b6f2727a796f84d4d1bb8b4b258fa6442ac73bb4488cbba15a3deb8",
+  "compressed_patched_sha256": "e10c93fa3000aee31ec9a2527e20360ed8bc0be79a039afb22f2072b5c289853",
+  "outputs": {
+    "DeliriumPlus-SA-0.6.9.1-Reload-R-Hotfix1.zip": {
+      "sha256": "7d49bdeda48a89bb379cf3568f15daa22d97c490ad4a469a6926a46d041d861d",
+      "size": 10310235
+    },
+    "DeliriumPlus-SA-0.6.9.1-Reload-R-Hotfix1-Source.zip": {
+      "sha256": "fa5de1c383b73a008ac3e481935315d0a0c42c345a1c1d31a632158edf51feff",
+      "size": 22373834
+    }
+  },
+  "pieces": {
+    "hotfix-prefix.bin": {
+      "sha256": "1a5719e54edb34a1c77a23c314e0436b9f8cb982cb4599fbbb2c9bf522775a36",
+      "size": 792378
+    },
+    "hotfix-suffix.bin": {
+      "sha256": "b0f7ff251d4ba551ad8e50c691875fd3be5576f21b7bc2ad3fc41d3904beab6a",
+      "size": 29504
+    },
+    "source-zip.bsdiff": {
+      "sha256": "3e43a049ae0c73ebbd11ce6cb3c902365f28c1687e51cbdcbfdd36f96b58b598",
+      "size": 58457
+    }
+  },
+  "transfer_sha256": "2cd87cc048a312dc5e20fe95f7d9eb926794b3855215e39d1a0a0481aa9eb273"
+}

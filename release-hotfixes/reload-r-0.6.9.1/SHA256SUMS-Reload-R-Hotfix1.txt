@@ -1,0 +1,2 @@
+7d49bdeda48a89bb379cf3568f15daa22d97c490ad4a469a6926a46d041d861d  DeliriumPlus-SA-0.6.9.1-Reload-R-Hotfix1.zip
+fa5de1c383b73a008ac3e481935315d0a0c42c345a1c1d31a632158edf51feff  DeliriumPlus-SA-0.6.9.1-Reload-R-Hotfix1-Source.zip

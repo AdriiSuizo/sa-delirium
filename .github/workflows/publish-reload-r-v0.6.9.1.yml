@@ -1,0 +1,41 @@
+name: Publish approved 0.6.9.1 R-reload hotfix
+
+on:
+  push:
+    branches:
+      - hotfix/reload-r-v0.6.9.1-20261212
+    paths:
+      - release-hotfixes/reload-r-0.6.9.1/**
+      - .github/workflows/publish-reload-r-v0.6.9.1.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sa-delirium-v0.6.9.1-reload-r-hotfix1-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'AdriiSuizo/sa-delirium' && github.ref == 'refs/heads/hotfix/reload-r-v0.6.9.1-20261212'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the isolated publication branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Reconstruct and verify the approved assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 release-hotfixes/reload-r-0.6.9.1/reconstruct-assets.py --dist release-hotfixes/reload-r-0.6.9.1/dist
+
+      - name: Add the hotfix to the existing release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 release-hotfixes/reload-r-0.6.9.1/publish-release.py --dist release-hotfixes/reload-r-0.6.9.1/dist
