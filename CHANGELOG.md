@@ -1,4 +1,56 @@
-# DeliriumPlus SA by AdriiSuizo Â· Historial
+# DeliriumPlus SA 0.7.3 para PC
+
+## Cambios respecto a 0.7.2
+
+- **Retroceso de las armas.** Al disparar, los brazos de CJ y el arma hacen el retroceso completo de GTA IV con todas las armas de fuego, también con el AK y el M4, de pie, agachado, caminando, desde la cadera y en cobertura. Si prefieres el gesto anterior, añade `IVFireRecoilPose=0` en la sección `[Combat]` de `DeliriumSA.ini`.
+- **Retroceso en Tiempo Bala.** Los saltos y las acrobacias de Tiempo Bala también muestran el retroceso en cada disparo.
+- **Cadencia en Tiempo Bala.** En la 0.7.2 disparaban a la cadencia del suelo mientras todo lo demás iba a cámara lenta. Ahora las armas de CJ disparan a cerca de un tercio de esa cadencia, acorde con el resto de la escena. Se ajusta con `WeaponSpeedPercent` en `[BulletJump]`, de 0 a 100. El valor inicial es 25 y con 100 vuelve la cadencia anterior.
+- **Peatones heridos en Tiempo Bala.** Un peatón alcanzado por un disparo se aceleraba un 76 % respecto al resto. Ahora solo un 10 %. Se ajusta con `ShotNpcSpeedUpPercent` en `[BulletJump]`.
+- **Choques con mucha gente.** Cuando muchos peatones y coches chocan a la vez, un fotograma lento ya no arrastra a los siguientes, y la física de los cuerpos se calcula en otro núcleo del procesador mientras el juego dibuja. En nuestras pruebas con 16 peatones y 8 coches, los tirones de más de 30 ms casi desaparecen y la media de fotogramas sube cerca de un 30 %. En choques todavía mayores el juego reduce un poco su velocidad durante unos segundos para mantener la fluidez. La mejora depende del equipo. Si notas algo raro en esos choques, añade `DeferredBodyStep=0` en una sección `[Performance]` de `DeliriumSA.ini`.
+- **Cierre tras un atropello.** Se ha completado la corrección del cierre que podía aparecer después de que un coche atropellara a un peatón.
+
+## 0.7.2 · Cambios respecto a 0.7.1
+
+- **Choques con mucha gente.** En los choques con muchos coches y peatones, la física necesita cerca de la mitad de tiempo de cálculo. Se mantienen los efectos del perfil completo y la distancia de dibujo. La mejora depende del equipo.
+- **Asomarse y saltar con mando.** Con GInput y un mando de Xbox, CJ vuelve a asomarse del coche y la pulsación de salto en Tiempo Bala no se pierde.
+- **Saltar de un coche en marcha.** Vale con llevar un arma de fuego dentro del coche. Al salir, la cámara responde antes al joystick derecho y el izquierdo ya no la gira.
+- **Rebote en coches.** CJ puede apoyar el pie en un coche parado y salir rebotado. Contra un coche en marcha sigue habiendo atropello.
+- **Choque en el aire.** CJ cae desde el punto del golpe, sin saltos de imagen, y el tiempo recupera su ritmo de forma gradual.
+- **Armas en Tiempo Bala.** El fogonazo, el humo y el sonido siguen al arma en el aire.
+- **AK y M4.** En el suelo disparaban a la mitad de su cadencia. Se ha corregido.
+- **Lanzallamas.** Vuelve a verse el chorro de fuego al salir del arma.
+- **Cámara al apuntar.** Usa las tres distancias de GTA IV y empieza en la más cercana, sobre el hombro. Pulsa el botón de cámara mientras apuntas para cambiarla. El juego recuerda la que elijas.
+- **Pulso al apuntar.** Los brazos y la cabeza de CJ ya no tiemblan al apuntar lejos del centro del mapa, y el arma no da tirones junto a la cara. Al vaciar el cargador, CJ pasa a recargar con un movimiento continuo.
+- **Cierre al reaparecer.** Se ha corregido un cierre posible cuando CJ moría justo después de que un coche atropellara a alguien.
+- **Arranque.** Se ha corregido un fallo poco frecuente por el que el juego abría sin activar el mod.
+- **Luz en los personajes.** Con sol, los brazos y el torso de CJ ya no muestran los triángulos del modelo. Los peatones también reciben una luz más suave.
+- **Recarga.** Se ha reducido el tirón de las piernas de CJ al terminar, sobre todo con mucha musculatura. La escopeta ya no cierra el juego al recargar mientras se apunta.
+
+- **Rendimiento gráfico.** Se ha optimizado el renderizado de la carretera, las nubes y el suavizado de bordes. Se mantienen los efectos del perfil completo y la distancia de dibujo. La mejora de rendimiento depende del equipo.
+
+- **Cierre al entrar en partida.** Se añade `Comprobar audio.cmd` para detectar y reparar un cargador Vorbis incompleto con la biblioteca original del usuario. Es una herramienta manual y funciona sin conexión.
+
+- **Apuntado cerca de paredes.** Al retroceder con el AK o el M4, CJ vuelve a apuntar sin levantar los brazos por encima de la cabeza. Se conserva el bloqueo al acercarse.
+- **Animaciones.** Se ha ajustado el gesto de la corredera, el apoyo de los pies en los pasos laterales y el aterrizaje del salto normal. El RPG utiliza los movimientos de GTA IV adaptados al hombro de CJ.
+- **Puertas abiertas.** Los peatones que caminan junto a un coche aparcado y vacío pueden empujar una puerta libre para seguir su camino.
+- **Marcas de impacto.** Las marcas se dibujan en coordenadas locales para evitar el parpadeo al mover la cámara.
+- **Recuperación de CJ.** La caída por fuego se limita a tres segundos antes de iniciar la recuperación. Durante los seis siguientes, las llamas pueden seguir haciendo daño sin repetir esa caída. También se ajustó la recuperación tras una explosión sin fuego.
+- **Rendimiento gráfico.** Las sombras móviles solo se filtran donde pueden proyectarse. El asfalto seco conserva el relieve sin calcular la película de agua. La niebla necesita menos lecturas de textura y las nubes usan menos memoria en tarjetas compatibles. Se mantienen la distancia de dibujo y los ajustes de calidad. Se han corregido las estrías diagonales de sombra sobre la carrocería.
+- **Carrera por la pared.** Se ha reducido la extensión del brazo de apoyo con el AK y el M4 en la voltereta lateral. Se conservan la cámara, los tiempos y la trayectoria.
+- **Tiempo Bala** incorpora salto libre, rebote frontal, carrera lateral y salida acrobática de un vehículo en marcha. El rebote frontal conserva el impulso al aproximarte andando. La salida normal del coche conserva su tecla.
+- **Hora del trainer** permite avanzar o retroceder un minuto por toque y mantener la tecla para repetir. Enter o A alterna el timelapse automático. El reloj sigue avanzando al cerrar el trainer y recupera el ritmo normal al desactivarlo.
+- **Ambiente** incorpora nubes volumétricas en movimiento que siguen el cambio de hora, luz solar, sombras móviles y niebla con transición suave al tocar superficies.
+- **Carreteras y vehículos** incorporan relieve, reflejos y charcos, gotas sobre los vehículos y salpicaduras en función del contacto y del agua disponible.
+- **Controles y cámara** incluyen cambios de hombro, zoom en dos posiciones y ajustes de postura. Prueba las acrobacias en tercera persona. UltimateFP se instala aparte.
+- **Instalación** mediante Mod Loader. Se retira el instalador independiente. El RAR incluye los complementos para un juego limpio y el ZIP conserva los cargadores del usuario. Ambos comprueban los datos locales antes de activar el mod.
+- **Ajustes iniciales** con protección de misiones y sin registro de diagnóstico continuo. Una instalación anterior conserva el INI si se deja en la carpeta.
+
+Consulta [la guía](README.md) para elegir una descarga, preparar las opciones y resolver problemas de carga.
+
+---
+
+# Historial anterior
+
 
 ## 0.6.9 — Estabilidad PC
 
