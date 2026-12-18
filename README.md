@@ -1,125 +1,104 @@
 # DeliriumPlus SA 0.7.3 · PC
 
 <p align="center">
-  <img src="docs/media/deliriumplus-readme.gif" alt="DeliriumPlus SA en acción" width="816">
+  <img src="docs/media/deliriumplus-readme.gif" alt="DeliriumPlus SA" width="816">
 </p>
 
-**[Descargar DeliriumPlus SA 0.7.3 para PC](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)**
+<p align="center">
+  <a href="#español"><b>Español</b></a> · <a href="#english"><b>English</b></a> · <a href="#português"><b>Português</b></a>
+</p>
 
-**GTA San Andreas clásico 1.0 US en Windows.** Si partes del juego limpio, elige el **RAR con extras**. Necesitas una copia compatible de GTA IV para la primera importación. Los gráficos avanzados y las acrobacias se preparan aparte.
+**ES** · Físicas, combate y animaciones inspirados en GTA IV para **GTA San Andreas clásico de PC**. Los cuerpos reaccionan a golpes, disparos y atropellos, CJ apunta, se cubre y siente el retroceso de cada arma, y el Tiempo Bala añade saltos y acrobacias a cámara lenta.
 
-| Lo que ya tienes | Descarga una sola opción |
+**EN** · GTA IV-inspired physics, combat and animations for **classic GTA San Andreas on PC**. Bodies react to punches, gunshots and car hits, CJ aims, takes cover and feels the recoil of every weapon, and Bullet Time adds slow-motion dives and stunts.
+
+**PT** · Físicas, combate e animações inspirados em GTA IV para o **GTA San Andreas clássico de PC**. Os corpos reagem a socos, tiros e atropelamentos, CJ mira, usa cobertura e sente o recuo de cada arma, e o Bullet Time adiciona saltos e acrobacias em câmera lenta.
+
+<p align="center">
+  <img src="docs/media/deliriumplus-highlights.gif" alt="DeliriumPlus SA en acción / in action / em ação" width="640">
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3">Descargar · Download · Baixar — DeliriumPlus SA 0.7.3</a></b>
+</p>
+
+---
+
+## Español
+
+**Qué necesitas:** GTA San Andreas clásico **1.0 US** para Windows y una copia de **GTA IV para PC** (o una ISO compatible de Xbox 360) para la primera importación. Es para un jugador. Definitive Edition y multijugador quedan fuera.
+
+**Qué descargar.** Elige una sola opción en la [página de la versión](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3):
+
+| Lo que ya tienes | Descarga |
 |---|---|
 | El juego limpio | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
-| ASI Loader y Mod Loader instalados y funcionando | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
+| ASI Loader y Mod Loader funcionando | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
 
-La 0.7.3 se instala por extracción. Abre siempre el `gta_sa.exe` de tu juego. Esta edición está pensada para un jugador. Definitive Edition y los clientes multijugador quedan fuera del soporte.
+**Instalación en 5 pasos**
 
-## Primera instalación
+1. Cierra GTA y haz una copia de tus partidas y de la carpeta del juego.
+2. Extrae **todo el contenido** de la descarga junto a `gta_sa.exe`. Debe quedar `modloader\SA Delirium\SA-Delirium.asi`.
+3. Ejecuta **Comprobar audio.cmd** una vez. Si dice **OK**, sigue.
+4. Abre `gta_sa.exe`. Cuando pida la fuente, selecciona tu **GTAIV.exe**. Espera al aviso de importación y cierra el juego.
+5. Vuelve a abrir `gta_sa.exe` y juega. El menú está en **Opciones → Delirium + Plus by AdriiSuizo**.
 
-1. Cierra GTA. Haz una copia de tus partidas y de la carpeta del juego. Comprueba que puedes escribir en ella.
-2. Extrae **todo el contenido** de la descarga junto a `gta_sa.exe`. Debe quedar `modloader\SA Delirium\SA-Delirium.asi` a partir de esa carpeta. Evita `modloader\modloader` y la subcarpeta con el nombre del RAR.
-3. Con GTA cerrado, ejecuta **Comprobar audio.cmd** una vez. Si detecta un problema, sigue las instrucciones de Dudas frecuentes antes de jugar.
-4. Abre `gta_sa.exe`. Cuando se pida la fuente, selecciona **GTAIV.exe** de tu instalación completa de GTA IV para PC o una **ISO compatible de GTA IV para Xbox 360**. Espera al aviso de importación y cierra el juego.
-5. Para jugar con la base, vuelve a abrir `gta_sa.exe`. Para añadir gráficos avanzados o Tiempo Bala, sigue el apartado siguiente antes de volver a abrirlo. Busca **Opciones → Delirium + Plus by AdriiSuizo**.
+**Extras opcionales.** Los gráficos avanzados y las acrobacias de Tiempo Bala se preparan con **Preparar extras.cmd**, con el juego cerrado. Hace falta Python 3.12 de 64 bits. Tiempo Bala usa tu ISO de Total Overdose PAL para PS2 (`SLES_534.92`).
 
-El RAR incluye Ultimate ASI Loader, Mod Loader, GInput, CLEO y CLEO+, SilentPatch, Framerate Vigilante, Widescreen Fix y modo ventana. El ZIP usa los cargadores que ya tengas. Ambos incluyen el trainer de Delirium y respetan un GInput externo. Evita duplicar estos componentes. Proper Fixes y UltimateFP son externos.
+**Más información:** [guía completa](docs/GUIA.es.md) con actualización, controles y dudas frecuentes · [cambios](CHANGELOG.md) · [notas de la 0.7.3](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)
 
-## Gráficos avanzados y Tiempo Bala
+---
 
-Este paso es opcional. Se hace una vez, con San Andreas cerrado. Los datos se generan en tu PC a partir de tus juegos.
+## English
 
-| Opción del asistente | Qué tienes que seleccionar |
+**What you need:** classic GTA San Andreas **1.0 US** for Windows and a copy of **GTA IV for PC** (or a compatible Xbox 360 ISO) for the first import. Single player only. Definitive Edition and multiplayer are not supported.
+
+**What to download.** Pick one option on the [release page](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3):
+
+| What you already have | Download |
 |---|---|
-| 1 · Gráficos avanzados | El `GTAIV.exe` compatible de PC. Se preparan las 18 tablas para iluminación, nubes, agua y materiales. Esta opción requiere la edición de PC aunque hayas usado una ISO para la base. |
-| 2 · Tiempo Bala | Tu ISO europea de **Total Overdose para PS2**, edición `SLES_534.92`. Se preparan 172 clips y se activa el modo completo. |
-| 3 · Ambos | Los dos archivos anteriores, en ese orden. |
+| The clean game | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
+| ASI Loader and Mod Loader working | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
 
-1. Para estos extras usa **Python 3.12 de 64 bits** con el lanzador `py`. Abre una terminal en la carpeta que contiene `gta_sa.exe` e instala los componentes del asistente con este comando.
+**Install in 5 steps**
 
-   ```powershell
-   py -3.12 -m pip install -r "DeliriumPlus\requirements.txt"
-   ```
+1. Close GTA and back up your saves and your game folder.
+2. Extract **everything** in the download next to `gta_sa.exe`. You should end up with `modloader\SA Delirium\SA-Delirium.asi`.
+3. Run **Comprobar audio.cmd** (the audio check) once. If it says **OK**, carry on.
+4. Start `gta_sa.exe`. When it asks for the source, select your **GTAIV.exe**. Wait for the import notice and close the game.
+5. Start `gta_sa.exe` again and play. The menu is in **Options → Delirium + Plus by AdriiSuizo**.
 
-2. Haz doble clic en **Preparar extras.cmd**, elige 1, 2 o 3 y selecciona tus archivos. Espera a que termine. Solo el asistente necesita Python.
-3. Abre el juego. En **Ajustes gráficos** puedes elegir el perfil Ligero. Para las acrobacias usa **Ajustes Delirium → Tiempo bala → completo** en tercera persona.
+**Optional extras.** Advanced graphics and the Bullet Time stunts are prepared with **Preparar extras.cmd** (the extras wizard), with the game closed. It needs 64-bit Python 3.12. Bullet Time uses your Total Overdose PAL ISO for PS2 (`SLES_534.92`).
 
-## Actualizar desde otra versión
+**More:** [full guide](docs/GUIDE.en.md) with updating, controls and FAQ · [changes, in Spanish](CHANGELOG.md) · [0.7.3 notes](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)
 
-1. Cierra el juego. Guarda fuera de la carpeta de GTA el mod antiguo, `DeliriumSA.ini` y `DeliriumSA-local-v3`. Así podrás volver atrás y la 0.7.3 generará sus ajustes y datos nuevos. Conserva las partidas.
-2. Si tenías la edición directa, aparta también su `DeliriumSA.asi`, `sa_delirium_bootstrap.dll`, su variante `_avx2` e `IVDriverPose.asi` si existen. Comprueba la raíz, `scripts` y `plugins`. Respeta los archivos de otros mods.
-3. Si ambos cargadores funcionan, usa el ZIP. Extrae todo, incluidos `DeliriumPlus` y `Preparar extras.cmd`. Ejecuta `Comprobar audio.cmd` y repite la importación y los extras que quieras. Reaplica tus preferencias desde el menú. Copiar un INI antiguo completo puede desactivar opciones nuevas.
-4. Para volver atrás, restaura juntos el mod, sus ajustes y su caché de la copia anterior.
+---
 
-## Dudas frecuentes
+## Português
 
-**¿Tengo que cambiar el perfil para usar la optimización?** Se aplica automáticamente al usar los efectos correspondientes. Puedes conservar tus ajustes actuales.
+**O que você precisa:** GTA San Andreas clássico **1.0 US** para Windows e uma cópia de **GTA IV para PC** (ou uma ISO compatível de Xbox 360) para a primeira importação. É para um jogador. A Definitive Edition e o multijogador não têm suporte.
 
-**¿Se cierra al iniciar o cargar partida?** Con GTA cerrado, abre `Comprobar audio.cmd` junto a `gta_sa.exe`. Si indica **OK**, deja el audio como está. Este control detecta un fallo concreto del antiguo cargador `vorbisFile.dll` cuando le falta `vorbisHooked.dll`.
+**O que baixar.** Escolha apenas uma opção na [página da versão](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3):
 
-Si detecta ese fallo, selecciona el `vorbisFile.dll` original de tu propia copia limpia de **San Andreas** o el `vorbisHooked.dll` original de tu respaldo. Comprueba la ruta y escribe **SI** para confirmar. El comprobador compara la huella SHA-256 antes de copiar. Si no tienes el archivo, cancela y recupera los originales desde tu medio de instalación. Evita descargar DLL sueltas.
-
-- Con el `winmm.dll` del RAR, la herramienta restaura `vorbisFile.dll` y guarda el cargador anterior como `vorbisFile.dll.antes-Delirium072.bak`.
-- Si usas el cargador antiguo sin ese `winmm.dll`, conserva el cargador y repone únicamente el archivo que le falta.
-- Ante una versión desconocida, la herramienta se detiene sin cambiarla. Para deshacer una reparación, cierra el juego y restaura tu copia de seguridad. Extraer los archivos por sí solo no repara una instalación dañada.
-
-**¿Dónde está el instalador EXE?** Solo hay RAR y ZIP. El ASI lleva las utilidades internas que preparan los datos locales la primera vez. Puedes verlas en una carpeta `.Delirium-ModLoader-…`. No tienes que ejecutarlas a mano.
-
-**¿Basta con copiar GTAIV.exe?** Hace falta la instalación de GTA IV con sus archivos. El selector usa el ejecutable para localizarla. La importación de esta versión se ha comprobado con GTA IV de Steam. La opción de Xbox 360 se conserva sin una nueva prueba de esa edición.
-
-**¿Necesito Total Overdose para jugar?** Solo si quieres sus acrobacias. Puedes preparar gráficos sin instalar Tiempo Bala. Para añadirlo después, cierra GTA y usa la opción 2.
-
-**¿Qué hago si falta una tabla o un banco?** Con GTA cerrado, repite el asistente. Si indica que hay archivos distintos o una caché dañada, guarda aparte `DeliriumSA-local-v3` y `DeliriumSA.ini` y repite la instalación desde el paso 3. No combines datos de dos versiones.
-
-**¿Por qué no aparece el menú o se bloquea al cargar?** Comprueba primero que el juego limpio arranca, que usas la edición clásica 1.0 US compatible y que la ruta del paso 2 es correcta. Cierra otras instancias. Prueba sin otros mods y comprueba que solo hay una copia de cada cargador. Si sigue fallando, indica si ocurre al abrir, al iniciar partida o al cargar. Adjunta `SA-Delirium-ModLoader.log` y `modloader\modloader.log` si existen, ocultando tus rutas personales.
-
-**¿El mando no responde?** GInput necesita XInput 1.3 de DirectX de 32 bits. Revisa que haya un solo gestor de mando. Si ya tenías GInput, tu configuración puede diferir de los controles predeterminados.
-
-**¿Cómo lo quito?** Restaura tu copia limpia. Las carpetas compartidas pueden contener archivos de otros mods o del juego. Guarda tus partidas aparte.
-
-Consulta `Documentacion` en la descarga para los créditos y licencias. El historial de créditos también recoge colaboraciones de ediciones anteriores.
-
-## Qué cambia
-
-- **Tiempo Bala** añade saltos en varias direcciones, rebote frontal, carrera lateral por la pared y salida acrobática del coche. También puedes rebotar en un coche parado. En el rebote frontal puedes impulsarte andando y mantener la cámara lenta hasta aterrizar.
-- **Los gráficos** incorporan sombras en movimiento, luz solar, niebla suave y nubes volumétricas. El asfalto, el agua y la carrocería cambian con el clima.
-- **El trainer** permite ajustar la hora minuto a minuto o acelerar el ciclo del día con el menú cerrado.
-
-## Tiempo Bala
-
-Entra en **Opciones → Delirium + Plus by AdriiSuizo → Ajustes Delirium**. Elige **Tiempo bala → completo** para las acrobacias, **solo salto** para el salto libre o **no** para desactivarlo. Puedes desactivar el efecto visual por separado. En **Ajustes gráficos** puedes elegir el perfil **Ligero** si necesitas más fluidez.
-
-Prueba en modo libre y en tercera persona, con espacio para aterrizar. Las acrobacias completas requieren el banco de animaciones de Total Overdose PAL (PS2, SLES_534.92). Si usas UltimateFP, vuelve a tercera persona.
-
-| Maniobra | Cómo hacerla |
+| O que você já tem | Download |
 |---|---|
-| Salto libre | Con una pistola equipada, elige la dirección y pulsa salto. Mantén la mira para prolongar la cámara lenta. |
-| Rebote frontal | Mira de frente a una pared, avanza recto y pulsa salto una vez. Evita la diagonal. |
-| Carrera por la pared | Colócate paralelo al muro. Marca con claridad el lado del muro y pulsa salto una vez. |
-| Salida acrobática | Al volante y en marcha, mantén **X** en teclado o **↑ de la cruceta** en mando. Cuando CJ se asome, sin soltar el botón, pulsa la tecla de salida del vehículo, normalmente **F** o **Y**. |
+| O jogo limpo | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
+| ASI Loader e Mod Loader funcionando | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
 
-Si pulsas solo **F** o **Y**, CJ sale del vehículo de la forma habitual. Si CJ no se asoma, comprueba la velocidad, el espacio junto a la puerta y si otra función usa ese botón. Suelta el botón de preparación antes de confirmar para cancelar.
+**Instalação em 5 passos**
 
-## Controles predeterminados
+1. Feche o GTA e faça uma cópia dos seus saves e da pasta do jogo.
+2. Extraia **todo o conteúdo** do download ao lado de `gta_sa.exe`. Deve ficar `modloader\SA Delirium\SA-Delirium.asi`.
+3. Execute **Comprobar audio.cmd** (a verificação de áudio) uma vez. Se disser **OK**, continue.
+4. Abra `gta_sa.exe`. Quando ele pedir a fonte, selecione o seu **GTAIV.exe**. Espere o aviso de importação e feche o jogo.
+5. Abra `gta_sa.exe` de novo e jogue. O menu fica em **Options → Delirium + Plus by AdriiSuizo**.
 
-| Acción | Teclado y ratón | Mando Xbox |
-|---|---|---|
-| Entrar o salir de cobertura | B | RB |
-| Cambiar de hombro al apuntar | 1 | Cruceta ← o → |
-| Cambiar el zoom al apuntar en tercera persona | Rueda | Pulsar stick derecho |
-| Acercar o alejar la cámara mientras apuntas | V | Select / Back |
-| Abrir el trainer durante la partida | F7 | Cruceta ↓ + X |
-| Elegir fila o cambiar opción | ↑ ↓ o ← → | Cruceta |
-| Aplicar | Enter | A |
-| Cerrar | Retroceso o F7 | B |
+**Extras opcionais.** Os gráficos avançados e as acrobacias do Bullet Time são preparados com **Preparar extras.cmd** (o assistente dos extras), com o jogo fechado. É preciso o Python 3.12 de 64 bits. O Bullet Time usa a sua ISO de Total Overdose PAL para PS2 (`SLES_534.92`).
 
-### Hora y timelapse
+**Mais:** [guia completo](docs/GUIA.pt.md) com atualização, controles e dúvidas frequentes · [mudanças, em espanhol](CHANGELOG.md) · [notas da 0.7.3](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)
 
-1. Abre el trainer y pulsa **↑** una vez para llegar a **Hora**.
-2. Usa **+ / −** o **→ / ←** para ajustar un minuto. Mantén pulsado para repetir.
-3. Pulsa **Enter** o **A** para iniciar el timelapse. Puedes cerrar el menú. Avanzan **20 minutos de juego por segundo** y las nubes acompañan al reloj.
-4. Vuelve a **Hora** y pulsa **Enter** o **A** para recuperar el ritmo normal. Usa el ajuste de hora fuera de misiones.
+---
 
-## Créditos
+## Créditos · Credits
 
-Dirección e integración de **AdriiSuizo**. Pruebas de **Grifinn**. Desarrollo asistido por OpenAI Codex (GPT-6) y Claude. Gracias a PVCPC y colaboradores por Delirium Physics y a SuperSloppers por Large Steal Car 4. Los proyectos y componentes externos conservan sus propios créditos y licencias.
+Dirección e integración de **AdriiSuizo**. Pruebas de **Grifinn**. Desarrollo asistido por OpenAI Codex (GPT-6) y Claude. Gracias a PVCPC y colaboradores por Delirium Physics y a SuperSloppers por Large Steal Car 4. Los proyectos y componentes externos conservan sus propios créditos y licencias. Consulta [CREDITS.md](CREDITS.md) y [LICENSE.md](LICENSE.md).
