@@ -1,5 +1,9 @@
 # DeliriumPlus SA 0.7.3 · PC
 
+<p align="center">
+  <img src="docs/media/deliriumplus-readme.gif" alt="DeliriumPlus SA en acción" width="816">
+</p>
+
 **[Descargar DeliriumPlus SA 0.7.3 para PC](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)**
 
 **GTA San Andreas clásico 1.0 US en Windows.** Si partes del juego limpio, elige el **RAR con extras**. Necesitas una copia compatible de GTA IV para la primera importación. Los gráficos avanzados y las acrobacias se preparan aparte.
