@@ -1,15 +1,19 @@
-# Créditos
+# DeliriumPlus SA by AdriiSuizo · Créditos
 
 - **AdriiSuizo** dirige la integración y el proyecto.
 
-## Mods incluidos en el instalador
+- **The Grifinn** aportó iconos de armas para el HUD y la rueda y participó en las pruebas del mod.
 
-Cada mod va sin cambios, con sus readmes y licencias originales en
-`Documentation/Original` y `Documentation/Licenses`. Sus autores conservan sus
-derechos.
+**Credits** · Project and integration by AdriiSuizo. Weapon art and playtesting by The Grifinn. Thanks to AlexWalker234 for MGRR-rs. Original projects, authors and licences are listed below. Some entries refer to earlier versions. See LEEME.md for the contents of this edition.
+
+**Créditos** · Projeto e integração por AdriiSuizo. Ícones de armas e testes por The Grifinn. Obrigado a AlexWalker234 por MGRR-rs. Seguem-se os projetos originais, autores e licenças, incluindo referências de edições anteriores. Consulta LEEME.md para o conteúdo desta edição.
+
+## Créditos históricos de las distintas ediciones
+
+Consulta LEEME.md para conocer los componentes de esta descarga. Los archivos de atribución se conservan en Documentacion/Original y Documentacion/Licenses. En esta lista se recogen también proyectos que solo se usaron en ediciones anteriores.
 
 - **Lively Vehicle Physics 1.6**, de **Izzy / Izzys Mods**. Incluido con su permiso explícito. [Publicación de la autora](https://libertycity.net/files/gta-san-andreas/246038-izzys-lively-vehicle-physics-1-6.html).
-- **Grinch Trainer 1.0**, de **Grinch_**. Distribución gratuita según el acuerdo de `Documentation/Licenses/GrinchTrainer-License.txt`. [Proyecto](https://github.com/user-grinch/GrinchTrainer-III-VC-SA/tree/1.0).
+- **Grinch Trainer 1.0**, de **Grinch_**. Distribución gratuita según el acuerdo de `Documentacion/Licenses/GrinchTrainer-License.txt`. [Proyecto](https://github.com/user-grinch/GrinchTrainer-III-VC-SA/tree/1.0).
 - **FxsFuncs 1.1 Build 46 (47 fix)**, de **Junior_Djjr**, con soporte de Ezekiel. Incluido según su permiso para compilaciones. [Página original](https://www.mixmods.com.br/2025/06/fxsfuncs/).
 - **SkyGfx Extended 1.7**: SkyGfx de **aap (The Hero)**, versión Extended de **Junior_Djjr**. [SkyGfx](https://github.com/aap/skygfx).
 - **Framerate Vigilante**, de **Junior_Djjr**. Licencia MIT.
@@ -27,7 +31,7 @@ derechos.
 - **DXVK**, de **Philip Rebohle** y colaboradores. Licencia zlib. [Proyecto](https://github.com/doitsujin/dxvk).
 - **Timecycle PS2**: datos de Rockstar, leídos de tu propio juego.
 
-## Se descargan de su autor durante la instalación
+## Proyectos externos y referencias
 
 - **Urbanize**, de **Junior_Djjr**. No se reempaqueta. [Página original](https://www.mixmods.com.br/2026/02/urbanize/).
 - **HD Skin Pack 299**, de **V@DO$** (vados-mods.ru), con créditos a Rockstar. Es opcional: se descarga sin cambios de [su publicación original](https://www.gtainside.com/sanandreas/skins/94757-hd-skin-pack-299-skins-updated/). No se aloja ni se incluye aquí, como pide su autor.

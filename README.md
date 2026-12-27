@@ -1,4 +1,4 @@
-# DeliriumPlus SA 0.7.3 · PC
+# DeliriumPlus SA 0.8 · PC · R8
 
 <p align="center">
   <img src="docs/media/deliriumplus-readme.gif" alt="DeliriumPlus SA" width="816">
@@ -19,86 +19,68 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3">Descargar · Download · Baixar — DeliriumPlus SA 0.7.3</a></b>
+  <b><a href="https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.8">Descargar · Download · Baixar — DeliriumPlus SA 0.8</a></b>
 </p>
+
+**PC · 1.0 US · Windows** · Elige una descarga para jugar · Pick one download to play · Escolha um pacote para jogar
+
+| Español | English | Português | Archivo · File · Arquivo |
+|---|---|---|---|
+| Juego limpio | Clean game | Jogo limpo | [DeliriumPlus-SA-0.8-ModLoader-extras.rar](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/DeliriumPlus-SA-0.8-ModLoader-extras.rar) |
+| Ya tengo ASI Loader y Mod Loader | ASI Loader and Mod Loader installed | Já tenho ASI Loader e Mod Loader | [DeliriumPlus-SA-0.8-Solo-ModLoader.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/DeliriumPlus-SA-0.8-Solo-ModLoader.zip) |
+
+[SHA256SUMS.txt](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/SHA256SUMS.txt)
+
+**Código fuente · Source code · Código-fonte** — [DeliriumPlus-SA-0.8-Source.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/DeliriumPlus-SA-0.8-Source.zip)
+
+- ES · Usa el ZIP de arriba para obtener las fuentes de R8. Los archivos automáticos de GitHub corresponden al repositorio histórico.
+- EN · Use the ZIP above for the R8 sources. GitHub’s automatic archives contain the historical repository.
+- PT · Use o ZIP acima para obter o código da R8. Os arquivos automáticos do GitHub contêm o repositório histórico.
 
 ---
 
 ## Español
 
-**Qué necesitas:** GTA San Andreas clásico **1.0 US** para Windows y una copia de **GTA IV para PC** (o una ISO compatible de Xbox 360) para la primera importación. Es para un jugador. Definitive Edition y multijugador quedan fuera.
+**Requisitos.** GTA San Andreas clásico **1.0 US** para Windows, en un jugador. Necesitas tu copia de GTA IV para importar los datos. San Andreas de Steam, Definitive Edition y el multijugador quedan fuera.
 
-**Qué descargar.** Elige una sola opción en la [página de la versión](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3):
+**Qué cambia en la 0.8.** En primera persona, la cámara sigue a CJ al abrir la puerta, sentarse y pasar al volante. Las manos acompañan el giro y la suspensión. Al saltar de un coche en Tiempo Bala, CJ deja libre la mira. La Gravity Gun atrae objetos en función de su masa y permite lanzarlos juntos.
 
-| Lo que ya tienes | Descarga |
-|---|---|
-| El juego limpio | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
-| ASI Loader y Mod Loader funcionando | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
+1. Cierra el juego. Guarda una copia de tus partidas, `DeliriumSA.ini` y `DeliriumPlus-Guardados` si ya los tienes.
+2. Extrae **un solo paquete** junto a `gta_sa.exe`. Debe quedar `modloader/SA Delirium/SA-Delirium.asi`. Si vienes de 0.8 R7 con los datos preparados, basta con cambiar ese archivo.
+3. Abre el juego. Si faltan los datos, SA se cierra y Windows te pide `GTAIV.exe` o una ISO europea compatible de Xbox 360. Se recomienda la versión de PC para los modelos de armas. Al terminar la importación local, vuelve a abrir SA.
 
-**Instalación en 5 pasos**
+**Para probarlo.** En Opciones → Delirium → Combate, elige Tiempo Bala → Completo. Los saltos en pared funcionan sin la ISO de Total Overdose. Las animaciones PAL son opcionales. Mantén Tab o LB para abrir la rueda de armas.
 
-1. Cierra GTA y haz una copia de tus partidas y de la carpeta del juego.
-2. Extrae **todo el contenido** de la descarga junto a `gta_sa.exe`. Debe quedar `modloader\SA Delirium\SA-Delirium.asi`.
-3. Ejecuta **Comprobar audio.cmd** una vez. Si dice **OK**, sigue.
-4. Abre `gta_sa.exe`. Cuando pida la fuente, selecciona tu **GTAIV.exe**. Espera al aviso de importación y cierra el juego.
-5. Vuelve a abrir `gta_sa.exe` y juega. El menú está en **Opciones → Delirium + Plus by AdriiSuizo**.
-
-**Extras opcionales.** Los gráficos avanzados y las acrobacias de Tiempo Bala se preparan con **Preparar extras.cmd**, con el juego cerrado. Hace falta Python 3.12 de 64 bits. Tiempo Bala usa tu ISO de Total Overdose PAL para PS2 (`SLES_534.92`).
-
-**Más información:** [guía completa](docs/GUIA.es.md) con actualización, controles y dudas frecuentes · [cambios](CHANGELOG.md) · [notas de la 0.7.3](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)
-
----
+[Guía y controles](docs/GUIA.es.md) · [Cambios](CHANGELOG.md) · [Notas de la versión](docs/RELEASE-0.8.md)
 
 ## English
 
-**What you need:** classic GTA San Andreas **1.0 US** for Windows and a copy of **GTA IV for PC** (or a compatible Xbox 360 ISO) for the first import. Single player only. Definitive Edition and multiplayer are not supported.
+**Requirements.** Classic GTA San Andreas **1.0 US** on Windows, single player. You need your own copy of GTA IV for the local import. The Steam edition of San Andreas, Definitive Edition and multiplayer are unsupported.
 
-**What to download.** Pick one option on the [release page](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3):
+**New in 0.8.** In first person, the camera follows CJ as he opens the door, sits down and slides into the driver's seat. His hands follow the wheel and suspension. Diving out of a car in Bullet Time keeps the crosshair clear. The Gravity Gun pulls objects based on their mass and can launch them together.
 
-| What you already have | Download |
-|---|---|
-| The clean game | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
-| ASI Loader and Mod Loader working | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
+1. Close the game. Back up your saves, `DeliriumSA.ini` and `DeliriumPlus-Guardados` if present.
+2. Extract **one package** next to `gta_sa.exe`. Check for `modloader/SA Delirium/SA-Delirium.asi`. If you're updating from 0.8 R7 with the data already prepared, replace only that file.
+3. Launch SA. If data is missing, SA closes and Windows asks for `GTAIV.exe` or a supported European Xbox 360 ISO. The PC edition is recommended for weapon models. Launch SA again after the local import finishes.
 
-**Install in 5 steps**
+**Try it.** Select full Bullet Time in Options → Delirium → Combat. Wall jumps work without Total Overdose. The PAL animations are optional. Hold Tab or LB for the weapon wheel.
 
-1. Close GTA and back up your saves and your game folder.
-2. Extract **everything** in the download next to `gta_sa.exe`. You should end up with `modloader\SA Delirium\SA-Delirium.asi`.
-3. Run **Comprobar audio.cmd** (the audio check) once. If it says **OK**, carry on.
-4. Start `gta_sa.exe`. When it asks for the source, select your **GTAIV.exe**. Wait for the import notice and close the game.
-5. Start `gta_sa.exe` again and play. The menu is in **Options → Delirium + Plus by AdriiSuizo**.
-
-**Optional extras.** Advanced graphics and the Bullet Time stunts are prepared with **Preparar extras.cmd** (the extras wizard), with the game closed. It needs 64-bit Python 3.12. Bullet Time uses your Total Overdose PAL ISO for PS2 (`SLES_534.92`).
-
-**More:** [full guide](docs/GUIDE.en.md) with updating, controls and FAQ · [changes, in Spanish](CHANGELOG.md) · [0.7.3 notes](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)
-
----
+[Guide and controls](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [Release notes](docs/RELEASE-0.8.md)
 
 ## Português
 
-**O que você precisa:** GTA San Andreas clássico **1.0 US** para Windows e uma cópia de **GTA IV para PC** (ou uma ISO compatível de Xbox 360) para a primeira importação. É para um jogador. A Definitive Edition e o multijogador não têm suporte.
+**Requisitos.** GTA San Andreas clássico **1.0 US** para Windows, no modo de um jogador. Você precisa da sua cópia de GTA IV para a importação local. A edição Steam de San Andreas, a Definitive Edition e o multijogador não são compatíveis.
 
-**O que baixar.** Escolha apenas uma opção na [página da versão](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3):
+**Novidades da 0.8.** Em primeira pessoa, a câmera acompanha CJ ao abrir a porta, sentar e passar para o banco do motorista. As mãos acompanham o volante e a suspensão. Ao saltar do carro em câmera lenta, CJ deixa a mira livre. A Gravity Gun atrai objetos de acordo com a massa e permite lançá-los juntos.
 
-| O que você já tem | Download |
-|---|---|
-| O jogo limpo | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
-| ASI Loader e Mod Loader funcionando | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
+1. Feche o jogo. Faça uma cópia dos seus saves, de `DeliriumSA.ini` e de `DeliriumPlus-Guardados` se já existirem.
+2. Extraia **apenas um pacote** ao lado de `gta_sa.exe`. Confira se existe `modloader/SA Delirium/SA-Delirium.asi`. Se você usa a 0.8 R7 com os dados preparados, basta substituir esse arquivo.
+3. Abra o jogo. Se faltarem dados, o SA fecha e o Windows pede `GTAIV.exe` ou uma ISO europeia compatível de Xbox 360. Use a versão de PC para os modelos de armas. Abra o SA novamente após a importação local.
 
-**Instalação em 5 passos**
+**Para testar.** Em Opções → Delirium → Combate, selecione o modo completo de Bullet Time. Os saltos na parede funcionam sem a ISO de Total Overdose. As animações PAL são opcionais. Segure Tab ou LB para abrir a roda de armas.
 
-1. Feche o GTA e faça uma cópia dos seus saves e da pasta do jogo.
-2. Extraia **todo o conteúdo** do download ao lado de `gta_sa.exe`. Deve ficar `modloader\SA Delirium\SA-Delirium.asi`.
-3. Execute **Comprobar audio.cmd** (a verificação de áudio) uma vez. Se disser **OK**, continue.
-4. Abra `gta_sa.exe`. Quando ele pedir a fonte, selecione o seu **GTAIV.exe**. Espere o aviso de importação e feche o jogo.
-5. Abra `gta_sa.exe` de novo e jogue. O menu fica em **Options → Delirium + Plus by AdriiSuizo**.
-
-**Extras opcionais.** Os gráficos avançados e as acrobacias do Bullet Time são preparados com **Preparar extras.cmd** (o assistente dos extras), com o jogo fechado. É preciso o Python 3.12 de 64 bits. O Bullet Time usa a sua ISO de Total Overdose PAL para PS2 (`SLES_534.92`).
-
-**Mais:** [guia completo](docs/GUIA.pt.md) com atualização, controles e dúvidas frequentes · [mudanças, em espanhol](CHANGELOG.md) · [notas da 0.7.3](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.7.3)
-
----
+[Guia e controles](docs/GUIA.pt.md) · [Mudanças](CHANGELOG.md) · [Notas da versão](docs/RELEASE-0.8.md)
 
 ## Créditos · Credits
 
-Dirección e integración de **AdriiSuizo**. Pruebas de **Grifinn**. Desarrollo asistido por OpenAI Codex (GPT-6) y Claude. Gracias a PVCPC y colaboradores por Delirium Physics y a SuperSloppers por Large Steal Car 4. Los proyectos y componentes externos conservan sus propios créditos y licencias. Consulta [CREDITS.md](CREDITS.md) y [LICENSE.md](LICENSE.md).
+**AdriiSuizo** · Dirección e integración. **The Grifinn** · Iconos de armas y pruebas. Gracias a PVCPC y colaboradores por Delirium Physics, a SuperSloppers por Large Steal Car 4 y a AlexWalker234 por MGRR-rs. Desarrollo asistido por OpenAI Codex (GPT-6) y Claude. [Créditos completos](CREDITS.md) · [Licencia](LICENSE.md)

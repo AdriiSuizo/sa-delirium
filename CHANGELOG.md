@@ -1,3 +1,138 @@
+# Changelog — DeliriumPlus SA PC
+
+## 0.8 PC · R8 · Cámara en primera persona y volante
+
+- Tiempo bala en modo Completo permite saltar contra paredes sin la ISO de Total Overdose. CJ usa una postura calculada por el mod cuando faltan las animaciones opcionales.
+
+- Copiar la carpeta junto a `gta_sa.exe` es suficiente. La edición pública abre el selector de Windows para elegir GTAIV.exe o la ISO solo si faltan los datos.
+
+- Al abrir la puerta, sentarse, pasar al volante desde el lado del pasajero y salir, la vista sigue la cabeza de CJ. Puedes mirar alrededor mientras entras.
+- Los agarres de las manos y el volante comparten la posición visual de la carrocería y la suspensión.
+
+Para actualizar desde R7 en PC, cierra el juego y sustituye solo `modloader/SA Delirium/SA-Delirium.asi`. Conserva tus ajustes, partidas y datos locales de GTA IV.
+
+## 0.8 PC · Revisión de la R7 · Heridas de bala
+
+- El recorte de la pintura sigue el de la chapa. Los ocupantes heredan el movimiento del coche y buscan sitio libre para levantarse. El tráfico normal calcula la frenada ante los restos.
+- En una salida en marcha, la animación de IV se adapta al ancho de la puerta antes de pasar a la física.
+- Al saltar de un coche en Tiempo bala, la cámara deja libre la mira durante el vuelo y sigue a CJ al rodar, incluso sin las animaciones opcionales. Al salir normalmente, CJ se levanta una sola vez tras rodar.
+- En primera persona a pie, al superar 75° el cuerpo sigue la cámara. Los reflejos conservan la cabeza de CJ.
+- El trainer guarda la Gravity Gun antes de entregar un pack de armas. Las heridas de bala siguen la piel al correr y solo aparecen en CJ si el impacto le quita vida. Los disparos absorbidos por el chaleco ya no muestran una marca fugaz.
+- En equipos con memoria disponible se amplía el presupuesto de carga de texturas y modelos de 50 a 128 MiB. Para conservar el valor del juego usa `StreamingMB=0` en `[DeliriumSA]`. Se respetan los límites ya modificados.
+
+## 0.8 — PC · 24 de diciembre de 2026
+- Gravity Gun: imán rojo progresivo con fuerza y velocidad de aproximación diferenciadas según categoría y masa.
+- Objetos móviles y rompibles elegibles; protege elementos fijos, pickups, objetos de misión y escenas.
+- Cúmulo por contacto en hasta tres capas, soporte elipsoidal, compensación de gravedad nativa de SA (20 m/s²) y de ragdolls (9,81 m/s²), presión magnética suave y deslizamiento tangencial cuando hay bloqueo bajo el núcleo. Sin casillas ni posiciones fijas.
+- Impulso al lanzar para todos los miembros conectados, incluidas las capas exteriores y piezas de peatones y vehículos cortadas con katana.
+- Conserva las demás funciones y compatibilidad de 0.7.5 FinalV5. Android no se modifica.
+
+---
+
+# DeliriumPlus SA 0.8 · PC
+
+**DeliriumPlus 0.7.5 · PC Vfinal · Compilación del 23 de diciembre de 2026**
+
+Cambios desde el 22 de diciembre
+
+- Delirium Icons by The Grifinn. En Sin color y Con color los iconos de la escopeta, la SPAS, la MP5 y la M4 siguen el modelo de cada arma en el HUD, la rueda y el inventario.
+- La escopeta, la recortada y la SPAS aplican el daño de GTA SA por cada perdigón que alcanza un objeto o vehículo. El patrón de dispersión sigue siendo el de Delirium.
+- El aviso de habilidad agrupa el texto, la barra y el signo bajo los indicadores de CJ.
+- Al volante de un coche, usa la tecla de responder que muestra el juego (TAB por defecto). Puedes contestar en parado o hasta 14,4 km/h.
+- Al apuntar con dos armas, cada brazo sigue la mira desde su hombro durante el paso lateral. La orden de correr al apuntar se aplica también a las armas dobles y a los arrojadizos.
+- La recortada doble mantiene la mano izquierda en el arma durante la recarga. Al guardar la motosierra, la transición parte de la última postura dibujada. Al cambiar de arma, la orden de disparar aceptada por el juego tiene prioridad sobre la animación de sacar el arma.
+- El juego prepara el contorno del icono del arma de gravedad durante la carga. Se separan las seis estrellas y se recuperan los símbolos de las barras al cambiar de resolución.
+- Al desactivar el registro de sesión se evita también el muestreo de posturas para ese registro.
+- En Rendimiento, Automático mide CPU y gráfica al cargar y conserva la última elección en el INI. Si prefieres un perfil fijo, selecciona Bajo, Medio o Alto y reinicia. Bajo reduce la resolución del sol y las sombras en movimiento y permite elegir pintura y volumen. La opción de gráficos sigue siendo independiente.
+
+En las descargas de GitHub, la preparación inicial usa tu copia de GTA IV. Una vez terminada, el juego utiliza los datos preparados en tu equipo.
+
+Conserva tus partidas y ajustes antes de actualizar. Usa una sola variante. No superpongas dos instalaciones.
+
+## Ajustes heredados de 0.7.5
+
+En una instalación nueva, **GTA SA Plus** conserva la conducción clásica, mejora las físicas y deja apagados los efectos gráficos costosos. **GTA IV** activa movimiento, combate, conducción y armas de IV. **Delirium** activa los extras. En General puedes modificar cada opción por separado. Reinicia si el menú lo indica.
+
+En **Sangre y cortes**, activa **Katana MGR** y elige **Trama**, **Energía** u **Objetivo**. La guardia a dos manos se activa con Katana MGR. La guía se oculta detrás del cuerpo de CJ y Trama gana contraste al mirar al suelo. La mira de la motosierra tiene su propio interruptor. Al apuntar, mueve el ratón para mirar arriba o abajo. Usa Q/E o la cruceta para girar el plano. Mantén ataque y mueve el ratón en horizontal o usa el stick derecho. Suelta ataque para cortar. El recuadro identifica un blanco cercano. La distancia y la intersección de la hoja determinan el resultado.
+
+**Rendimiento** se ajusta aparte. Automático toma el nivel más bajo entre RAM, CPU y GPU durante la carga. Bajo reduce la distancia de simulación y la cantidad simultánea de cuerpos, piezas y gotas. Los interruptores individuales se conservan.
+
+## Settings carried over from 0.7.5
+
+New installations start with **GTA SA Plus** for classic driving, improved physics and demanding visual effects off. **GTA IV** selects IV movement, combat, driving and weapons. **Delirium** enables the extras. You can change individual settings and restart when prompted.
+
+In **Blood & blades**, turn on **Katana MGR** and select **Grid**, **Energy** or **Target**. Katana MGR enables the two-handed guard. The guide passes behind CJ and Grid gains contrast when looking down. Chainsaw aim has its own switch. Move the mouse to look up and down. Q/E and the D-pad rotate the plane. Hold attack and move the mouse sideways or use the right stick to turn the blade. Release attack to cut. The box indicates a nearby target. Range and blade intersection determine the result.
+
+**Performance** is independent. Auto selects the lowest tier indicated by RAM, CPU and GPU at load time. Low reduces simulation distance and the number of active bodies, fragments and drops. Individual switches stay as set.
+
+## Ajustes herdados da versão 0.7.5
+
+Uma instalação nova começa com **GTA SA Plus**, direção clássica, física melhorada e efeitos gráficos pesados desligados. **GTA IV** ativa movimento, combate, direção e armas de IV. **Delirium** ativa os extras. Ajuste cada opção como preferir e reinicie quando o menu pedir.
+
+Em **Sangue e cortes**, ative **Katana MGR** e escolha **Trama**, **Energia** ou **Alvo**. A guarda com as duas mãos acompanha a opção Katana MGR. A guia fica atrás do corpo de CJ e a Trama ganha contraste ao olhar para baixo. A mira da motosserra tem uma opção própria. Mova o mouse para olhar para cima ou para baixo. Use Q/E ou o direcional para girar o plano. Segure o ataque e mova o mouse na horizontal ou use o analógico direito. Solte o ataque para cortar. A caixa indica um alvo próximo. O resultado depende do alcance e da interseção da lâmina.
+
+**Desempenho** é independente. Automático seleciona o menor nível indicado pela RAM, CPU e GPU durante o carregamento. Baixo reduz a distância de simulação e o número de corpos, fragmentos e gotas. As opções individuais são preservadas.
+
+
+## Novedades
+
+- **Puño y última arma.** A pie, sin apuntar, toca Tab o LB para sacar el puño vacío. Otro toque recupera el arma anterior, incluido el puño americano. Mantén pulsado para abrir la rueda.
+- **Iconos.** En Ajustes de Delirium → Armas → Iconos de armas, elige Original, Sin color o Con color. Las dos colecciones de The Grifinn se aplican al HUD y a la rueda. El diseño del HUD se cambia por separado.
+- **Postura y efectos.** En CJ puedes cambiar el agarre del AK, los subfusiles y el RPG. En General puedes cambiar por separado el sonido y el fundido de la rueda, y la luz y sombra del arma. La proyección de la sombra requiere sombras móviles.
+
+- En los saltos de Tiempo Bala con pistola en tercera persona, la cámara conserva el hombro, el zoom y el control de la mira que usas a pie.
+
+- Los iconos de The Grifinn conservan las proporciones de cada arma. El HUD ocupa menos espacio y el fondo de la rueda deja ver la calle.
+- Cartones y bolsas de basura sueltos responden al rayo. No todos los objetos del mapa se pueden levantar.
+
+Necesitas **GTA San Andreas clásico 1.0 US**. La edición de Steam de San Andreas sigue sin soporte.
+
+- El garaje del trainer muestra 72 vehículos en 12 categorías. Puedes ver el modelo antes de pedirlo.
+- El HUD y la rueda comparten iconos. Cada arma conserva su munición. Hay modelos importables desde GTA IV de PC, una recortada de nogal con dos cañones y una mira con ampliación central ×3 y viñeta regulable.
+- La katana y la motosierra permiten orientar el corte con un plano translúcido. Los tajos compatibles separan partes de peatones y vehículos. Hay sangre localizada, heridas y piezas que reaccionan al suelo. Algunos cortes oblicuos pueden rechazarse.
+- La Gravity Gun permite sujetar, girar y lanzar. La carga modifica la onda. El rayo se estrecha desde la boca hasta el objetivo. El alcance máximo es de 80 m con línea de visión despejada. Al lanzar un objeto se conserva su movimiento previo.
+- La primera persona entra en el ciclo de cámara a pie y al volante. Los volantes 3D giran con las manos. También puedes comprar bebidas, dar un sorbo y lanzar la lata.
+
+## Changes
+
+- **Fists and last weapon.** On foot, stop aiming and tap Tab or LB to switch to bare hands. Tap again to draw your previous weapon, including brass knuckles. Hold to open the wheel.
+- **Icons.** In Delirium settings → Weapons → Weapon icons, choose Original, Monochrome or Colour. Both sets by The Grifinn apply to the HUD and wheel. HUD layout is a separate setting.
+- **Grip and effects.** The CJ section lets you adjust how CJ holds the AK, SMGs and RPG. In General, you can toggle wheel sound, wheel fade and weapon lighting independently. Weapons cast shadows when moving shadows are on.
+
+- Third-person bullet-time dives with a pistol keep the same shoulder view, zoom and aiming controls you use on foot.
+
+- The Grifinn’s icons preserve each weapon’s proportions. The HUD is more compact and the wheel now lets you see more of the street.
+- The gravity beam can pick up loose cardboard boxes and rubbish bags. Fixed scenery stays in place.
+
+Requires **classic GTA San Andreas 1.0 US**. The Steam edition of San Andreas is unsupported.
+
+- Preview 72 vehicles in 12 garage categories before picking one in the trainer.
+- The HUD and wheel share weapon icons. Each weapon keeps its own ammunition. Import supported models from GTA IV on PC, try the walnut double-barrelled shotgun or use the 3× scope with an adjustable vignette.
+- A translucent plane guides katana and chainsaw cuts on supported pedestrians and vehicles. Wounds and blood appear near the hit. Separated pieces react to the ground. Some angled cuts can be rejected.
+- Use the Gravity Gun to hold, rotate or throw a target. Charge changes the shockwave. The beam narrows towards its target. Its range is up to 80 m with a clear line of sight. Throws preserve the object’s existing momentum.
+- Cycle into first person on foot or at the wheel. Hands follow the 3D steering wheel. Buy a drink, take a sip and throw the can.
+
+## Novidades
+
+- **Punhos e última arma.** A pé, deixa de apontar e toca em Tab ou LB para ficares de mãos vazias. Toca novamente para voltares à arma anterior, incluindo a soqueira. Mantém premido para abrir a roda.
+- **Ícones.** Nos ajustes de Delirium → Armas → Ícones de armas, escolhe Original, Sem cor ou Com cor. Os dois conjuntos de The Grifinn aplicam-se ao HUD e à roda. Podes alterar a disposição do HUD em separado.
+- **Postura e efeitos.** Em CJ podes ajustar a forma de segurar a AK, as submetralhadoras e o RPG. Em Geral podes alterar o som e a transição da roda, bem como a luz e a sombra da arma. Para a arma projetar sombra, ativa as sombras móveis.
+
+- Nos saltos em tempo de bala com pistola na terceira pessoa, a câmara mantém o mesmo lado do ombro, o zoom e os controlos de mira que usas a pé.
+
+- Os ícones de The Grifinn mantêm as proporções de cada arma. O HUD ocupa menos espaço e o fundo da roda deixa ver a rua.
+- O raio levanta caixas de cartão e sacos de lixo soltos. Os elementos fixos ficam no lugar.
+
+É necessário o **GTA San Andreas clássico 1.0 US**. A edição Steam de San Andreas ainda não é suportada.
+
+- A garagem do trainer mostra 72 veículos em 12 categorias. Vê o modelo antes de o escolheres.
+- A roda e o HUD partilham os ícones. Cada arma conserva as suas munições. Há modelos que podes importar do GTA IV para PC, uma caçadeira de dois canos com madeira de nogueira e uma mira com ampliação central de 3 vezes e vinheta ajustável.
+- Um plano translúcido orienta os cortes da katana e da motosserra em peões e veículos compatíveis. Há sangue e feridas na zona atingida. As partes separadas reagem ao chão. Alguns cortes oblíquos podem ser recusados.
+- A Gravity Gun permite agarrar, rodar e lançar. A carga altera a onda de choque. O raio fica mais fino junto do alvo. O alcance máximo é de 80 m com a linha de visão livre. Ao lançar um objeto, o movimento anterior é preservado.
+- A primeira pessoa faz parte do ciclo de câmaras a pé e ao volante. As mãos acompanham o volante 3D. Compra uma bebida, dá um gole e lança a lata.
+
+---
+
 # DeliriumPlus SA 0.7.3 para PC
 
 ## Cambios respecto a 0.7.2

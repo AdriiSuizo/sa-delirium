@@ -1,123 +1,53 @@
-# DeliriumPlus SA 0.7.3 · PC · Full guide
+# DeliriumPlus SA 0.8 · PC · English
 
-[Front page](../README.md) · [Español](GUIA.es.md) · **English** · [Português](GUIA.pt.md)
+## 0.8 PC · R8 · First-person camera and steering wheel
 
-**Classic GTA San Andreas 1.0 US on Windows.** If you start from a clean game, pick the **RAR with extras**. You need a compatible copy of GTA IV for the first import. Advanced graphics and stunts are prepared separately.
+- The camera follows CJ’s head as he opens the door, sits down, slides across from the passenger seat and gets out. You can still look around as he gets in.
+- CJ’s hands and the steering wheel follow the same body and suspension movement.
 
-| What you already have | Download one option only |
-|---|---|
-| The clean game | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
-| ASI Loader and Mod Loader installed and working | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
+To upgrade from R7 on PC, close the game and replace only `modloader/SA Delirium/SA-Delirium.asi`. Keep your settings, saves and local GTA IV data.
 
-0.7.3 installs by extraction. Always start your own `gta_sa.exe`. This edition is single player. Definitive Edition and multiplayer clients are not supported.
+## 0.8 PC · R7 update · Bullet wounds
 
-The helper tools keep their Spanish file names and messages: **Comprobar audio.cmd** is the audio check and **Preparar extras.cmd** is the extras wizard. The in-game menu appears in English unless your game is in Spanish.
+- Paint and bodywork use the same cut. Occupants inherit the car's motion and look for room to stand. Ambient traffic brakes for debris.
+- Moving exits adapt the IV animation to the door width before physics takes over.
+- When you jump from a moving car in bullet time, the camera keeps the crosshair clear during the dive and follows CJ as he rolls, even without the optional animations. During a regular exit, CJ gets up only once after rolling.
+- In first person on foot, the body follows the camera past 75°. CJ keeps his head in reflections.
+- The trainer puts the Gravity Gun away before granting a weapon set. Bullet wounds follow the skin while running. CJ only gets a wound when a hit costs him health. Hits absorbed by armour no longer flash a wound.
+- With sufficient free memory the stock 50 MiB streaming budget increases to 128 MiB. Set `StreamingMB=0` under `[DeliriumSA]` to keep the game setting. Existing custom limits are preserved.
 
-## First install
+## 0.8 — PC · December 24, 2026
+- Progressive red Gravity Gun attraction with category- and mass-specific pull and speed limits.
+- Eligible movable/breakable props and detached katana pieces are included; fixed scenery, pickups, mission and cutscene objects are excluded.
+- Up to three contact-connected layers, ellipsoidal support, native SA gravity compensation (20 m/s²) and ragdoll gravity (9.81 m/s²), soft inward magnetic pressure and tangential sliding when blocked below the nucleus. No fixed slots. Release includes connected outer layers.
+- Other PC FinalV5 features remain unchanged; Android is not part of this update.
 
-1. Close GTA. Back up your saves and your game folder. Make sure you can write to that folder.
-2. Extract **everything** in the download next to `gta_sa.exe`. You should end up with `modloader\SA Delirium\SA-Delirium.asi` inside the game folder. Avoid `modloader\modloader` and a subfolder named after the RAR.
-3. With GTA closed, run **Comprobar audio.cmd** once. If it reports a problem, follow the FAQ below before playing.
-4. Start `gta_sa.exe`. When it asks for the source, select **GTAIV.exe** from your full GTA IV installation for PC, or a **compatible GTA IV ISO for Xbox 360**. Wait for the import notice and close the game.
-5. To play the base mod, start `gta_sa.exe` again. To add advanced graphics or Bullet Time, follow the next section before starting it again. Look for **Options → Delirium + Plus by AdriiSuizo**.
 
-The RAR includes Ultimate ASI Loader, Mod Loader, GInput, CLEO and CLEO+, SilentPatch, Framerate Vigilante, Widescreen Fix and windowed mode. The ZIP uses the loaders you already have. Both include the Delirium trainer and respect an external GInput. Do not duplicate these components. Proper Fixes and UltimateFP are external.
+## Settings carried over from 0.7.5
 
-## Advanced graphics and Bullet Time
+New installations start with **GTA SA Plus** for classic driving, improved physics and demanding visual effects off. **GTA IV** selects IV movement, combat, driving and weapons. **Delirium** enables the extras. You can change individual settings and restart when prompted.
 
-This step is optional. You do it once, with San Andreas closed. The data is generated on your PC from your own games.
+In **Blood & blades**, turn on **Katana MGR** and select **Grid**, **Energy** or **Target**. Katana MGR enables the two-handed guard. The guide passes behind CJ and Grid gains contrast when looking down. Chainsaw aim has its own switch. Move the mouse to look up and down. Q/E and the D-pad rotate the plane. Hold attack and move the mouse sideways or use the right stick to turn the blade. Release attack to cut. The box indicates a nearby target. Range and blade intersection determine the result.
 
-| Wizard option | What you have to select |
-|---|---|
-| 1 · Advanced graphics | The compatible `GTAIV.exe` for PC. It prepares the 18 tables for lighting, clouds, water and materials. This option needs the PC edition even if you used an ISO for the base. |
-| 2 · Bullet Time | Your European ISO of **Total Overdose for PS2**, edition `SLES_534.92`. It prepares 172 clips and enables the full mode. |
-| 3 · Both | The two files above, in that order. |
+**Performance** is independent. Auto selects the lowest tier indicated by RAM, CPU and GPU at load time. Low reduces simulation distance and the number of active bodies, fragments and drops. Individual switches stay as set.
 
-1. These extras need **64-bit Python 3.12** with the `py` launcher. Open a terminal in the folder that contains `gta_sa.exe` and install the wizard's components with this command.
 
-   ```powershell
-   py -3.12 -m pip install -r "DeliriumPlus\requirements.txt"
-   ```
+Extract the contents next to `gta_sa.exe`. No installer is required. If GTA IV data is missing, SA closes on launch and Windows opens a file picker. Select `GTAIV.exe` or a supported Xbox 360 ISO from your legal copy. Restart SA once the import is complete. If you cancel, SA stays closed. When updating, keep `DeliriumSA.ini`, your saves and `DeliriumPlus-Guardados`. Replaced data is backed up in `Delirium-anterior`.
 
-2. Double-click **Preparar extras.cmd**, choose 1, 2 or 3 and select your files. Wait until it finishes. Only the wizard needs Python.
-3. Start the game. In **Graphics settings** you can choose the Light profile. For the stunts use **Delirium settings → Bullet time: full** in third person.
+Use classic San Andreas 1.0 US on Windows. Back up saves, DeliriumPlus-Guardados and DeliriumSA.ini before updating. Close SA. Extract the extras RAR beside gta_sa.exe, or use the smaller ZIP if you already have ASI Loader and Mod Loader. Keep your settings and saves when upgrading. Check audio with Comprobar audio.cmd.
 
-## Updating from another version
+On the first public launch, select GTAIV.exe from your licensed PC installation or a compatible European Xbox 360 ISO from your own copy. Use PC for the weapon models. Preparation is local. Cancelling or choosing an invalid source closes SA. Restart when ready. Choose Pause → Options → Delirium → Combat → Bullet time → Full. Move toward a clear wall or face along it, then jump toward it. Dive only keeps slow motion without wall jumps. Total Overdose is optional. If you already have your PAL animations, they are used automatically. Only to import these optional animations, close SA and run `Preparar extras.cmd` with your PAL PS2 ISO (SLES_534.92), Python 3.12 x64 and the packages in `DeliriumPlus/requirements.txt`.
 
-1. Close the game. Move the old mod, `DeliriumSA.ini` and `DeliriumSA-local-v3` out of the GTA folder. That way you can go back, and 0.7.3 will create its new settings and data. Keep your saves.
-2. If you had the direct edition, also move its `DeliriumSA.asi`, `sa_delirium_bootstrap.dll`, its `_avx2` variant and `IVDriverPose.asi` if they exist. Check the game root, `scripts` and `plugins`. Leave other mods' files alone.
-3. If both loaders work, use the ZIP. Extract everything, including `DeliriumPlus` and `Preparar extras.cmd`. Run `Comprobar audio.cmd` and repeat the import and the extras you want. Set your preferences again from the menu. Copying a whole old INI can switch off new options.
-4. To go back, restore the mod, its settings and its cache together from your backup.
+Press F7 or D-pad down + X. Arrows or D-pad browse five groups. Enter or A opens a group or applies a choice. Backspace or B goes back. Under Weapons, select pack 4, 5 or 6 for the knife, katana or chainsaw. Hold Tab or LB and point with the mouse or right stick. Cycle with the scroll wheel or D-pad left and right, then release to equip. V or Back cycles cameras. Aim at a supported pedestrian within four metres, hold attack, orient the blade guide and release. For bullet time, jump with a pistol equipped and keep aiming. Move the mouse or right stick as you would on foot. The camera sways gently without steering your aim. Change preferences in Pause → Options → Delirium.
 
-## FAQ
+### Free roam
 
-**Do I have to change the profile to get the optimisation?** It applies automatically when the matching effects are in use. You can keep your current settings.
+- **Fists and last weapon.** On foot, stop aiming and tap Tab or LB to switch to bare hands. Tap again to draw your previous weapon, including brass knuckles. Hold to open the wheel.
+- **Icons.** In Delirium settings → Weapons → Weapon icons, choose Original, Monochrome or Colour. Both sets by The Grifinn apply to the HUD and wheel. HUD layout is a separate setting.
+- **Grip and effects.** The CJ section lets you adjust how CJ holds the AK, SMGs and RPG. In General, you can toggle wheel sound, wheel fade and weapon lighting independently. Weapons cast shadows when moving shadows are on.
 
-**Does it close when starting or loading a game?** With GTA closed, open `Comprobar audio.cmd` next to `gta_sa.exe`. If it says **OK**, leave the audio as it is. This check detects one specific fault of the old `vorbisFile.dll` loader when `vorbisHooked.dll` is missing.
-
-If it detects that fault, select the original `vorbisFile.dll` from your own clean copy of **San Andreas**, or the original `vorbisHooked.dll` from your backup. Check the path and type **SI** to confirm. The tool compares the SHA-256 fingerprint before copying. If you do not have the file, cancel and recover the originals from your installation media. Avoid downloading loose DLLs.
-
-- With the `winmm.dll` from the RAR, the tool restores `vorbisFile.dll` and saves the previous loader as `vorbisFile.dll.antes-Delirium072.bak`.
-- If you use the old loader without that `winmm.dll`, keep the loader and put back only the missing file.
-- If it finds an unknown version, the tool stops without changing it. To undo a repair, close the game and restore your backup. Extracting the files does not by itself repair a damaged installation.
-
-**Where is the EXE installer?** There is only a RAR and a ZIP. The ASI carries the internal tools that prepare the local data the first time. You can see them in a `.Delirium-ModLoader-…` folder. You do not have to run them by hand.
-
-**Is copying GTAIV.exe enough?** You need the GTA IV installation with its files. The file picker uses the executable to find it. The import of this version was checked with GTA IV from Steam. The Xbox 360 option is kept without a new test of that edition.
-
-**Do I need Total Overdose to play?** Only if you want its stunts. You can prepare graphics without installing Bullet Time. To add it later, close GTA and use option 2.
-
-**What if a table or a bank is missing?** With GTA closed, run the wizard again. If it reports different files or a damaged cache, move `DeliriumSA-local-v3` and `DeliriumSA.ini` aside and repeat the installation from step 3. Do not mix data from two versions.
-
-**Why is the menu missing, or why does it hang while loading?** First check that the clean game starts, that you use the compatible classic 1.0 US edition and that the path in step 2 is right. Close other instances. Try without other mods and make sure there is only one copy of each loader. If it still fails, say whether it happens when opening the game, starting a new game or loading. Attach `SA-Delirium-ModLoader.log` and `modloader\modloader.log` if they exist, hiding your personal paths.
-
-**The controller does not respond?** GInput needs XInput 1.3 from 32-bit DirectX. Make sure there is only one controller manager. If you already had GInput, your configuration may differ from the default controls.
-
-**How do I remove it?** Restore your clean copy. Shared folders may hold files from other mods or from the game. Keep your saves apart.
-
-See `Documentacion` in the download for credits and licences. The credits history also lists contributions to earlier editions.
-
-## What it adds
-
-- **Bullet Time** adds dives in several directions, a front wall bounce, a side wall run and a stunt exit from a moving car. You can also bounce off a parked car. On the front bounce you can push off while walking and keep the slow motion until you land.
-- **Graphics** add moving shadows, sunlight, soft fog and volumetric clouds. Asphalt, water and car paint change with the weather.
-- **The trainer** lets you set the time minute by minute or speed up the day cycle with the menu closed.
-
-## Bullet Time
-
-Go to **Options → Delirium + Plus by AdriiSuizo → Delirium settings**. Choose **Bullet time: full** for the stunts, **dive only** for the free dive or **off** to disable it. You can switch the visual effect off separately. In **Graphics settings** you can choose the **Light** profile if you need a smoother game.
-
-Try it in free roam and in third person, with room to land. The full stunts need the animation bank from Total Overdose PAL (PS2, SLES_534.92). If you use UltimateFP, go back to third person.
-
-| Move | How to do it |
-|---|---|
-| Free dive | With a pistol equipped, choose a direction and press jump. Hold aim to extend the slow motion. |
-| Front bounce | Face a wall, walk straight at it and press jump once. Avoid diagonals. |
-| Wall run | Stand parallel to the wall. Push clearly towards the wall side and press jump once. |
-| Stunt exit | While driving, hold **X** on the keyboard or **D-pad ↑** on a controller. When CJ leans out, keep holding and press the exit-vehicle key, usually **F** or **Y**. |
-
-If you press only **F** or **Y**, CJ leaves the vehicle the usual way. If CJ does not lean out, check your speed, the room beside the door and whether another function uses that button. Release the hold button before confirming to cancel.
-
-## Default controls
-
-| Action | Keyboard and mouse | Xbox controller |
-|---|---|---|
-| Enter or leave cover | B | RB |
-| Switch shoulder while aiming | 1 | D-pad ← or → |
-| Change zoom while aiming in third person | Wheel | Press right stick |
-| Move the camera closer or farther while aiming | V | Select / Back |
-| Open the trainer in game | F7 | D-pad ↓ + X |
-| Pick a row or change an option | ↑ ↓ or ← → | D-pad |
-| Apply | Enter | A |
-| Close | Backspace or F7 | B |
-
-### Time and timelapse
-
-1. Open the trainer and press **↑** once to reach **Hora** (time).
-2. Use **+ / −** or **→ / ←** to change one minute. Hold to repeat.
-3. Press **Enter** or **A** to start the timelapse. You can close the menu. It advances **20 game minutes per second** and the clouds follow the clock.
-4. Go back to **Hora** and press **Enter** or **A** to return to normal speed. Use the time setting outside missions.
-
-## Credits
-
-Direction and integration by **AdriiSuizo**. Testing by **Grifinn**. Development assisted by OpenAI Codex (GPT-6) and Claude. Thanks to PVCPC and contributors for Delirium Physics and to SuperSloppers for Large Steal Car 4. External projects and components keep their own credits and licences.
+- **Trainer**. Open Delirium settings → General to switch the trainer menu on or off. Turning it off disables F7 and the controller shortcut. You can turn it on again from the pause menu.
+- **Garage**. On foot, press F7 and open the vehicle category. Use left and right to change category, up and down to preview and Enter to confirm. Paint may vary.
+- **Blade controls**. Hold right mouse with the katana or chainsaw. Move the mouse to look around, use Q and E to rotate the plane and hold middle mouse to shift the cut. Hold left mouse to adjust the angle and release it to strike. Release right mouse to resume normal speed.
+- **Gravity Gun**. Enable it under Funny stuff in F7. Aim with right mouse, press Q to switch between beam and shockwave and hold left mouse in beam mode to grab. While holding a target, tap U or RB to toggle attraction. Releasing it resets the beam. In the air, press B to enter ragdoll. Lower the weapon and tap Tab to holster or draw it.
+- **Stunt exit**. Drive a regular car (including sports cars, sedans and vans) at 57–127 km/h (36–79 mph), or ride a motorcycle forward at 48 km/h (30 mph) or faster without a passenger. Use a clear straight outside missions, with room to the left, without aiming or firing. Tested with a Sultan at 70 km/h. These limits apply to the stunt only. Hold Q to lean out and press E to jump. Release Q before pressing E to cancel.

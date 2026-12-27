@@ -1,121 +1,87 @@
-# DeliriumPlus SA 0.7.3 · PC · Guía completa
+# DeliriumPlus SA 0.8 · PC
 
-[Portada](../README.md) · **Español** · [English](GUIDE.en.md) · [Português](GUIA.pt.md)
+## 0.8 PC · R8 · Cámara en primera persona y volante
 
-**GTA San Andreas clásico 1.0 US en Windows.** Si partes del juego limpio, elige el **RAR con extras**. Necesitas una copia compatible de GTA IV para la primera importación. Los gráficos avanzados y las acrobacias se preparan aparte.
+- Tiempo bala en modo Completo permite saltar contra paredes sin la ISO de Total Overdose. CJ usa una postura calculada por el mod cuando faltan las animaciones opcionales.
 
-| Lo que ya tienes | Descarga una sola opción |
-|---|---|
-| El juego limpio | `DeliriumPlus-SA-0.7.3-ModLoader-extras.rar` |
-| ASI Loader y Mod Loader instalados y funcionando | `DeliriumPlus-SA-0.7.3-Solo-ModLoader.zip` |
+- Copiar la carpeta junto a `gta_sa.exe` es suficiente. La edición pública abre el selector de Windows para elegir GTAIV.exe o la ISO solo si faltan los datos.
 
-La 0.7.3 se instala por extracción. Abre siempre el `gta_sa.exe` de tu juego. Esta edición está pensada para un jugador. Definitive Edition y los clientes multijugador quedan fuera del soporte.
+- Al abrir la puerta, sentarse, pasar al volante desde el lado del pasajero y salir, la vista sigue la cabeza de CJ. Puedes mirar alrededor mientras entras.
+- Los agarres de las manos y el volante comparten la posición visual de la carrocería y la suspensión.
 
-## Primera instalación
+Para actualizar desde R7 en PC, cierra el juego y sustituye solo `modloader/SA Delirium/SA-Delirium.asi`. Conserva tus ajustes, partidas y datos locales de GTA IV.
 
-1. Cierra GTA. Haz una copia de tus partidas y de la carpeta del juego. Comprueba que puedes escribir en ella.
-2. Extrae **todo el contenido** de la descarga junto a `gta_sa.exe`. Debe quedar `modloader\SA Delirium\SA-Delirium.asi` a partir de esa carpeta. Evita `modloader\modloader` y la subcarpeta con el nombre del RAR.
-3. Con GTA cerrado, ejecuta **Comprobar audio.cmd** una vez. Si detecta un problema, sigue las instrucciones de Dudas frecuentes antes de jugar.
-4. Abre `gta_sa.exe`. Cuando se pida la fuente, selecciona **GTAIV.exe** de tu instalación completa de GTA IV para PC o una **ISO compatible de GTA IV para Xbox 360**. Espera al aviso de importación y cierra el juego.
-5. Para jugar con la base, vuelve a abrir `gta_sa.exe`. Para añadir gráficos avanzados o Tiempo Bala, sigue el apartado siguiente antes de volver a abrirlo. Busca **Opciones → Delirium + Plus by AdriiSuizo**.
+## 0.8 PC · Revisión de la R7 · Heridas de bala
 
-El RAR incluye Ultimate ASI Loader, Mod Loader, GInput, CLEO y CLEO+, SilentPatch, Framerate Vigilante, Widescreen Fix y modo ventana. El ZIP usa los cargadores que ya tengas. Ambos incluyen el trainer de Delirium y respetan un GInput externo. Evita duplicar estos componentes. Proper Fixes y UltimateFP son externos.
+- El recorte de la pintura sigue el de la chapa. Los ocupantes heredan el movimiento del coche y buscan sitio libre para levantarse. El tráfico normal calcula la frenada ante los restos.
+- En una salida en marcha, la animación de IV se adapta al ancho de la puerta antes de pasar a la física.
+- Al saltar de un coche en Tiempo bala, la cámara deja libre la mira durante el vuelo y sigue a CJ al rodar, incluso sin las animaciones opcionales. Al salir normalmente, CJ se levanta una sola vez tras rodar.
+- En primera persona a pie, al superar 75° el cuerpo sigue la cámara. Los reflejos conservan la cabeza de CJ.
+- El trainer guarda la Gravity Gun antes de entregar un pack de armas. Las heridas de bala siguen la piel al correr y solo aparecen en CJ si el impacto le quita vida. Los disparos absorbidos por el chaleco ya no muestran una marca fugaz.
+- En equipos con memoria disponible se amplía el presupuesto de carga de texturas y modelos de 50 a 128 MiB. Para conservar el valor del juego usa `StreamingMB=0` en `[DeliriumSA]`. Se respetan los límites ya modificados.
 
-## Gráficos avanzados y Tiempo Bala
+## 0.8 — PC · 24 de diciembre de 2026
+- Gravity Gun: imán rojo progresivo con fuerza y velocidad de aproximación diferenciadas según categoría y masa.
+- Objetos móviles y rompibles elegibles; protege elementos fijos, pickups, objetos de misión y escenas.
+- Cúmulo por contacto en hasta tres capas, soporte elipsoidal, compensación de gravedad nativa de SA (20 m/s²) y de ragdolls (9,81 m/s²), presión magnética suave y deslizamiento tangencial cuando hay bloqueo bajo el núcleo. Sin casillas ni posiciones fijas.
+- Impulso al lanzar para todos los miembros conectados, incluidas las capas exteriores y piezas de peatones y vehículos cortadas con katana.
+- Conserva las demás funciones y compatibilidad de 0.7.5 FinalV5. Android no se modifica.
 
-Este paso es opcional. Se hace una vez, con San Andreas cerrado. Los datos se generan en tu PC a partir de tus juegos.
 
-| Opción del asistente | Qué tienes que seleccionar |
-|---|---|
-| 1 · Gráficos avanzados | El `GTAIV.exe` compatible de PC. Se preparan las 18 tablas para iluminación, nubes, agua y materiales. Esta opción requiere la edición de PC aunque hayas usado una ISO para la base. |
-| 2 · Tiempo Bala | Tu ISO europea de **Total Overdose para PS2**, edición `SLES_534.92`. Se preparan 172 clips y se activa el modo completo. |
-| 3 · Ambos | Los dos archivos anteriores, en ese orden. |
+## Ajustes heredados de 0.7.5
 
-1. Para estos extras usa **Python 3.12 de 64 bits** con el lanzador `py`. Abre una terminal en la carpeta que contiene `gta_sa.exe` e instala los componentes del asistente con este comando.
+En una instalación nueva, **GTA SA Plus** conserva la conducción clásica, mejora las físicas y deja apagados los efectos gráficos costosos. **GTA IV** activa movimiento, combate, conducción y armas de IV. **Delirium** activa los extras. En General puedes modificar cada opción por separado. Reinicia si el menú lo indica.
 
-   ```powershell
-   py -3.12 -m pip install -r "DeliriumPlus\requirements.txt"
-   ```
+En **Sangre y cortes**, activa **Katana MGR** y elige **Trama**, **Energía** u **Objetivo**. La guardia a dos manos se activa con Katana MGR. La guía se oculta detrás del cuerpo de CJ y Trama gana contraste al mirar al suelo. La mira de la motosierra tiene su propio interruptor. Al apuntar, mueve el ratón para mirar arriba o abajo. Usa Q/E o la cruceta para girar el plano. Mantén ataque y mueve el ratón en horizontal o usa el stick derecho. Suelta ataque para cortar. El recuadro identifica un blanco cercano. La distancia y la intersección de la hoja determinan el resultado.
 
-2. Haz doble clic en **Preparar extras.cmd**, elige 1, 2 o 3 y selecciona tus archivos. Espera a que termine. Solo el asistente necesita Python.
-3. Abre el juego. En **Ajustes gráficos** puedes elegir el perfil Ligero. Para las acrobacias usa **Ajustes Delirium → Tiempo bala → completo** en tercera persona.
+**Rendimiento** se ajusta aparte. Automático toma el nivel más bajo entre RAM, CPU y GPU durante la carga. Bajo reduce la distancia de simulación y la cantidad simultánea de cuerpos, piezas y gotas. Los interruptores individuales se conservan.
 
-## Actualizar desde otra versión
 
-1. Cierra el juego. Guarda fuera de la carpeta de GTA el mod antiguo, `DeliriumSA.ini` y `DeliriumSA-local-v3`. Así podrás volver atrás y la 0.7.3 generará sus ajustes y datos nuevos. Conserva las partidas.
-2. Si tenías la edición directa, aparta también su `DeliriumSA.asi`, `sa_delirium_bootstrap.dll`, su variante `_avx2` e `IVDriverPose.asi` si existen. Comprueba la raíz, `scripts` y `plugins`. Respeta los archivos de otros mods.
-3. Si ambos cargadores funcionan, usa el ZIP. Extrae todo, incluidos `DeliriumPlus` y `Preparar extras.cmd`. Ejecuta `Comprobar audio.cmd` y repite la importación y los extras que quieras. Reaplica tus preferencias desde el menú. Copiar un INI antiguo completo puede desactivar opciones nuevas.
-4. Para volver atrás, restaura juntos el mod, sus ajustes y su caché de la copia anterior.
+**PC 1.0 US** · San Andreas de Steam no es compatible. San Andreas on Steam is unsupported. A edição Steam de San Andreas não é suportada.
 
-## Dudas frecuentes
+Extrae el contenido junto a `gta_sa.exe`. No hay instalador. Si faltan los datos de GTA IV, el juego se cierra al arrancar y Windows abre directamente el selector de archivos. Elige `GTAIV.exe` o una ISO compatible de Xbox 360 de tu copia legal. Vuelve a abrir SA cuando acabe la importación. Si cancelas, SA queda cerrado. Al actualizar conserva `DeliriumSA.ini`, tus partidas y `DeliriumPlus-Guardados`. Los datos sustituidos se guardan en `Delirium-anterior`.
 
-**¿Tengo que cambiar el perfil para usar la optimización?** Se aplica automáticamente al usar los efectos correspondientes. Puedes conservar tus ajustes actuales.
+Para GTA San Andreas clásico 1.0 US en Windows. Conserva una copia de tus partidas, DeliriumSA.ini y DeliriumPlus-Guardados antes de actualizar. Instala con el juego cerrado en una carpeta donde puedas escribir.
 
-**¿Se cierra al iniciar o cargar partida?** Con GTA cerrado, abre `Comprobar audio.cmd` junto a `gta_sa.exe`. Si indica **OK**, deja el audio como está. Este control detecta un fallo concreto del antiguo cargador `vorbisFile.dll` cuando le falta `vorbisHooked.dll`.
+## Copiar los archivos
 
-Si detecta ese fallo, selecciona el `vorbisFile.dll` original de tu propia copia limpia de **San Andreas** o el `vorbisHooked.dll` original de tu respaldo. Comprueba la ruta y escribe **SI** para confirmar. El comprobador compara la huella SHA-256 antes de copiar. Si no tienes el archivo, cancela y recupera los originales desde tu medio de instalación. Evita descargar DLL sueltas.
+El RAR con extras incluye los complementos de la edición completa, entre ellos Mod Loader, GInput para Xbox, SilentPatch, Widescreen Fix, modo ventana, Framerate Vigilante y CLEO. El ZIP Solo ModLoader requiere tener ya ASI Loader y Mod Loader. Elige un solo paquete. Extrae el contenido junto a gta_sa.exe. Comprueba que modloader y DeliriumPlus están a su lado. Usa Comprobar audio.cmd con el juego cerrado si tienes problemas de sonido.
 
-- Con el `winmm.dll` del RAR, la herramienta restaura `vorbisFile.dll` y guarda el cargador anterior como `vorbisFile.dll.antes-Delirium072.bak`.
-- Si usas el cargador antiguo sin ese `winmm.dll`, conserva el cargador y repone únicamente el archivo que le falta.
-- Ante una versión desconocida, la herramienta se detiene sin cambiarla. Para deshacer una reparación, cierra el juego y restaura tu copia de seguridad. Extraer los archivos por sí solo no repara una instalación dañada.
+Al arrancar, elige el GTAIV.exe de tu instalación legal de GTA IV para PC o la ISO compatible de tu copia europea de Xbox 360. Conserva el resto de los archivos junto al ejecutable de IV. Los datos se preparan localmente. Si cancelas o el origen no es válido, se muestra un aviso y se cierra SA. Vuelve a iniciar SA cuando termine la preparación. Se recomienda el origen PC para los modelos de armas.
 
-**¿Dónde está el instalador EXE?** Solo hay RAR y ZIP. El ASI lleva las utilidades internas que preparan los datos locales la primera vez. Puedes verlas en una carpeta `.Delirium-ModLoader-…`. No tienes que ejecutarlas a mano.
+En Pausa → Opciones → Delirium → Combate, elige Tiempo bala → Completo para saltar contra paredes. Acércate a una pared despejada, dirige a CJ hacia ella o en paralelo y pulsa salto hacia la pared. Solo salto conserva la cámara lenta sin rebotes. No necesitas Total Overdose. Si ya importaste tus animaciones PAL, el juego las usa automáticamente. Solo para importar esas animaciones opcionales, con SA cerrado, usa `Preparar extras.cmd` con tu ISO PAL de PS2 (SLES_534.92), Python 3.12 x64 y los paquetes de `DeliriumPlus/requirements.txt`.
 
-**¿Basta con copiar GTAIV.exe?** Hace falta la instalación de GTA IV con sus archivos. El selector usa el ejecutable para localizarla. La importación de esta versión se ha comprobado con GTA IV de Steam. La opción de Xbox 360 se conserva sin una nueva prueba de esa edición.
+Al actualizar desde 0.7.3, conserva el INI y las partidas en su sitio. Sustituye los archivos del mod sin borrar la carpeta de guardados. Si el primer inicio pide otra importación, elige tu fuente de nuevo. No mezcles datos PC y consola. Para volver a una versión anterior restaura también las fichas de inventario anteriores.
 
-**¿Necesito Total Overdose para jugar?** Solo si quieres sus acrobacias. Puedes preparar gráficos sin instalar Tiempo Bala. Para añadirlo después, cierra GTA y usa la opción 2.
+## Guía de juego
 
-**¿Qué hago si falta una tabla o un banco?** Con GTA cerrado, repite el asistente. Si indica que hay archivos distintos o una caché dañada, guarda aparte `DeliriumSA-local-v3` y `DeliriumSA.ini` y repite la instalación desde el paso 3. No combines datos de dos versiones.
-
-**¿Por qué no aparece el menú o se bloquea al cargar?** Comprueba primero que el juego limpio arranca, que usas la edición clásica 1.0 US compatible y que la ruta del paso 2 es correcta. Cierra otras instancias. Prueba sin otros mods y comprueba que solo hay una copia de cada cargador. Si sigue fallando, indica si ocurre al abrir, al iniciar partida o al cargar. Adjunta `SA-Delirium-ModLoader.log` y `modloader\modloader.log` si existen, ocultando tus rutas personales.
-
-**¿El mando no responde?** GInput necesita XInput 1.3 de DirectX de 32 bits. Revisa que haya un solo gestor de mando. Si ya tenías GInput, tu configuración puede diferir de los controles predeterminados.
-
-**¿Cómo lo quito?** Restaura tu copia limpia. Las carpetas compartidas pueden contener archivos de otros mods o del juego. Guarda tus partidas aparte.
-
-Consulta `Documentacion` en la descarga para los créditos y licencias. El historial de créditos también recoge colaboraciones de ediciones anteriores.
-
-## Qué cambia
-
-- **Tiempo Bala** añade saltos en varias direcciones, rebote frontal, carrera lateral por la pared y salida acrobática del coche. También puedes rebotar en un coche parado. En el rebote frontal puedes impulsarte andando y mantener la cámara lenta hasta aterrizar.
-- **Los gráficos** incorporan sombras en movimiento, luz solar, niebla suave y nubes volumétricas. El asfalto, el agua y la carrocería cambian con el clima.
-- **El trainer** permite ajustar la hora minuto a minuto o acelerar el ciclo del día con el menú cerrado.
-
-## Tiempo Bala
-
-Entra en **Opciones → Delirium + Plus by AdriiSuizo → Ajustes Delirium**. Elige **Tiempo bala → completo** para las acrobacias, **solo salto** para el salto libre o **no** para desactivarlo. Puedes desactivar el efecto visual por separado. En **Ajustes gráficos** puedes elegir el perfil **Ligero** si necesitas más fluidez.
-
-Prueba en modo libre y en tercera persona, con espacio para aterrizar. Las acrobacias completas requieren el banco de animaciones de Total Overdose PAL (PS2, SLES_534.92). Si usas UltimateFP, vuelve a tercera persona.
-
-| Maniobra | Cómo hacerla |
-|---|---|
-| Salto libre | Con una pistola equipada, elige la dirección y pulsa salto. Mantén la mira para prolongar la cámara lenta. |
-| Rebote frontal | Mira de frente a una pared, avanza recto y pulsa salto una vez. Evita la diagonal. |
-| Carrera por la pared | Colócate paralelo al muro. Marca con claridad el lado del muro y pulsa salto una vez. |
-| Salida acrobática | Al volante y en marcha, mantén **X** en teclado o **↑ de la cruceta** en mando. Cuando CJ se asome, sin soltar el botón, pulsa la tecla de salida del vehículo, normalmente **F** o **Y**. |
-
-Si pulsas solo **F** o **Y**, CJ sale del vehículo de la forma habitual. Si CJ no se asoma, comprueba la velocidad, el espacio junto a la puerta y si otra función usa ese botón. Suelta el botón de preparación antes de confirmar para cancelar.
-
-## Controles predeterminados
-
-| Acción | Teclado y ratón | Mando Xbox |
+| Acción | Teclado y ratón | Xbox |
 |---|---|---|
-| Entrar o salir de cobertura | B | RB |
-| Cambiar de hombro al apuntar | 1 | Cruceta ← o → |
-| Cambiar el zoom al apuntar en tercera persona | Rueda | Pulsar stick derecho |
-| Acercar o alejar la cámara mientras apuntas | V | Select / Back |
-| Abrir el trainer durante la partida | F7 | Cruceta ↓ + X |
-| Elegir fila o cambiar opción | ↑ ↓ o ← → | Cruceta |
-| Aplicar | Enter | A |
-| Cerrar | Retroceso o F7 | B |
+| Abrir trainer | F7 | Cruceta abajo + X |
+| Abrir grupo o aplicar | Intro | A |
+| Cambiar fila o variante | Flechas | Cruceta |
+| Volver | Retroceso | B |
+| Rueda de armas | Mantén Tab y mueve el ratón | Mantén LB y mueve el stick derecho |
+| Otra arma del grupo | Ruleta | Cruceta izquierda o derecha |
+| Elegir o cancelar | Suelta Tab o pulsa Esc | Suelta LB o pulsa B |
+| Cámara | V | Back |
+| Cobertura | B | RB |
+| Cambiar de hombro | 1 | Cruceta izquierda o derecha |
 
-### Hora y timelapse
+Prueba en modo libre y a pie. En F7 cada grupo muestra cuántas opciones contiene. En Armas, elige con izquierda o derecha los packs 4, 5 y 6 para cuchillo, katana y motosierra. En Cosas graciosas puedes activar la Gravity Gun. En Vehículo, clima y hora selecciona Hora y confirma para alternar el tiempo rápido. En Viajar elige el destino antes de confirmar.
 
-1. Abre el trainer y pulsa **↑** una vez para llegar a **Hora**.
-2. Usa **+ / −** o **→ / ←** para ajustar un minuto. Mantén pulsado para repetir.
-3. Pulsa **Enter** o **A** para iniciar el timelapse. Puedes cerrar el menú. Avanzan **20 minutos de juego por segundo** y las nubes acompañan al reloj.
-4. Vuelve a **Hora** y pulsa **Enter** o **A** para recuperar el ritmo normal. Usa el ajuste de hora fuera de misiones.
+Con katana o motosierra apunta a un peatón compatible cercano, mantén ataque, orienta el plano con el ratón o el stick derecho y suelta ataque. La distancia máxima es de cuatro metros y una superficie interpuesta bloquea el corte. Las posturas y objetivos compatibles son limitados.
 
-## Créditos
+Con el francotirador, acerca la vista con la ruleta. La lente amplía el centro y la viñeta oscurece los bordes. El perfil gráfico Original desactiva ambos efectos. Consulta los ajustes de Delirium desde Pausa → Opciones. Para Tiempo Bala prueba una pistola en tercera persona, dirige el movimiento y pulsa salto. Mantén la mira para prolongar la cámara lenta. En el aire, mueve la mira como a pie. La cámara se balancea un poco sin desviarte la puntería.
 
-Dirección e integración de **AdriiSuizo**. Pruebas de **Grifinn**. Desarrollo asistido por OpenAI Codex (GPT-6) y Claude. Gracias a PVCPC y colaboradores por Delirium Physics y a SuperSloppers por Large Steal Car 4. Los proyectos y componentes externos conservan sus propios créditos y licencias.
+### Para probar en modo libre
+
+- **Puño y última arma.** A pie, sin apuntar, toca Tab o LB para sacar el puño vacío. Otro toque recupera el arma anterior, incluido el puño americano. Mantén pulsado para abrir la rueda.
+- **Iconos.** En Ajustes de Delirium → Armas → Iconos de armas, elige Original, Sin color o Con color. Las dos colecciones de The Grifinn se aplican al HUD y a la rueda. El diseño del HUD se cambia por separado.
+- **Postura y efectos.** En CJ puedes cambiar el agarre del AK, los subfusiles y el RPG. En General puedes cambiar por separado el sonido y el fundido de la rueda, y la luz y sombra del arma. La proyección de la sombra requiere sombras móviles.
+
+- **Trainer**. En Ajustes de Delirium → General puedes activar o desactivar el menú. Al desactivarlo dejan de funcionar F7 y el acceso con mando. Puedes volver a activarlo desde la pausa.
+- **Garaje**. A pie, abre F7 → Vehículo, clima y hora → Vehículo. Cambia de categoría con ← y →, de modelo con ↑ y ↓ y confirma con Intro. El color puede variar al aparecer.
+- **Corte**. Con la katana o motosierra, mantén el botón derecho. Mueve el ratón para mirar. Q y E giran el plano. Mantén el botón central para desplazar el punto de corte. Mantén el botón izquierdo para orientar el filo y suéltalo para cortar. Suelta el derecho para recuperar la velocidad normal.
+- **Gravity Gun**. En F7 → Cosas graciosas, actívala. Apunta con el botón derecho. Q alterna entre rayo y onda. En modo rayo mantén el izquierdo para sujetar. Con una carga, pulsa U o RB una vez para atraer objetos cercanos y otra para desactivar la atracción. Se restablece al soltar. En el aire, B activa la caída física. Con el arma baja, toca Tab para guardarla o recuperarla.
+- **Salida acrobática**. Al volante de un automóvil normal (incluidos deportivos, berlinas y furgonetas), circula entre 57 y 127 km/h. En moto, ve hacia delante desde 48 km/h sin pasajero. Busca una recta despejada fuera de misión y deja de apuntar y disparar. El Sultan se probó a 70 km/h. Estos límites son para la acrobacia, no para la salida normal. Mantén Q para asomarte y pulsa E para saltar. Para cancelar, suelta Q antes de pulsar E.
