@@ -1,4 +1,12 @@
-# DeliriumPlus SA 0.8 · PC · Português
+# DeliriumPlus SA 0.8.1 · PC · Português
+
+## 0.8.1 PC
+
+- O Tempo Bala permite mirar e disparar após o apoio frontal na parede sem a ISO de Total Overdose. Disparar ou saltar com o teclado já não ativa a queda voluntária. B continua a permitir a queda.
+- Os braços mantêm a arma junto ao tronco durante as acrobacias. A câmera deixa a mira livre ao sair da parede.
+- Na pausa, abre **Opções → Delirium → Câmera de GTA IV → Sensibilidade**. Ajusta **Geral** e depois **Mira a pé**. Cada câmera multiplica o valor geral. Por exemplo, 150% e 80% dão 120%. Todas começam a 100%. Os ajustes de mouse e controle em primeira pessoa continuam disponíveis.
+- O desenho da união do pulso é ignorado se a textura estiver ausente ou o estado gráfico for inválido ao carregar uma partida com rifle.
+- Para atualizar da 0.8, fecha o jogo e substitui apenas `modloader/SA Delirium/SA-Delirium.asi`. Mantém o INI e os dados locais. Evita sobrepor dois pacotes de complementos.
 
 ## 0.8 PC · R8 · Câmera em primeira pessoa e volante
 

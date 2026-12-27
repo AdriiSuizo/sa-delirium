@@ -1,4 +1,4 @@
-# DeliriumPlus SA 0.8 · PC · R8
+# DeliriumPlus SA 0.8.1 · PC
 
 <p align="center">
   <img src="docs/media/deliriumplus-readme.gif" alt="DeliriumPlus SA" width="816">
@@ -19,27 +19,35 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.8">Descargar · Download · Baixar — DeliriumPlus SA 0.8</a></b>
+  <b><a href="https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.8.1">Descargar · Download · Baixar — DeliriumPlus SA 0.8.1</a></b>
 </p>
 
 **PC · 1.0 US · Windows** · Elige una descarga para jugar · Pick one download to play · Escolha um pacote para jogar
 
 | Español | English | Português | Archivo · File · Arquivo |
 |---|---|---|---|
-| Juego limpio | Clean game | Jogo limpo | [DeliriumPlus-SA-0.8-ModLoader-extras.rar](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/DeliriumPlus-SA-0.8-ModLoader-extras.rar) |
-| Ya tengo ASI Loader y Mod Loader | ASI Loader and Mod Loader installed | Já tenho ASI Loader e Mod Loader | [DeliriumPlus-SA-0.8-Solo-ModLoader.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/DeliriumPlus-SA-0.8-Solo-ModLoader.zip) |
+| Juego limpio | Clean game | Jogo limpo | [DeliriumPlus-SA-0.8.1-ModLoader-extras.rar](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.1/DeliriumPlus-SA-0.8.1-ModLoader-extras.rar) |
+| Ya tengo ASI Loader y Mod Loader | ASI Loader and Mod Loader installed | Já tenho ASI Loader e Mod Loader | [DeliriumPlus-SA-0.8.1-Solo-ModLoader.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.1/DeliriumPlus-SA-0.8.1-Solo-ModLoader.zip) |
 
-[SHA256SUMS.txt](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/SHA256SUMS.txt)
+[SHA256SUMS.txt](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.1/SHA256SUMS.txt)
 
-**Código fuente · Source code · Código-fonte** — [DeliriumPlus-SA-0.8-Source.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8/DeliriumPlus-SA-0.8-Source.zip)
+**Código fuente · Source code · Código-fonte** — [DeliriumPlus-SA-0.8.1-Source.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.1/DeliriumPlus-SA-0.8.1-Source.zip)
 
-- ES · Usa el ZIP de arriba para obtener las fuentes de R8. Los archivos automáticos de GitHub corresponden al repositorio histórico.
-- EN · Use the ZIP above for the R8 sources. GitHub’s automatic archives contain the historical repository.
-- PT · Use o ZIP acima para obter o código da R8. Os arquivos automáticos do GitHub contêm o repositório histórico.
+- ES · Usa el ZIP de arriba para obtener las fuentes de 0.8.1. Los archivos automáticos de GitHub corresponden al repositorio histórico.
+- EN · Use the ZIP above for the 0.8.1 sources. GitHub’s automatic archives contain the historical repository.
+- PT · Use o ZIP acima para obter o código da 0.8.1. Os arquivos automáticos do GitHub contêm o repositório histórico.
 
 ---
 
 ## Español
+
+### 0.8.1
+
+- Tiempo Bala permite apuntar y disparar tras el apoyo frontal sin la ISO de Total Overdose. Disparar o saltar con teclado ya no activa la caída voluntaria. B sigue disponible para dejarse caer.
+- Los brazos conservan el agarre del arma respecto al torso en el aire. La cámara deja sitio para la mira al separarse de la pared.
+- En pausa, abre **Opciones → Delirium → Cámara de GTA IV → Sensibilidad**. Ajusta **General** y luego **Apuntar a pie**. Cada cámara multiplica el valor general. Por ejemplo, 150 % y 80 % dan 120 %. Todo empieza al 100 %. Los ajustes de ratón y mando en primera persona siguen disponibles.
+- Se omite la unión de la muñeca si falta la textura o el estado de dibujo es inválido al cargar una partida con rifle.
+- Para actualizar desde 0.8 sustituye solo `modloader/SA Delirium/SA-Delirium.asi` con el juego cerrado. Conserva tu INI y los datos locales. No superpongas dos paquetes de complementos.
 
 **Requisitos.** GTA San Andreas clásico **1.0 US** para Windows, en un jugador. Necesitas tu copia de GTA IV para importar los datos. San Andreas de Steam, Definitive Edition y el multijugador quedan fuera.
 
@@ -51,9 +59,17 @@
 
 **Para probarlo.** En Opciones → Delirium → Combate, elige Tiempo Bala → Completo. Los saltos en pared funcionan sin la ISO de Total Overdose. Las animaciones PAL son opcionales. Mantén Tab o LB para abrir la rueda de armas.
 
-[Guía y controles](docs/GUIA.es.md) · [Cambios](CHANGELOG.md) · [Notas de la versión](docs/RELEASE-0.8.md)
+[Guía y controles](docs/GUIA.es.md) · [Cambios](CHANGELOG.md) · [Notas de la versión](docs/RELEASE-0.8.1.md)
 
 ## English
+
+### 0.8.1
+
+- Bullet Time supports aiming and shooting after a head-on wall plant without the Total Overdose ISO. Firing or jumping on keyboard no longer triggers a voluntary fall. B still triggers it.
+- Arms carry the weapon grip with the torso during stunts. The wall exit camera leaves room for the reticle.
+- In the pause menu, open **Options → Delirium → GTA IV camera → Sensitivity**. Set **General**, then **Aim on foot**. Each view multiplies the general rate. For example, 150% and 80% give 120%. All start at 100%. First-person mouse and controller settings still apply.
+- Wrist seams are skipped if the texture is missing or the render state is invalid when loading a rifle save.
+- To update from 0.8, close the game and replace only `modloader/SA Delirium/SA-Delirium.asi`. Keep your INI and local data. Avoid stacking two packs of add-ons.
 
 **Requirements.** Classic GTA San Andreas **1.0 US** on Windows, single player. You need your own copy of GTA IV for the local import. The Steam edition of San Andreas, Definitive Edition and multiplayer are unsupported.
 
@@ -65,9 +81,17 @@
 
 **Try it.** Select full Bullet Time in Options → Delirium → Combat. Wall jumps work without Total Overdose. The PAL animations are optional. Hold Tab or LB for the weapon wheel.
 
-[Guide and controls](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [Release notes](docs/RELEASE-0.8.md)
+[Guide and controls](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [Release notes](docs/RELEASE-0.8.1.md)
 
 ## Português
+
+### 0.8.1
+
+- O Tempo Bala permite mirar e disparar após o apoio frontal na parede sem a ISO de Total Overdose. Disparar ou saltar com o teclado já não ativa a queda voluntária. B continua a permitir a queda.
+- Os braços mantêm a arma junto ao tronco durante as acrobacias. A câmera deixa a mira livre ao sair da parede.
+- Na pausa, abre **Opções → Delirium → Câmera de GTA IV → Sensibilidade**. Ajusta **Geral** e depois **Mira a pé**. Cada câmera multiplica o valor geral. Por exemplo, 150% e 80% dão 120%. Todas começam a 100%. Os ajustes de mouse e controle em primeira pessoa continuam disponíveis.
+- O desenho da união do pulso é ignorado se a textura estiver ausente ou o estado gráfico for inválido ao carregar uma partida com rifle.
+- Para atualizar da 0.8, fecha o jogo e substitui apenas `modloader/SA Delirium/SA-Delirium.asi`. Mantém o INI e os dados locais. Evita sobrepor dois pacotes de complementos.
 
 **Requisitos.** GTA San Andreas clássico **1.0 US** para Windows, no modo de um jogador. Você precisa da sua cópia de GTA IV para a importação local. A edição Steam de San Andreas, a Definitive Edition e o multijogador não são compatíveis.
 
@@ -79,7 +103,7 @@
 
 **Para testar.** Em Opções → Delirium → Combate, selecione o modo completo de Bullet Time. Os saltos na parede funcionam sem a ISO de Total Overdose. As animações PAL são opcionais. Segure Tab ou LB para abrir a roda de armas.
 
-[Guia e controles](docs/GUIA.pt.md) · [Mudanças](CHANGELOG.md) · [Notas da versão](docs/RELEASE-0.8.md)
+[Guia e controles](docs/GUIA.pt.md) · [Mudanças](CHANGELOG.md) · [Notas da versão](docs/RELEASE-0.8.1.md)
 
 ## Créditos · Credits
 

@@ -1,4 +1,12 @@
-# DeliriumPlus SA 0.8 · PC · English
+# DeliriumPlus SA 0.8.1 · PC · English
+
+## 0.8.1 PC
+
+- Bullet Time supports aiming and shooting after a head-on wall plant without the Total Overdose ISO. Firing or jumping on keyboard no longer triggers a voluntary fall. B still triggers it.
+- Arms carry the weapon grip with the torso during stunts. The wall exit camera leaves room for the reticle.
+- In the pause menu, open **Options → Delirium → GTA IV camera → Sensitivity**. Set **General**, then **Aim on foot**. Each view multiplies the general rate. For example, 150% and 80% give 120%. All start at 100%. First-person mouse and controller settings still apply.
+- Wrist seams are skipped if the texture is missing or the render state is invalid when loading a rifle save.
+- To update from 0.8, close the game and replace only `modloader/SA Delirium/SA-Delirium.asi`. Keep your INI and local data. Avoid stacking two packs of add-ons.
 
 ## 0.8 PC · R8 · First-person camera and steering wheel
 
