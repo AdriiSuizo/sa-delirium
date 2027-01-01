@@ -8,6 +8,16 @@
   <a href="#español"><b>Español</b></a> · <a href="#english"><b>English</b></a> · <a href="#português"><b>Português</b></a>
 </p>
 
+**PC · 1.0 US · Windows**
+
+Elige un solo paquete · Choose one package · Escolha apenas um pacote
+
+| [⬇ ModLoader + extras · RAR](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/DeliriumPlus-SA-0.8.2-ModLoader-extras.rar) | [⬇ Solo ModLoader · ZIP](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/DeliriumPlus-SA-0.8.2-Solo-ModLoader.zip) |
+|:---:|:---:|
+| **ES** · Para una instalación limpia | **ES** · Si ya tienes ASI Loader y Mod Loader |
+| **EN** · For a clean install | **EN** · If ASI Loader and Mod Loader are installed |
+| **PT** · Para uma instalação limpa | **PT** · Se você já tem ASI Loader e Mod Loader |
+
 **ES** · Físicas, combate y animaciones inspirados en GTA IV para **GTA San Andreas clásico de PC**. Los cuerpos reaccionan a golpes, disparos y atropellos, CJ apunta, se cubre y siente el retroceso de cada arma, y el Tiempo Bala añade saltos y acrobacias a cámara lenta.
 
 **EN** · GTA IV-inspired physics, combat and animations for **classic GTA San Andreas on PC**. Bodies react to punches, gunshots and car hits, CJ aims, takes cover and feels the recoil of every weapon, and Bullet Time adds slow-motion dives and stunts.
@@ -17,25 +27,6 @@
 <p align="center">
   <img src="docs/media/deliriumplus-highlights.gif" alt="DeliriumPlus SA en acción / in action / em ação" width="640">
 </p>
-
-<p align="center">
-  <b><a href="https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.8.2">Descargar · Download · Baixar — DeliriumPlus SA 0.8.2</a></b>
-</p>
-
-**PC · 1.0 US · Windows** · Elige una descarga para jugar · Pick one download to play · Escolha um pacote para jogar
-
-| Español | English | Português | Archivo · File · Arquivo |
-|---|---|---|---|
-| Juego limpio | Clean game | Jogo limpo | [DeliriumPlus-SA-0.8.2-ModLoader-extras.rar](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/DeliriumPlus-SA-0.8.2-ModLoader-extras.rar) |
-| Ya tengo ASI Loader y Mod Loader | ASI Loader and Mod Loader installed | Já tenho ASI Loader e Mod Loader | [DeliriumPlus-SA-0.8.2-Solo-ModLoader.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/DeliriumPlus-SA-0.8.2-Solo-ModLoader.zip) |
-
-[SHA256SUMS.txt](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/SHA256SUMS.txt)
-
-**Código fuente · Source code · Código-fonte** — [DeliriumPlus-SA-0.8.2-Source.zip](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/DeliriumPlus-SA-0.8.2-Source.zip)
-
-- ES · Usa el ZIP de arriba para obtener las fuentes de 0.8.2. Los archivos automáticos de GitHub corresponden al repositorio histórico.
-- EN · Use the ZIP above for the 0.8.2 sources. GitHub’s automatic archives contain the historical repository.
-- PT · Use o ZIP acima para obter o código da 0.8.2. Os arquivos automáticos do GitHub contêm o repositório histórico.
 
 ---
 
@@ -117,3 +108,5 @@
 ## Créditos · Credits
 
 **AdriiSuizo** · Dirección e integración. **The Grifinn** · Iconos de armas y pruebas. Gracias a PVCPC y colaboradores por Delirium Physics, a SuperSloppers por Large Steal Car 4 y a AlexWalker234 por MGRR-rs. Desarrollo asistido por OpenAI Codex (GPT-6) y Claude. [Créditos completos](CREDITS.md) · [Licencia](LICENSE.md)
+
+[0.8.2 RF](https://github.com/AdriiSuizo/sa-delirium/releases/tag/v0.8.2) · [SHA-256](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/SHA256SUMS.txt) · [Código fuente · Source code · Código-fonte (0.8.2 RF)](https://github.com/AdriiSuizo/sa-delirium/releases/download/v0.8.2/DeliriumPlus-SA-0.8.2-Source.zip)
