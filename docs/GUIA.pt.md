@@ -1,4 +1,25 @@
-# DeliriumPlus SA 0.8.1 · PC · Português
+# DeliriumPlus SA 0.8.2 · PC
+
+## 0.8.2 PC · RF
+
+- **Portal Gun.** Coloque um portal na rua e outro na parte de baixo da ponte de Grove Street para ganhar velocidade em queda contínua. Você também pode atravessar a pé ou de carro. Para veículos, use portais grandes e alinhe a borda inferior com o chão.
+- **Gravity Gun.** Segure um objeto ou um pedestre e empurre-o pelo portal. O contorno continua visível do outro lado.
+- **Veículos e quedas.** CJ pode quebrar o vidro de um carro trancado, fazer uma ligação direta e arrancar. Se alguém puxar CJ para fora, o corpo reage à queda e você recupera o controle quando ele se levanta. Quedas altas e rolamentos curtos têm transições próprias.
+- **Combate.** Esta versão revê a empunhadura das armas, a cobertura em veículos, a passagem por cercas, as granadas, a câmera da M4 e a mira telescópica. O clarão acompanha a boca do cano durante os saltos em câmera lenta e segue a mão que dispara ao usar duas armas.
+
+**Para atualizar da 0.8, 0.8.1 ou de uma revisão anterior da 0.8.2** com os dados de GTA IV já importados, feche o jogo. Use o ZIP **Solo-ModLoader** para substituir `modloader/SA Delirium/SA-Delirium.asi` e copie `Umbral.pcm` ao lado de `gta_sa.exe` para ouvir os portais. Mantenha o INI, os saves e os dados locais.
+
+**Para testar a Portal Gun**, ative **Opções → Delirium → Armas → Pistola de gravidade** e reinicie o jogo. A pé e fora de uma missão, pressione **P**. Mire com o botão direito, dispare com o esquerdo e troque de cor com **R**. **N** muda o tamanho e **U** fecha os dois portais.
+
+**No controle Xbox**, abra o trainer com **direcional para baixo + X** e selecione a Portal Gun. Mire com **LT**, dispare com **RT** e toque em **LB** para trocar de cor. **LT + direcional para cima** muda o tamanho. Solte os dois gatilhos e toque no direcional para baixo para fechar os dois portais.
+
+**Outros controles**
+
+- **J** abre o portal roxo e **L** o azul. No controle, segure **LT** e pressione esquerda ou direita no direcional. Os dois portais precisam de espaço para aumentar de tamanho.
+- **K** equipa a Gravity Gun. Segure o botão esquerdo para pegar um objeto e use a roda do mouse para ajustar a distância. Para lançar, segure também o botão direito e solte-o.
+- Com uma arma de fogo compatível, **Shift** sem mirar dá um salto normal. Ao mirar, pressione **Espaço** para rolar na direção de **WASD** ou **Shift** para o salto especial com o Tempo Bala ativo em **Opções → Delirium → Combate**.
+
+**Limitações conhecidas.** Em algumas travessias de carro pode aparecer uma faixa escura junto ao aro roxo. A parte de baixo das caixas pode ficar escura demais e parte da Portal Gun pode atravessar o chão quando CJ cai. Houve pausas isoladas durante os testes e a causa ainda está em investigação.
 
 ## 0.8.1 PC
 

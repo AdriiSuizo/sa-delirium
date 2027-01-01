@@ -1,4 +1,25 @@
-# DeliriumPlus SA 0.8.1 · PC · English
+# DeliriumPlus SA 0.8.2 · PC
+
+## 0.8.2 PC · RF
+
+- **Portal Gun.** Place one portal on the road and the other on the underside of the Grove Street bridge to build up speed in a falling loop. Travel through on foot or by car. For vehicles, use large portals and line up the bottom edge with the ground.
+- **Gravity Gun.** Hold an object or a pedestrian and push them through a portal. Their outline stays visible on the other side.
+- **Vehicles and falls.** CJ can break a locked car’s window, hotwire it and drive away. If someone drags him out, he falls with physics and you regain control as he gets up. High falls and short landing rolls now have separate transitions.
+- **Combat.** This release revises weapon grips, vehicle cover, vaults, grenades, the M4 camera and the sniper scope. Muzzle flashes follow the barrel through Bullet Time dives and track the firing hand when dual wielding.
+
+**Upgrading from 0.8, 0.8.1 or an earlier 0.8.2 build** with GTA IV data already imported? Close the game. From the **Solo-ModLoader** ZIP, replace `modloader/SA Delirium/SA-Delirium.asi` and copy `Umbral.pcm` next to `gta_sa.exe` for portal audio. Keep your INI, saves and local data.
+
+**To try the Portal Gun**, enable **Options → Delirium → Weapons → Gravity Gun** and restart the game. While on foot and outside a mission, press **P**. Hold the right mouse button to aim, left-click to fire and press **R** to switch colors. **N** changes size and **U** closes both portals.
+
+**On an Xbox controller**, open the trainer with **D-pad down + X** and select Portal Gun. Aim with **LT**, fire with **RT** and tap **LB** to switch colors. **LT + D-pad up** changes size. Release both triggers and tap D-pad down to close both portals.
+
+**More controls**
+
+- Press **J** for purple or **L** for blue. On a controller, hold **LT** and press left or right on the D-pad. Both portals need enough space to grow.
+- **K** equips the Gravity Gun. Hold the left mouse button to grab and scroll to change distance. To throw, hold the right button as well, then release it.
+- With a supported firearm, **Shift** jumps normally while you’re not aiming. While aiming, press **Space** to roll in the **WASD** direction or **Shift** to dive with Bullet Time enabled in **Options → Delirium → Combat**.
+
+**Known issues.** A dark strip can appear beside the purple rim during some vehicle crossings. The underside of a box may look too dark and part of the Portal Gun may clip into the ground when CJ falls. A few isolated stalls during testing remain unexplained.
 
 ## 0.8.1 PC
 

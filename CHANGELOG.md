@@ -1,5 +1,28 @@
 # Changelog — DeliriumPlus SA PC
 
+## 0.8.2 PC · RF
+
+### Español
+
+- **Portal Gun.** Abre un portal en la calzada y otro bajo el puente de Grove Street para caer en bucle y ganar velocidad. También puedes cruzar a pie o en coche. Para entrar con un vehículo, usa el tamaño grande y coloca el borde inferior a ras de suelo.
+- **Gravity Gun.** Sujeta un objeto o un peatón y pásalo al otro lado. Su silueta sigue visible a través del portal.
+- **Vehículos y caídas.** CJ puede romper la ventanilla de un coche cerrado, hacer el puente y arrancar. Si lo sacan del asiento, cae con físicas y recupera el control al levantarse. Las caídas altas y las rodadas cortas tienen transiciones distintas.
+- **Combate.** Se han revisado los agarres, las coberturas en vehículos, el salto de vallas, las granadas y las cámaras de la M4 y del francotirador. Los fogonazos siguen la boca del cañón al saltar en Tiempo Bala y distinguen qué mano dispara con armas dobles.
+
+### English
+
+- **Portal Gun.** Place one portal on the road and the other on the underside of the Grove Street bridge to build up speed in a falling loop. Travel through on foot or by car. For vehicles, use large portals and line up the bottom edge with the ground.
+- **Gravity Gun.** Hold an object or a pedestrian and push them through a portal. Their outline stays visible on the other side.
+- **Vehicles and falls.** CJ can break a locked car’s window, hotwire it and drive away. If someone drags him out, he falls with physics and you regain control as he gets up. High falls and short landing rolls now have separate transitions.
+- **Combat.** This release revises weapon grips, vehicle cover, vaults, grenades, the M4 camera and the sniper scope. Muzzle flashes follow the barrel through Bullet Time dives and track the firing hand when dual wielding.
+
+### Português
+
+- **Portal Gun.** Coloque um portal na rua e outro na parte de baixo da ponte de Grove Street para ganhar velocidade em queda contínua. Você também pode atravessar a pé ou de carro. Para veículos, use portais grandes e alinhe a borda inferior com o chão.
+- **Gravity Gun.** Segure um objeto ou um pedestre e empurre-o pelo portal. O contorno continua visível do outro lado.
+- **Veículos e quedas.** CJ pode quebrar o vidro de um carro trancado, fazer uma ligação direta e arrancar. Se alguém puxar CJ para fora, o corpo reage à queda e você recupera o controle quando ele se levanta. Quedas altas e rolamentos curtos têm transições próprias.
+- **Combate.** Esta versão revê a empunhadura das armas, a cobertura em veículos, a passagem por cercas, as granadas, a câmera da M4 e a mira telescópica. O clarão acompanha a boca do cano durante os saltos em câmera lenta e segue a mão que dispara ao usar duas armas.
+
 ## 0.8.1 PC
 
 ### Español
